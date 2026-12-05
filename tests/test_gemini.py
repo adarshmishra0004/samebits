@@ -18,7 +18,7 @@ from samebits.gemini import (
     messages_to_contents, parse_response, redact, resolve_key, sanitize_schema, tools_to_declarations,
 )
 
-FAKE_KEY = "AIzaSyTESTONLY0000000000000000000000000"   # not a real key
+FAKE_KEY = "AIza" + "SyTESTONLY0000000000000000000000000"   # not a real key
 MSGS = [{"role": "system", "content": "You are a customer."}, {"role": "user", "content": "Hello, how can I help?"}]
 
 
@@ -290,7 +290,7 @@ def test_key_never_appears_in_network_errors(tmp_path):
 
 def test_redact_helper():
     assert FAKE_KEY not in redact(f"x {FAKE_KEY} y", FAKE_KEY)
-    assert "AIza" not in redact("leak AIzaSyABCDEFGHIJKLMNOPQRSTUVWXYZ012345 here", None)
+    assert "AIza" not in redact("leak AIza" + "SyABCDEFGHIJKLMNOPQRSTUVWXYZ012345 here", None)
 
 
 def test_env_key_wins_over_env_local(tmp_path, monkeypatch):

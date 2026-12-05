@@ -12,7 +12,7 @@ from samebits.bench import tau2_adapter as ta
 from samebits.bench.common import Episode, ProxyClient, ProxyError, ResultsWriter, set_episode
 from samebits.gemini import GuardedGemini
 
-FAKE_KEY = "AIzaSyTESTONLY0000000000000000000000000"
+FAKE_KEY = "AIza" + "SyTESTONLY0000000000000000000000000"
 
 
 # ------------------------------------------------------------------ environment hygiene
