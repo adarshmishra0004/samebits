@@ -23,7 +23,8 @@ from pathlib import Path
 from typing import Any
 
 from .. import gemini
-from ..errors import HarnessAbort, InfrastructureAbort, InfrastructureError, run_adapter_main
+from ..errors import (CONTEXT_WINDOW_EXCEEDED, ContextWindowExceeded, HarnessAbort, InfrastructureAbort,
+                      InfrastructureError, run_adapter_main)
 from .common import (Episode, ResultsWriter, add_runner_args, current_episode, emit_summary, endpoint_to_proxy_url,
                      episode_id, load_items_file, make_run_id, set_episode)
 
@@ -91,7 +92,9 @@ def _handler_class():
         def generate_with_backoff(self, **kwargs: Any):   # replaces BFCL's RateLimit-only retry
             """One model call through the proxy. Infrastructure trouble (lost connection, timeout, 5xx) is retried
             on the same turn and, if it lasts, aborts the WHOLE adapter (:class:`InfrastructureAbort`, exit 75): BFCL
-            would otherwise record it as the model's answer. A 4xx is a harness bug (:class:`HarnessAbort`)."""
+            would otherwise record it as the model's answer. A conversation that crossed the registered window
+            (:class:`ContextWindowExceeded`) is the model's failure: BFCL records it as the item's answer and goes on.
+            Any other 4xx is a harness bug (:class:`HarnessAbort`)."""
             ep = current_episode()
             headers = ep.next_headers() if ep else {}
             attempt = 0
@@ -108,6 +111,8 @@ def _handler_class():
                         reason = f"http_{code}"
                     elif code >= 500:
                         raise InfrastructureAbort(f"proxy failed on its side (http_{code}): {str(e)[:300]}") from None
+                    elif error_type(e) == CONTEXT_WINDOW_EXCEEDED:
+                        raise ContextWindowExceeded(window_message(e)) from None
                     else:
                         raise HarnessAbort(f"proxy refused the request (http_{code}): {str(e)[:300]}") from None
                 if attempt >= MAX_INFRA_RETRIES:
@@ -118,6 +123,27 @@ def _handler_class():
                 time.sleep(RETRY_SLEEP_S)
 
     return SamebitsHandler
+
+
+def error_type(e: Any) -> str | None:
+    """The ``error.type`` of an OpenAI-client status error (``e.type``, else its parsed body)."""
+    t = getattr(e, "type", None)
+    if t:
+        return str(t)
+    body = getattr(e, "body", None)
+    if isinstance(body, dict):
+        inner = body.get("error", body)
+        return inner.get("type") if isinstance(inner, dict) else None
+    return None
+
+
+def window_message(e: Any) -> str:
+    """The proxy's own message for a crossed window; it starts with ``context_window_exceeded``."""
+    body = getattr(e, "body", None)
+    inner = body.get("error", body) if isinstance(body, dict) else None
+    msg = inner.get("message") if isinstance(inner, dict) else None
+    msg = str(msg or e)[:400]
+    return msg if msg.startswith(CONTEXT_WINDOW_EXCEEDED) else f"{CONTEXT_WINDOW_EXCEEDED}: {msg}"
 
 
 def register_model(model_name: str = "qwen35") -> str:
@@ -333,7 +359,8 @@ def collect_results(model: str, categories: list[str], entries: dict[str, list[d
                          "n_output_tokens": res.get("output_token_count"), "latency": res.get("latency"),
                          "result_file": str(res_file),
                          "infra_retries": INFRA_RETRIES.get(iid, []),
-                         "inference_error": isinstance(res.get("result"), str) and res["result"].startswith("Error during inference")},
+                         "inference_error": isinstance(res.get("result"), str) and res["result"].startswith("Error during inference"),
+                         "context_window_exceeded": isinstance(res.get("result"), str) and CONTEXT_WINDOW_EXCEEDED in res["result"]},
             })
     return recs
 

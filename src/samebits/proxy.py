@@ -21,7 +21,7 @@ import threading
 import time
 import uuid
 import zlib
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
@@ -32,6 +32,7 @@ from . import ledger, toolparse
 from .backends.base import Backend, ContextTooLong, SamplingParams
 from .canary import BENCH as CANARY_BENCH, SAMPLED, SAMPLED_HEADER, SAMPLED_KEYS
 from .chat import ChatRenderer, UnsupportedContent
+from .errors import CONTEXT_WINDOW_EXCEEDED
 
 log = logging.getLogger("samebits.proxy")
 HARNESS_STATUS = 422     # decoding or parsing failed: a 4xx, so no client treats it as infrastructure (bench/common.py)
@@ -50,6 +51,10 @@ class ProxyConfig:
     n_logprobs: int = 0
     trace_path: str | None = None
     log_prompt_ids: bool = False
+    # Registered context window per benchmark whose prompts grow while it runs (Decision 15: BFCL and tau2, 65,536).
+    # Checked here, the same for every config, whatever the server's own -c (69,632 where StateCarry's 64k bucket
+    # also runs). A request that would cross it ends the conversation as the model's failure (errors.py).
+    windows: dict[str, int] = field(default_factory=dict)
 
 
 def as_sent(obj: Any) -> str:
@@ -234,6 +239,13 @@ def create_app(backend: Backend, renderer: ChatRenderer, cfg: ProxyConfig, worke
                 return JSONResponse({"error": {"message": f"the sampled canary must name {list(SAMPLED_KEYS)}",
                                                "type": "invalid_request_error"}}, 400)
         params = sampling_for(body, rendered.ids, canary=canary)
+        window = cfg.windows.get(ctx["bench"]) if ctx["bench"] else None
+        if window is not None and len(rendered.ids) + params.max_tokens > window:
+            msg = (f"{CONTEXT_WINDOW_EXCEEDED}: prompt {len(rendered.ids)} + max_tokens {params.max_tokens} = "
+                   f"{len(rendered.ids) + params.max_tokens} tokens cross the registered {ctx['bench']} window of "
+                   f"{window} (episode {ctx['episode_id']}, turn {ctx['turn']}): the conversation ends, scored as failed")
+            log.warning(msg)
+            return JSONResponse({"error": {"message": msg, "type": CONTEXT_WINDOW_EXCEEDED}}, 400)
         t0 = time.perf_counter()
         try:
             gen = worker.run(backend.generate, rendered.ids, params, renderer.stop_ids)
@@ -333,6 +345,17 @@ def create_app(backend: Backend, renderer: ChatRenderer, cfg: ProxyConfig, worke
     return app
 
 
+def parse_windows(items: list[str]) -> dict[str, int]:
+    """``["bfcl=65536", "tau2=65536"]`` -> ``{"bfcl": 65536, "tau2": 65536}``."""
+    out: dict[str, int] = {}
+    for it in items:
+        bench, sep, n = it.partition("=")
+        if not sep or not bench or not n.isdigit() or int(n) <= 0:
+            raise SystemExit(f"--window wants BENCH=TOKENS, got {it!r}")
+        out[bench] = int(n)
+    return out
+
+
 def build_backend(args: argparse.Namespace, worker: Worker) -> Backend:
     if args.backend == "llamacpp":
         from .backends.llamacpp import LlamaCppBackend
@@ -365,6 +388,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--top-k", type=int, default=0)
     ap.add_argument("--min-p", type=float, default=0.0)
     ap.add_argument("--max-tokens", type=int, default=2048)
+    ap.add_argument("--window", action="append", default=[], metavar="BENCH=TOKENS",
+                    help="registered context window of a benchmark (Decision 15); repeatable")
     ap.add_argument("--run-seed", type=int, default=0)
     ap.add_argument("--logprobs", type=int, default=0, help="record top-N logprobs per token in the trace")
     ap.add_argument("--trace", help="JSONL trace path")
@@ -382,6 +407,7 @@ def main(argv: list[str] | None = None) -> None:
         config_id=args.config_id, sampling=args.sampling, temperature=args.temperature, top_p=args.top_p,
         top_k=args.top_k, min_p=args.min_p, max_tokens=args.max_tokens, run_seed=args.run_seed,
         n_logprobs=args.logprobs, trace_path=args.trace, log_prompt_ids=args.log_prompt_ids,
+        windows=parse_windows(args.window),
     )
     app = create_app(backend, renderer, cfg, worker)
     print(json.dumps({"config": asdict(cfg), "stop_ids": sorted(renderer.stop_ids), "pid": os.getpid()}))

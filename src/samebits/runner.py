@@ -316,7 +316,7 @@ class SubprocessAdapter:
         if p.returncode == EX_TEMPFAIL:
             raise InfrastructureError(f"adapter exited {EX_TEMPFAIL} (infrastructure failure); see {out_dir / 'adapter.log'}")
         if p.returncode != 0:
-            raise RuntimeError(f"adapter {self.cmd[0]} exited {p.returncode}; see {out_dir / 'adapter.log'}")
+            raise RuntimeError(f"adapter {self.cmd[0]} exited {p.returncode}; see {without_private_paths(str(out_dir / 'adapter.log'), Path.cwd())}")
         lines = [ln for ln in log_text.strip().splitlines() if ln.strip()]
         if not lines:
             return None
@@ -377,8 +377,10 @@ def wait_http(url: str, timeout: float, alive: Callable[[], bool] | None = None)
 
 
 def proxy_args(config_id: str, sampling: dict[str, Any], trace_path: Path, port: int, tokenizer: Path, *,
-               llama_url: str | None = None, mlx_model: Path | None = None, ctx: int | None = None) -> list[str]:
-    """Arguments of ``python -m samebits.proxy`` for one run. Fairness invariants: no ``--cache-prompt``."""
+               llama_url: str | None = None, mlx_model: Path | None = None, ctx: int | None = None,
+               windows: dict[str, int] | None = None) -> list[str]:
+    """Arguments of ``python -m samebits.proxy`` for one run. Fairness invariants: no ``--cache-prompt``; the same
+    registered window per growing benchmark (``windows``, Decision 15) for every config."""
     runtime = split_config_id(config_id)[1]
     args = ["--backend", "llamacpp" if runtime == "gguf" else "mlx", "--tokenizer", str(tokenizer),
             "--config-id", config_id, "--sampling", sampling["sampling"],
@@ -388,6 +390,8 @@ def proxy_args(config_id: str, sampling: dict[str, Any], trace_path: Path, port:
             "--trace", str(trace_path), "--host", "127.0.0.1", "--port", str(port)]
     if sampling.get("enable_thinking"):
         args.append("--enable-thinking")
+    for bench, n in sorted((windows or {}).items()):
+        args += ["--window", f"{bench}={int(n)}"]
     if split_config_id(config_id)[2].endswith(FP32_HEAD_SUFFIX):    # the sensitivity arm: same files, float32 head
         if runtime != "mlx":
             raise ValueError(f"{config_id}: the float32-head arm exists for MLX only")
@@ -531,7 +535,8 @@ class LocalLauncher:
         args = proxy_args(config_id, sampling, trace_path, port, self.tokenizer_dir(config_id),
                           llama_url=f"http://127.0.0.1:{self._llama_port}" if runtime == "gguf" else None,
                           mlx_model=self.model_path(config_id) if runtime == "mlx" else None,
-                          ctx=self.ctx_of(config_id) if runtime == "mlx" else None)
+                          ctx=self.ctx_of(config_id) if runtime == "mlx" else None,
+                          windows=growing_windows(self.cfg))
         log = open(run_dir / "proxy.log", "ab")
         proxy = subprocess.Popen([sys.executable, "-m", "samebits.proxy", *args], stdout=log, stderr=log,
                                  cwd=self.layout.root, start_new_session=True)
@@ -785,10 +790,11 @@ def _execute(ctx: _Ctx, cell: Cell, run_id: str, items: list[Any], item_meta: di
             state = server.exit_report() if server is not None else ""
             if state:
                 reason = f"[{state}] {reason}"
-            manifest.update(status="failed", error=reason)       # not closed, not ledgered: the run is redone
+            manifest.update(status="failed", error=without_private_paths(reason, ctx.layout.root))   # redone later
             mf.write_json(run_json, manifest)
             raise InfrastructureError(reason) from e
-        manifest.update(status="failed", error=f"{type(e).__name__}: {e}", ended_utc=mf.utc_now())
+        manifest.update(status="failed", error=without_private_paths(f"{type(e).__name__}: {e}", ctx.layout.root),
+                        ended_utc=mf.utc_now())
         mf.write_json(run_json, manifest)
         raise
     finally:
@@ -847,6 +853,13 @@ def round_up(n: int, step: int = CTX_STEP) -> int:
 
 
 ItemsFor = Callable[[str, str], tuple[list[Any], dict[str, Any]]]   # (item list path, config_id) -> (items, run.json entry)
+
+
+def growing_windows(server_cfg: dict[str, Any]) -> dict[str, int]:
+    """The registered window of each benchmark whose prompts grow while it runs: ``server.ctx`` when it is a
+    ``{bench: tokens}`` map (study and pilot: BFCL and tau2, 65,536). The proxy holds every config to it."""
+    ctx = server_cfg.get("ctx")
+    return {str(b): int(n) for b, n in ctx.items()} if isinstance(ctx, dict) else {}
 
 
 def ctx_needed(spec: RunSpec, config_id: str, items_for: ItemsFor) -> int:

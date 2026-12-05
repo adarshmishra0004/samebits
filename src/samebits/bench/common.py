@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-from ..errors import InfrastructureError
+from ..errors import CONTEXT_WINDOW_EXCEEDED, ContextWindowExceeded, InfrastructureError
 from ..gemini import repo_root
 
 # ---------------------------------------------------------------- ids (CONTRACTS §1)
@@ -101,6 +101,15 @@ class ProxyBadRequest(ProxyError):
     fit...). Not retryable, not a model failure: the adapter must stop with a plain error (exit 1)."""
 
 
+def _error_of(r: Any) -> dict[str, Any]:
+    """The ``error`` object of a proxy error response, or ``{}``."""
+    try:
+        err = r.json().get("error")
+    except Exception:
+        return {}
+    return err if isinstance(err, dict) else {}
+
+
 INFRA_STATUSES = (500, 502, 503, 504)
 RETRY_STATUSES = (502, 503, 504)       # worth one more try on the same turn; a 500 is not (it repeats)
 
@@ -146,6 +155,9 @@ class ProxyClient:
                 if r.status_code == 200:
                     return r.json()
                 if r.status_code not in INFRA_STATUSES:
+                    err = _error_of(r)
+                    if r.status_code == 400 and err.get("type") == CONTEXT_WINDOW_EXCEEDED:
+                        raise ContextWindowExceeded(str(err.get("message") or CONTEXT_WINDOW_EXCEEDED)[:400])
                     raise ProxyBadRequest(f"proxy HTTP {r.status_code}: {r.text[:500]}")
                 reason = f"http_{r.status_code}"
                 if r.status_code not in RETRY_STATUSES:

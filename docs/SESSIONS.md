@@ -28,9 +28,8 @@ The usage limit stopped three parallel sessions at once. Until the freeze, only 
 2. **Done, checked by the master: StateCarry version 2.** Levels 2, 3 and 4; the 150-task study set and its sha256 are in Decision 19 (`p2-statecarry`, then `p2-statecarry-set`).
 3. **Done, checked by the master: analysis code, part B** (`p5-analysis-b`). The package is in `src/samebits/analysis/`, the null calibration in `docs/calibration.md`.
 4. **Done, checked by the master: mechanism, part D** (`p5-mechanism-b`). The package is in `src/samebits/mechanism/`. The route check passed on all four 4B configs (`docs/mechanism.md`).
-5. **Running: the master's review and the freeze.** The review is done: the full suite passes, the pilot, re-check and development evidence verifies, and no key, email or home path is in the files to commit. Run records now hold relative paths only. What is left:
-   - the user: the main Gemini cap ($20 in total suggested), the author name, the OK to commit and tag, and the OK to make the plan public;
-   - then the master: set the cap, fill in the author line, change the status line to frozen, commit, tag `prereg-v1`, publish, and start the first main runs.
+5. **Done: the freeze.** Tag `prereg-v1` (commit `ab167d4`, 2026-12-05), public at github.com/adarshmishra0004/samebits. Gemini cap $20 in total.
+6. **Running: Phase 4, the main study** (88 cells, about 4 days of GPU, in breaks between runs). The master runs `samebits run configs/study.yaml` with `SAMEBITS_SIM=gemini SAMEBITS_API_PHASE=main`, under `caffeinate -i`, on mains power. The log is `runs/_batch.log`. After a restart the same command skips closed runs.
 
 Workers don't message each other. Each one starts from its brief in a short context, runs targeted tests while working and the full suite once at the end, and stops with a hand-over note if the plan limits in its brief are reached.
 

@@ -40,7 +40,8 @@ from pathlib import Path
 from typing import Any
 
 from .. import gemini
-from ..errors import BatchStop, InfrastructureError, is_fatal_exception, is_infrastructure_exception, run_adapter_main
+from ..errors import (CONTEXT_WINDOW_EXCEEDED, BatchStop, ContextWindowExceeded, InfrastructureError, is_fatal_exception,
+                      is_infrastructure_exception, run_adapter_main)
 from ..gemini import GuardedGemini
 from .common import (Episode, ProxyClient, ResultsWriter, add_runner_args, current_episode, emit_summary,
                      endpoint_to_proxy_url, episode_id, make_run_id, set_episode, sha256_file)
@@ -77,6 +78,7 @@ class Dispatcher:
         # swallow an exception, so run_episode asks this instead of trusting what finally comes out.
         self.infra_error: BaseException | None = None
         self.fatal_error: BaseException | None = None      # a refused budget: the whole batch must stop
+        self.window_error: ContextWindowExceeded | None = None  # the conversation crossed the registered window
 
     def __call__(self, model: str | None = None, messages: list[dict] | None = None, tools: list[dict] | None = None,
                  tool_choice: Any = None, **kwargs: Any):
@@ -87,6 +89,8 @@ class Dispatcher:
                 self.fatal_error = e
             elif self.infra_error is None and is_infrastructure_exception(e):
                 self.infra_error = e
+            elif self.window_error is None and isinstance(e, ContextWindowExceeded):
+                self.window_error = e
             raise
 
     def _dispatch(self, model: str | None, messages: list[dict] | None, tools: list[dict] | None, tool_choice: Any):
@@ -303,7 +307,8 @@ def run_episode(*, domain: str, task, seed: int, run_id: str, dispatcher: Dispat
         communicate_scoring=CommunicateScoring(scorer=CommunicateScorer.SUBSTRING),
     )
     t0 = time.time()
-    dispatcher.infra_error = dispatcher.fatal_error = None
+    dispatcher.infra_error = dispatcher.fatal_error = dispatcher.window_error = None
+    sim_run = None
     try:
         sim_run = run_single_task(config, scored_task, seed=seed, evaluation_type=EvaluationType.ALL, save_dir=save_dir)
     except Exception as e:
@@ -317,8 +322,11 @@ def run_episode(*, domain: str, task, seed: int, run_id: str, dispatcher: Dispat
         if dispatcher.infra_error is not None or is_infrastructure_exception(e):
             cause = dispatcher.infra_error or e
             raise InfrastructureError(f"{ep.episode_id}: {type(cause).__name__}: {cause}"[:500]) from e
-        log.exception("episode %s raised a non-infrastructure error", ep.episode_id)
-        raise
+        if dispatcher.window_error is None and isinstance(e, ContextWindowExceeded):
+            dispatcher.window_error = e
+        if dispatcher.window_error is None:
+            log.exception("episode %s raised a non-infrastructure error", ep.episode_id)
+            raise
     finally:
         set_episode(None)
     if dispatcher.fatal_error is not None:       # tau2 swallowed it and carried on: the batch still stops
@@ -326,15 +334,24 @@ def run_episode(*, domain: str, task, seed: int, run_id: str, dispatcher: Dispat
     if dispatcher.infra_error is not None:       # tau2 swallowed it and carried on: the episode is not valid
         raise InfrastructureError(f"{ep.episode_id}: {type(dispatcher.infra_error).__name__}: {dispatcher.infra_error}"[:500])
     error: str | None = None
+    if dispatcher.window_error is not None:      # the model's failure: the episode ends where it crossed the window
+        sim_run = None
+        error = str(dispatcher.window_error)[:400]
     sim_calls = dispatcher.sim.stats.calls - sim_before[0]
     sim_hits = dispatcher.sim.stats.cache_hits - sim_before[1]
     sim_cost = dispatcher.sim.stats.cost_usd - sim_before[2]
 
-    if sim_dir is not None:
-        save_simulation(sim_dir, domain, str(task.id), ep.episode_id, sim_run)
-    reward = sim_run.reward_info.reward if sim_run.reward_info else 0.0
-    official = (sim_run.reward_info.model_dump(mode="json") if sim_run.reward_info
-                else {"reward": 0.0, "info": {"note": "no reward info"}})
+    if sim_run is None:       # crossed the window: tau2's own rule for a premature end (evaluator.py) gives reward 0
+        reward, termination, n_messages = 0.0, CONTEXT_WINDOW_EXCEEDED, None
+        official = {"reward": 0.0, "reward_basis": None,
+                    "info": {"note": f"Simulation terminated prematurely. Termination reason: {CONTEXT_WINDOW_EXCEEDED}"}}
+    else:
+        if sim_dir is not None:
+            save_simulation(sim_dir, domain, str(task.id), ep.episode_id, sim_run)
+        reward = sim_run.reward_info.reward if sim_run.reward_info else 0.0
+        termination, n_messages = sim_run.termination_reason.value, len(sim_run.messages or [])
+        official = (sim_run.reward_info.model_dump(mode="json") if sim_run.reward_info
+                    else {"reward": 0.0, "info": {"note": "no reward info"}})
     ec = task.evaluation_criteria.model_dump(mode="json") if task.evaluation_criteria else {}
     rec = {
         "episode_id": ep.episode_id, "item_id": item_id, "category": domain, "seed": seed,
@@ -344,8 +361,8 @@ def run_episode(*, domain: str, task, seed: int, run_id: str, dispatcher: Dispat
         "sim_calls": sim_calls, "sim_cache_hits": sim_hits, "sim_cost_usd": round(sim_cost, 8),
         "expected": build_expected(domain, ec),
         "meta": {
-            "termination_reason": sim_run.termination_reason.value,
-            "n_messages": len(sim_run.messages or []),
+            "termination_reason": termination,
+            "n_messages": n_messages,
             "duration_s": round(time.time() - t0, 3),
             "nl_assertions_skipped": n_nl_skipped,
             "scorer": {"communicate": "substring", "nl_assertions": "skipped" if n_nl_skipped else "n/a"},

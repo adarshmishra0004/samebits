@@ -136,6 +136,31 @@ def test_a_proxy_refusal_is_a_harness_bug_not_a_model_failure(shared_dir, run):
     assert not (shared_dir / "results-live_irrelevance.jsonl").exists()
 
 
+def test_a_crossed_window_is_the_models_failure_and_the_run_goes_on(shared_dir, run):
+    """Deviation 2026-12-05 (Decision 15): the proxy's ``context_window_exceeded`` ends that item only. BFCL records it
+    as the item's answer ("Error during inference"), the official scorer marks it wrong, and the next item runs."""
+    err = {"error": {"message": "context_window_exceeded: prompt 84573 + max_tokens 2048 = 86621 tokens cross the "
+                                "registered bfcl window of 65536", "type": "context_window_exceeded"}}
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        return httpx.Response(400, json=err)
+
+    summary = run_with(handler, shared_dir, category="live_multiple", n=2)
+    assert summary["episodes"] == 2 and len(calls) == 2                       # one refusal per item, no retry, no abort
+    recs = [json.loads(x) for x in (shared_dir / "results-live_multiple.jsonl").read_text().splitlines()]
+    assert all(r["success"] is False for r in recs)
+    assert all(r["meta"]["inference_error"] and r["meta"]["context_window_exceeded"] for r in recs)
+
+
+def test_any_other_refusal_still_stops_the_adapter(shared_dir, run):
+    err = {"error": {"message": "prompt does not fit llama-server's context", "type": "context_length_exceeded"}}
+    with pytest.raises(RuntimeError, match="harness error"):
+        run_with(lambda r: httpx.Response(400, json=err), shared_dir, category="live_simple", n=1)
+    assert not (shared_dir / "results-live_simple.jsonl").exists()
+
+
 def test_a_transient_503_is_retried_on_the_same_turn_and_logged(shared_dir, run):
     answers = [httpx.Response(503, text="busy")]
 

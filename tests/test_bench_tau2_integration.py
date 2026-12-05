@@ -72,6 +72,28 @@ def test_mock_domain_episode_end_to_end(tmp_path, restore_llm):
     assert summary["sim_mode"] == "mock" and summary["sim_real_calls"] == 0
 
 
+def test_a_crossed_window_is_a_failed_episode_and_the_run_goes_on(tmp_path, restore_llm):
+    """Deviation 2026-12-05 (Decision 15): the proxy's ``context_window_exceeded`` ends that episode with reward 0
+    (tau2's own rule for a premature end) and the next episode runs."""
+    ok, _ = scripted_agent([("create_task", {"user_id": "user_1", "title": "Important Meeting"})])
+    refused = []
+
+    def handler(request):
+        if json.loads(request.content).get("tools") and not refused:     # the first agent call of the first episode
+            refused.append(1)
+            return httpx.Response(400, json={"error": {"type": "context_window_exceeded", "message":
+                                  "context_window_exceeded: prompt 64000 + max_tokens 2048 cross the registered tau2 window"}})
+        return ok(request)
+
+    items = [{"domain": "mock", "task_id": "create_task_1"}, {"domain": "mock", "task_id": "create_task_1", "split": "base"}]
+    summary, recs = run_items(tmp_path, items[:1], handler)
+    [rec] = recs
+    assert rec["success"] is False and rec["official"]["reward"] == 0.0
+    assert rec["meta"]["termination_reason"] == "context_window_exceeded"
+    assert rec["meta"]["error"].startswith("context_window_exceeded")
+    assert summary["episodes"] == 1
+
+
 def test_failed_agent_gets_success_false_and_run_resumes(tmp_path, restore_llm):
     handler, seen = scripted_agent([])
     items = [{"domain": "mock", "task_id": "create_task_1"}]

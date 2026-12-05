@@ -39,6 +39,16 @@ class InfrastructureAbort(BaseException):
         self.reason = reason
 
 
+CONTEXT_WINDOW_EXCEEDED = "context_window_exceeded"   # the proxy's 400 error type; tau2's own termination reason
+
+
+class ContextWindowExceeded(RuntimeError):
+    """A BFCL or tau2 conversation outgrew its benchmark's registered context window (Decision 15; deviation of
+    2026-12-05, PREREGISTRATION §8). A model outcome, not a harness bug: the conversation grew from the model's own
+    turns and the tool outputs it asked for. The item ends there and is scored as failed, as official BFCL does
+    for any inference error. An ordinary ``Exception``, so BFCL's own loop records it as the item's answer."""
+
+
 class HarnessAbort(BaseException):
     """A harness bug inside a benchmark loop that swallows ``Exception`` (for example the proxy answering 400:
     a prompt the template cannot render, a context that does not fit). It must stop the adapter at once and
