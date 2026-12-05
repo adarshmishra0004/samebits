@@ -1,0 +1,90 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[replay] checked the prompts of 10 of 76 runs
+[replay] checked the prompts of 20 of 76 runs
+[replay] checked the prompts of 30 of 76 runs
+[replay] checked the prompts of 40 of 76 runs
+[replay] checked the prompts of 50 of 76 runs
+[replay] checked the prompts of 60 of 76 runs
+[replay] checked the prompts of 70 of 76 runs
+[replay] 30 of 603 replayable calls (2802 traced calls in 76 closed runs; covering every runtime x kind, seed 0)
+[replay] server 1/18: qwen35-2b/gguf/BF16 (1 calls)
+[launcher] llama-server qwen35-2b-BF16.gguf on :53112 (ctx 69632)
+[replay]   20261202T172725-qwen35-2b_gguf_BF16-s0-bfcl seq 18 (bfcl-single-turn, turn 0, 160 tokens): identical
+[replay] server 2/18: qwen35-2b/gguf/Q4_K_M (1 calls)
+[launcher] llama-server qwen35-2b-Q4_K_M.gguf on :53128 (ctx 69632)
+[replay]   20261202T181314-qwen35-2b_gguf_Q4_K_M-s0-bfcl seq 14 (bfcl-single-turn, turn 0, 85 tokens): identical
+[replay] server 3/18: qwen35-2b/mlx/4bit-gs32 (1 calls)
+[replay]   20261202T183503-qwen35-2b_mlx_4bit-gs32-s0-bfcl seq 5 (bfcl-single-turn, turn 0, 316 tokens): identical
+[replay] server 4/18: qwen35-2b/mlx/4bit-gs64 (4 calls)
+[replay]   20261202T185412-qwen35-2b_mlx_4bit-gs64-s0-bfcl seq 16 (bfcl-single-turn, turn 0, 878 tokens): identical
+[replay]   20261202T190316-qwen35-2b_mlx_4bit-gs64-s0-statecarry seq 7 (statecarry, turn 0, 32 tokens): identical
+[replay]   20261202T190316-qwen35-2b_mlx_4bit-gs64-s0-statecarry seq 11 (statecarry, turn 0, 55 tokens): identical
+[replay]   20261202T190316-qwen35-2b_mlx_4bit-gs64-s0-statecarry seq 15 (statecarry, turn 0, 32 tokens): identical
+[replay] server 5/18: qwen35-2b/mlx/bf16 (3 calls)
+[replay]   20261202T180236-qwen35-2b_mlx_bf16-s0-bfcl seq 9 (bfcl-single-turn, turn 0, 216 tokens): identical
+[replay]   20261202T180236-qwen35-2b_mlx_bf16-s0-bfcl seq 17 (bfcl-single-turn, turn 0, 164 tokens): identical
+[replay]   20261202T180236-qwen35-2b_mlx_bf16-s0-bfcl seq 18 (bfcl-single-turn, turn 0, 160 tokens): identical
+[replay] server 6/18: qwen35-2b/mlx/dwq-4bit-gs32 (1 calls)
+[replay]   20261203T071649-qwen35-2b_mlx_dwq-4bit-gs32-s0-statecarry seq 7 (statecarry, turn 0, 32 tokens): identical
+[replay] server 7/18: qwen35-4b/gguf/BF16 (1 calls)
+[launcher] llama-server qwen35-4b-BF16.gguf on :53192 (ctx 69632)
+[replay]   20261202T154033-qwen35-4b_gguf_BF16-s0-statecarry seq 5 (statecarry, turn 0, 51 tokens): identical
+[replay] server 8/18: qwen35-4b/gguf/IQ4_XS-imat (1 calls)
+[launcher] llama-server qwen35-4b-IQ4_XS-imat.gguf on :53212 (ctx 65536)
+[replay]   20261203T071001-qwen35-4b_gguf_IQ4_XS-imat-s0-statecarry seq 6 (statecarry, turn 0, 53 tokens): identical
+[replay] server 9/18: qwen35-4b/gguf/Q6_K (1 calls)
+[launcher] llama-server qwen35-4b-Q6_K.gguf on :53229 (ctx 65536)
+[replay]   20261203T071147-qwen35-4b_gguf_Q6_K-s0-statecarry seq 7 (statecarry, turn 0, 32 tokens): identical
+[replay] server 10/18: qwen35-4b/mlx/4bit-gs32 (3 calls)
+[replay]   20261202T164839-qwen35-4b_mlx_4bit-gs32-s0-bfcl seq 22 (bfcl-single-turn, turn 0, 89 tokens): identical
+[replay]   20261202T170527-qwen35-4b_mlx_4bit-gs32-s0-statecarry seq 10 (statecarry, turn 0, 56 tokens): identical
+[replay]   20261202T170527-qwen35-4b_mlx_4bit-gs32-s0-statecarry seq 16 (statecarry, turn 0, 31 tokens): identical
+[replay] server 11/18: qwen35-4b/mlx/4bit-gs64 (2 calls)
+[replay]   20261202T170853-qwen35-4b_mlx_4bit-gs64-s0-bfcl seq 17 (bfcl-single-turn, turn 0, 126 tokens): identical
+[replay]   20261202T172357-qwen35-4b_mlx_4bit-gs64-s0-statecarry seq 13 (statecarry, turn 0, 50 tokens): identical
+[replay] server 12/18: qwen35-4b/mlx/bf16 (1 calls)
+[replay]   20261202T154634-qwen35-4b_mlx_bf16-s0-bfcl seq 11 (bfcl-single-turn, turn 0, 74 tokens): identical
+[replay] server 13/18: qwen35-4b/mlx/dwq-4bit-gs32 (1 calls)
+[replay]   20261203T070929-qwen35-4b_mlx_dwq-4bit-gs32-s0-statecarry seq 5 (statecarry, turn 0, 51 tokens): identical
+[replay] server 14/18: qwen35-4b/mlx/mxfp4 (1 calls)
+[replay]   20261203T071522-qwen35-4b_mlx_mxfp4-s0-bfcl seq 5 (bfcl-single-turn, turn 0, 254 tokens): identical
+[replay] server 15/18: qwen35-9b/gguf/Q4_K_M (1 calls)
+[launcher] llama-server qwen35-9b-Q4_K_M.gguf on :53313 (ctx 65536)
+[replay]   20261203T060750-qwen35-9b_gguf_Q4_K_M-s0-bfcl seq 15 (bfcl-single-turn, turn 0, 81 tokens): identical
+[replay] server 16/18: qwen35-9b/gguf/Q8_0 (4 calls)
+[launcher] llama-server qwen35-9b-Q8_0.gguf on :53331 (ctx 65536)
+[replay]   20261202T190439-qwen35-9b_gguf_Q8_0-s0-bfcl seq 10 (bfcl-single-turn, turn 0, 84 tokens): identical
+[replay]   20261202T190439-qwen35-9b_gguf_Q8_0-s0-bfcl seq 14 (bfcl-single-turn, turn 0, 59 tokens): identical
+[replay]   20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry seq 9 (statecarry, turn 0, 32 tokens): identical
+[replay]   20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry seq 12 (statecarry, turn 0, 52 tokens): identical
+[replay] server 17/18: qwen35-9b/mlx/4bit-gs32 (1 calls)
+[replay]   20261203T065052-qwen35-9b_mlx_4bit-gs32-s0-statecarry seq 6 (statecarry, turn 0, 53 tokens): identical
+[replay] server 18/18: qwen35-9b/mlx/8bit (2 calls)
+[replay]   20261203T054843-qwen35-9b_mlx_8bit-s0-bfcl seq 9 (bfcl-single-turn, turn 0, 120 tokens): identical
+[replay]   20261203T054843-qwen35-9b_mlx_8bit-s0-bfcl seq 22 (bfcl-single-turn, turn 0, 89 tokens): identical
+# Replay audit 20261203T072842-n30-s0
+
+**ALL IDENTICAL**: 30 of 30 replayed calls gave the identical token ids (and the identical prompt and sampler).
+
+- sampled 30 of 603 replayable calls (4.98%), out of 2802 traced calls in 76 closed runs; seed 0; at least one call from every runtime x kind; sampled only from: statecarry, bfcl-single-turn; canary calls excluded
+- 2026-12-03T07:28:42Z to 2026-12-03T07:32:03Z
+- a tau2 call is the agent's call only: the Gemini simulator is never replayed
+
+## Which traced prompts can be rebuilt exactly
+
+A call that cannot be rebuilt from its trace is not sampled and is neither a pass nor a mismatch.
+
+| runtime and kind | traced calls | as traced / as sent | after restoring the tool order | cannot be rebuilt |
+|---|---:|---:|---:|---:|
+| gguf bfcl-multi-turn | 587 | 0 | 587 | 0 |
+| gguf bfcl-single-turn | 138 | 0 | 138 | 0 |
+| gguf statecarry | 108 | 108 | 0 | 0 |
+| gguf tau2 | 284 | 0 | 0 | 284 |
+| mlx bfcl-multi-turn | 893 | 0 | 893 | 0 |
+| mlx bfcl-single-turn | 201 | 0 | 201 | 0 |
+| mlx statecarry | 156 | 156 | 0 | 0 |
+| mlx tau2 | 435 | 0 | 0 | 435 |
+
+Total: 2802 traced calls, 719 cannot be rebuilt.
+report: pilot/replay/20261203T072842-n30-s0.json and pilot/replay/20261203T072842-n30-s0.md
+exit 0

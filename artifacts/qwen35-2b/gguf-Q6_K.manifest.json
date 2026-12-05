@@ -1,0 +1,163 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-2b/gguf/Q6_K",
+ "tier": "ext",
+ "status": "built",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+ },
+ "command": "$LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q6_K.gguf Q6_K",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv-convert: gguf==0.19.0, numpy==2.2.6, safetensors==0.8.0, torch==2.11.0, transformers==4.57.6"
+ },
+ "files": [
+  {
+   "path": "gguf/qwen35-2b-Q6_K.gguf",
+   "bytes": 1606322176,
+   "sha256": "5961e38fb58ae232ffd89c650b349f272e39a14072a5e6e6705e71eba34f836e"
+  }
+ ],
+ "calibration": null,
+ "n_params_total": 1942653248,
+ "bpw_all": 6.569825,
+ "bpw_linear": 6.5625,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 40,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 42,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 32,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky appears blue because the sun emits more blue light than other colors, and this blue light sc"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": "1. **Use the imperative mood**: Start sentences with verbs like \"fix,\" \"update,\" or \"resolve\" instea"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-01T20:12:04Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-01T19:55:14Z",
+ "details": {
+  "tensor_bytes_total": 1595361536,
+  "n_tensors": 299,
+  "bpw_all_excl_mtp": 6.569917,
+  "n_params_excl_mtp": 1881825088,
+  "n_params_linear": 1372717056,
+  "bpw_linear_quantized_tensors_only": 6.5625,
+  "by_group": {
+   "other": {
+    "n_tensors": 133,
+    "n_params": 548672,
+    "bytes": 2194688,
+    "bpw": 32.0
+   },
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 508559360,
+    "bytes": 417177600,
+    "bpw": 6.5625
+   },
+   "linear": {
+    "n_tensors": 150,
+    "n_params": 1372717056,
+    "bytes": 1126056960,
+    "bpw": 6.5625
+   },
+   "mtp": {
+    "n_tensors": 15,
+    "n_params": 60828160,
+    "bytes": 49932288,
+    "bpw": 6.566996
+   }
+  },
+  "bytes_by_dtype": {
+   "Q6_K": 1593123840,
+   "F32": 2237696
+  },
+  "format": "gguf",
+  "gguf_meta": {
+   "gguf_version": 3,
+   "general.architecture": "qwen35",
+   "general.name": "Qwen3.5 2B",
+   "general.size_label": "2B",
+   "qwen35.block_count": 25,
+   "qwen35.embedding_length": 2048,
+   "qwen35.nextn_predict_layers": 1,
+   "general.quantization_version": 2,
+   "general.file_type": 18
+  },
+  "parent": [
+   "gguf/qwen35-2b-BF16.gguf"
+  ],
+  "notes": null,
+  "total_gb": 1.606,
+  "grid_cmd": "llama-quantize BF16.gguf Q6_K"
+ }
+}

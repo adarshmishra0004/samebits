@@ -1,0 +1,104 @@
+{
+ "bench": "tau2",
+ "items": [
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "111",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "45",
+   "trajectory": "mlx"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "28",
+   "trajectory": "mlx"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "16",
+   "trajectory": "mlx"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "88",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "45",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "39",
+   "trajectory": "mlx"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "5",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "34",
+   "trajectory": "mlx"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "12",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]",
+   "trajectory": "mlx"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[service_issue]break_apn_settings|contract_end_suspension|lock_sim_card_pin[PERSONA:Hard]",
+   "trajectory": "gguf"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]",
+   "trajectory": "mlx"
+  }
+ ],
+ "n": 15,
+ "parent": {
+  "n": 60,
+  "path": "src/samebits/bench/items/tau2_subset_60.json",
+  "sha256": "c484c7a1ff7a8d46546271b31eb0be90d3e373d87c5cd86ea402264459bdcac5"
+ },
+ "rule": "ceil(n/4) of every stratum; reference runtime alternates in the seeded order",
+ "schema": "mechanism-items/1",
+ "seed": 3
+}

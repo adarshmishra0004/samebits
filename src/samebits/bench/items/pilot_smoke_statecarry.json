@@ -1,0 +1,28 @@
+{
+ "bench": "statecarry",
+ "items": [
+  {
+   "bucket": "4k",
+   "id": "sc-4k-03",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-05",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-10",
+   "prompt_tokens_max": 4080
+  }
+ ],
+ "n": 3,
+ "parent": {
+  "n": 15,
+  "path": "src/samebits/bench/items/pilot_statecarry.json",
+  "sha256": "c614aede5f6f9de1a3af48f4a2f5f4b1eff9fc563ed8037b11fbce82150a5586"
+ },
+ "rule": "every pilot item of the 4k bucket",
+ "schema": "pilot-smoke/1"
+}

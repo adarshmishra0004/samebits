@@ -1,0 +1,50 @@
+{
+ "bench": "tau2",
+ "items": [
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "76"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "90"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "37"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "0"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]"
+  }
+ ],
+ "n": 6,
+ "parent": {
+  "n": 60,
+  "path": "src/samebits/bench/items/tau2_subset_60.json",
+  "sha256": "c484c7a1ff7a8d46546271b31eb0be90d3e373d87c5cd86ea402264459bdcac5"
+ },
+ "per_stratum": {
+  "airline": 2,
+  "retail": 2,
+  "telecom": 2
+ },
+ "rule": "ceil(10% of n) of every stratum, at least 1",
+ "schema": "pilot-items/1",
+ "seed": 2,
+ "stratified_by": "domain"
+}

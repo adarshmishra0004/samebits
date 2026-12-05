@@ -1,0 +1,37 @@
+# StateCarry version 2, development run (PREREGISTRATION Decision 19): 60 tasks (6 per level at 8k and 32k) x the six
+# references. Its scores choose the study's three levels (`python -m samebits.bench.statecarry2 levels`). None of its
+# tasks is used in the study. Sampling, adapter and server settings are those of configs/study.yaml.
+#   caffeinate -i bash dev-statecarry2/batch.sh > dev-statecarry2/logs/batch.log 2>&1
+name: samebits-statecarry2-dev-v1
+output_root: dev-statecarry2
+
+sampling:                 # as study.yaml (Decisions 2, 18)
+  mode: override
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  max_tokens: 2048
+enable_thinking: false
+
+items:                    # of data/statecarry/statecarry-v2-dev.json; regenerate: `python -m samebits.bench.statecarry2 items`
+  statecarry: dev-statecarry2/items/statecarry.json
+
+adapters:
+  statecarry: {cmd: [.venv/bin/python, -m, samebits.bench.statecarry2, run]}
+
+server:                   # llama-server -c from the item list: 32k + 2% + max_tokens, rounded up to 36,864
+  health_timeout_s: 900
+
+tiers:
+  - name: DEV             # the references of each size (levels.REFERENCES)
+    priority: 1
+    seeds: [0]
+    benches: [statecarry]
+    configs:
+      - qwen35-4b/gguf/BF16
+      - qwen35-4b/mlx/bf16
+      - qwen35-2b/gguf/BF16
+      - qwen35-2b/mlx/bf16
+      - qwen35-9b/gguf/Q8_0
+      - qwen35-9b/mlx/8bit

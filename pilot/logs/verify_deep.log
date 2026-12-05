@@ -1,0 +1,15 @@
+PASS  ledger matches the runs on disk  (76 ledger lines, 76 closed runs)
+PASS  runs: traces, chains, canaries, manifests  (76 runs)
+PASS  artifact manifests and model files (deep)  (58 configs)
+        warning: qwen35-2b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+        warning: qwen35-2b/mlx/dwq-4bit-gs32-v1: manifest status is 'superseded', not checked
+        warning: qwen35-4b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+        warning: qwen35-4b/mlx/dwq-4bit-gs32-v1: manifest status is 'superseded', not checked
+        warning: qwen35-9b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+PASS  rescoring reproduces data/items.parquet byte for byte  (783 rows)
+PASS  claims.json rebuild (Phase 5: not implemented yet)  (no claims.json yet)
+
+VERIFIED: every check passed
+real 71.55
+user 61.40
+sys 9.93

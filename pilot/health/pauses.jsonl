@@ -1,0 +1,10 @@
+{"start": 1796229179.498476, "reason": "pilot_pause.sh: the user asked for a cooling pause", "after_run": "20261202T162300-qwen35-4b_gguf_Q4_K_M-s0-tau2", "minutes": 10, "pids": "49104 51746"}
+{"end": 1796229779.558392, "start": 1796229179.498476}
+{"start": 1796233108.345373, "reason": "pilot_pause.sh: the user asked for a cooling pause", "after_run": "20261202T173331-qwen35-2b_gguf_BF16-s0-tau2", "minutes": 10, "pids": "49104 55480 55699"}
+{"end": 1796234410.791448, "start": 1796233108.345373, "extended_until": 1796234408}
+{"start": 1796235470.189195, "reason": "pilot_pause.sh: the user asked for a cooling pause", "after_run": "20261202T181314-qwen35-2b_gguf_Q4_K_M-s0-bfcl", "minutes": 10, "pids": "49104 63121"}
+{"end": 1796236070.234354, "start": 1796235470.189195}
+{"start": 1796237052.3188212, "reason": "pilot_pause.sh: the user asked for a cooling pause", "after_run": "20261202T184251-qwen35-2b_mlx_4bit-gs32-s0-statecarry", "minutes": 10, "pids": "49104"}
+{"end": 1796237652.3628318, "start": 1796237052.3188212}
+{"start": 1796280052.607135, "reason": "pilot_pause.sh: the user asked for a cooling pause", "after_run": "20261203T062734-qwen35-9b_mlx_4bit-gs32-s0-bfcl", "minutes": 10, "pids": "84194"}
+{"end": 1796280652.65027, "start": 1796280052.607135}

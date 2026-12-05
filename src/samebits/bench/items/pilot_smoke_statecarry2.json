@@ -1,0 +1,34 @@
+{
+ "bench": "statecarry",
+ "items": [
+  {
+   "bucket": "4k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-4k-03",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-4k-05",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-4k-10",
+   "prompt_tokens_max": 4080
+  }
+ ],
+ "n": 3,
+ "parent": {
+  "n": 15,
+  "path": "src/samebits/bench/items/pilot_statecarry2.json",
+  "sha256": "a1d76bc1b2424d52587be73a464f937eb89099fbdb720494985728fdab068945"
+ },
+ "rule": "every pilot item of the 4k bucket",
+ "schema": "pilot-smoke/1"
+}

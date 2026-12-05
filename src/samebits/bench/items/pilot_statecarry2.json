@@ -1,0 +1,139 @@
+{
+ "bench": "statecarry",
+ "items": [
+  {
+   "bucket": "4k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-4k-03",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-4k-05",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-4k-10",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-8k-07",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-8k-20",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-8k-21",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "16k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-16k-13",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-16k-15",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-16k-19",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-32k-01",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-32k-06",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-32k-28",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "64k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-64k-03",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-64k-08",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "dataset": "data/statecarry/statecarry-v2.json",
+   "dataset_sha256": "a975eca01aa5a1130061d63fe6107b332a43f33536cafcb84d8060fbfeab3ec0",
+   "id": "sc2-64k-18",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  }
+ ],
+ "n": 15,
+ "parent": {
+  "n": 150,
+  "path": "src/samebits/bench/items/statecarry2_150.json",
+  "sha256": "a5c92503711f7c41f137f407bb42afe536535f43206bd5df0f1c095d76323c76"
+ },
+ "per_stratum": {
+  "16k": 3,
+  "32k": 3,
+  "4k": 3,
+  "64k": 3,
+  "8k": 3
+ },
+ "rule": "ceil(10% of n) of every stratum, at least 1",
+ "schema": "pilot-items/1",
+ "seed": 2,
+ "stratified_by": "bucket"
+}

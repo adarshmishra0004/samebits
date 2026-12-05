@@ -1,0 +1,18 @@
+{
+ "bench": "tau2",
+ "rule": "part D re-validation: the first retail task of pilot_tau2.json; the first (sorted id) base-split telecom mms_issue task with 9 faults that is not in tau2_subset_60.json",
+ "items": [
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "76"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]"
+  }
+ ],
+ "n": 2,
+ "schema": "pilot-items/1"
+}

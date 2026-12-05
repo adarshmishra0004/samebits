@@ -1,0 +1,183 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-4b/mlx/3bit-gs64",
+ "tier": "stress",
+ "status": "built",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+ },
+ "command": "$SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-3bit-gs64 -q --q-bits 3 --q-group-size 64",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv: mlx==0.32.5, mlx-lm==0.32.2, numpy==2.5.5, transformers==5.24.1"
+ },
+ "files": [
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/README.md",
+   "bytes": 81,
+   "sha256": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6"
+  },
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/chat_template.jinja",
+   "bytes": 7756,
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/config.json",
+   "bytes": 2878,
+   "sha256": "703869564d57019ea6ae49e1d31b75844123a671ffd92e07bb4793c97527ceee"
+  },
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/model.safetensors",
+   "bytes": 1841639579,
+   "sha256": "91c0462359478b81fb16e3b6ddaa5ee40ab5517dc33b7dcb9914bfd2a70ab787"
+  },
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/model.safetensors.index.json",
+   "bytes": 81008,
+   "sha256": "88b5758b2d760a8ac8a65d33292039853b48184ecaa07aa37b8fbc6cf8ce7695"
+  },
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/tokenizer.json",
+   "bytes": 19989339,
+   "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+  },
+  {
+   "path": "mlx/qwen35-4b-3bit-gs64/tokenizer_config.json",
+   "bytes": 1502,
+   "sha256": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892"
+  }
+ ],
+ "calibration": null,
+ "n_params_total": 4205751296,
+ "bpw_all": 3.502861,
+ "bpw_linear": 3.5,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 40,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 42,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 41,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky appears blue because the atmosphere scatters sunlight in all directions, but blue light, whi"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 103,
+     "errors": [],
+     "pass": true,
+     "text_head": "1. **Use the imperative mood**: Start your message with a single verb in the present tense (e.g., \"f"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-01T20:11:27Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-01T19:54:36Z",
+ "details": {
+  "tensor_bytes_total": 1841520128,
+  "n_tensors": 426,
+  "bpw_all_excl_mtp": 3.502861,
+  "n_params_excl_mtp": 4205751296,
+  "n_params_linear": 3569090560,
+  "bpw_linear_quantized_tensors_only": 3.5,
+  "by_group": {
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 635699200,
+    "bytes": 278118400,
+    "bpw": 3.5
+   },
+   "other": {
+    "n_tensors": 177,
+    "n_params": 961536,
+    "bytes": 1924608,
+    "bpw": 16.01278
+   },
+   "linear": {
+    "n_tensors": 248,
+    "n_params": 3569090560,
+    "bytes": 1561477120,
+    "bpw": 3.5
+   }
+  },
+  "bytes_by_dtype": {
+   "U32/q3g64-affine": 1839595520,
+   "BF16": 1921536,
+   "F32": 3072
+  },
+  "format": "mlx",
+  "quantization_config": {
+   "group_size": 64,
+   "bits": 3,
+   "mode": "affine"
+  },
+  "quantization_per_layer_entries": 0,
+  "parent": [
+   "hf/Qwen3.5-4B"
+  ],
+  "notes": null,
+  "total_gb": 1.862,
+  "grid_cmd": "mlx_lm convert -q --q-bits 3 --q-group-size 64"
+ }
+}

@@ -1,0 +1,124 @@
+# Benchmark adapters (owner: p1-bench). Every adapter talks to a model ONLY through samebits.proxy and writes
+# runs/<run_id>/results.jsonl (docs/CONTRACTS.md §6). Third-party repos are cloned at the commits below (shallow clone,
+# `git fetch --depth 1 origin <commit>` reproduces them) into third_party/, which is git-ignored. Their Python
+# dependencies live in .venv-bench (lock: src/samebits/bench/requirements-bench.lock.txt); the study env .venv has none.
+#
+# Run (always start the proxy first, see README "Use"):
+#   .venv-bench/bin/python -m samebits.bench.bfcl_adapter  --proxy-url URL --run-id RID --seed S [--items FILE] [--limit-per-category N]
+#   .venv-bench/bin/python -m samebits.bench.tau2_adapter  --proxy-url URL --run-id RID --seed S --items FILE
+#                          (real simulator only with SAMEBITS_SIM=gemini SAMEBITS_API_PHASE=dev_smoke|pilot|main)
+#   .venv/bin/python       -m samebits.bench.statecarry2 run --proxy-url URL --run-id RID --seed S --items FILE [--buckets 4k 8k ...]
+
+python_env: .venv-bench            # python 3.12.14, litellm 1.82.6, openai 3.61.0, numpy 1.26.4
+
+bfcl:
+  repo: https://github.com/ShishirPatil/gorilla          # berkeley-function-call-leaderboard/ (BFCL v4)
+  commit: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8       # 2026-03-23
+  entry: samebits.bench.bfcl_adapter
+  handler: >-
+    BFCL's own OpenAICompletionsHandler (function-calling mode) pointed at the proxy; the proxy renders prompts
+           with the HF chat template. Per-call X-Samebits-* headers; infrastructure retries logged. temperature is
+           ignored by the proxy (sampling is pinned there).
+  scorer: BFCL's own evaluator (bfcl_eval.eval_checker.eval_runner). It lists failing entries only, so success = not listed.
+  uses_gemini: false
+  categories:                      # PREREGISTRATION §3.6; entries per category in the pinned commit
+    multi_turn_base: 200
+    multi_turn_miss_func: 200
+    multi_turn_miss_param: 200
+    multi_turn_long_context: 200
+    irrelevance: 239
+    live_irrelevance: 884
+    live_relevance: 16
+    live_simple: 257
+    live_multiple: 1052
+    live_parallel: 15
+    live_parallel_multiple: 23
+  # total 3286 entries. No money is involved (no judge), only time; the master picks the subset after the pilot.
+  item_list: null                  # default = every entry; `--items FILE` takes {"items": [{"category", "id"}]}
+  subset:                          # PREREGISTRATION Decision 10: seeded (seed 0), stratified by category
+    path: src/samebits/bench/items/bfcl_subset.json
+    sha256: 3b8a4ce39c8bdb906e164ac7aa6451de931578bfe28ad9a4510a94c53f148f9e
+    n: 216                         # 15 per multi-turn category (4), 25 per other category, or every entry of a smaller one
+    taken: {multi_turn_base: 15, multi_turn_miss_func: 15, multi_turn_miss_param: 15, multi_turn_long_context: 15,
+            irrelevance: 25, live_irrelevance: 25, live_simple: 25, live_multiple: 25, live_relevance: 16,
+            live_parallel: 16, live_parallel_multiple: 24}
+    regenerate: ".venv-bench/bin/python -m samebits.bench.bfcl_adapter subset"
+
+tau2:
+  repo: https://github.com/sierra-research/tau2-bench
+  commit: 4f1d4e1b18d8eb3a66bb02ec5e6a465319300549       # 2026-11-30
+  entry: samebits.bench.tau2_adapter
+  domains: [retail, airline, telecom]
+  task_split: base                 # 114 retail, 50 airline, 114 telecom
+  agent: "tau2's llm_agent; its model name is samebits-agent/*, routed to the proxy"
+  user_simulator: >-
+    tau2's user_simulator; its model name is samebits-sim/<pinned model>, routed to samebits.gemini.GuardedGemini
+    (the only route to Gemini; the model, temperature and max tokens come from configs/api_budget.yaml).
+    Any other model name raises BlockedModelError, and the process environment is scrubbed of every API key
+    (GuardedGemini.arm()).
+  scorer:
+    evaluator: "tau2's own evaluator (EvaluationType.ALL), made judge-free"
+    communicate: substring          # tau2's original scorer; its default (a semantic LLM judge) would call a paid model
+    nl_assertions: skipped          # 40 of 114 retail tasks have NL assertions (an OpenAI judge in tau2); they are scored on
+                                    # DB only and flagged nl_assertions_skipped in results.jsonl. ACCEPTED by the user 2026-12-02.
+  max_steps: 200                    # tau2's own default; the adapter's MAX_STEPS (PREREGISTRATION decision 20)
+  max_errors: 10
+  subset:                           # PROPOSED (the master decides with the user): 20 tasks per domain, seeded, stratified
+    path: src/samebits/bench/items/tau2_subset_60.json    # a prefix of one seeded order per domain, so 10/10/10 is a prefix of it
+    sha256: c484c7a1ff7a8d46546271b31eb0be90d3e373d87c5cd86ea402264459bdcac5
+    n: 60
+  measured_cost:                    # dev_smoke run, 4B BF16 agent, 1 task per domain, gemini-3.5-flash-lite at $0.30 / $2.50 per 1M tokens
+    usd_per_task: {retail: 0.0042, airline: 0.0020, telecom: 0.0157}   # n=1 each; mean 0.0073
+    sim_calls_per_task: {retail: 7, airline: 5, telecom: 14}
+    tokens_per_sim_call: {input_mean: 2547, output_mean: 33}           # input is 97% of the cost
+    ledger: runs/api_ledger.jsonl
+
+statecarry:
+  entry: samebits.bench.statecarry2   # version 2 (PREREGISTRATION Decision 19); version 1 is `statecarry_v1` below
+  dataset: data/statecarry/statecarry-v2.json
+  sha256_file: data/statecarry/statecarry-v2.sha256
+  levels: [2, 3, 4]                 # chosen by the development run (data/statecarry/statecarry-v2-dev.md); 10 tasks of each per bucket
+  seed: 0
+  tasks: 150                        # 5 context buckets x 30 tasks; scenarios booking/order/ticket/account
+  buckets: {4k: 4000, 8k: 8000, 16k: 16000, 32k: 32000, 64k: 64000}   # prompt tokens, HF template + tools, +-2%
+  tokenizer: Qwen3.5-4B             # the Qwen3.5 tokenizer is shared by 2B/4B/9B
+  scorer: exact match of tool name and typed arguments, exactly one call; no judge
+  uses_gemini: false
+  items:                            # the runner's item list (per-model filtering: the 64k bucket only for the 2B and 4B)
+    path: src/samebits/bench/items/statecarry2_150.json
+    sha256: a5c92503711f7c41f137f407bb42afe536535f43206bd5df0f1c095d76323c76
+    n: 150                          # 120 for the 9B
+    regenerate: ".venv/bin/python -m samebits.bench.statecarry2 items --dataset data/statecarry/statecarry-v2.json --out src/samebits/bench/items/statecarry2_150.json"
+  note: >-
+    the llama-server context (-c) must be >= prompt + max_tokens, e.g. 36864 for 32k and 69632 for 64k. The runner
+    sizes it per config from the item list (runner.ctx_needed, configs/study.yaml `server.ctx`).
+
+# Noise-floor item lists (Decision 9): run seed 1 of the four 2B/4B references on a seeded (seed 1) half of every list,
+# ceil(n/2) per stratum (BFCL category, tau2 domain, StateCarry bucket). Regenerate: .venv/bin/python -m samebits.bench.halves
+nf_half:
+  bfcl: {path: src/samebits/bench/items/nf_half_bfcl.json, n: 112, sha256: 6793474e9474e9fb079d2f011ac323dd4543eea0cb735f018b60e0997331b28d}
+  tau2: {path: src/samebits/bench/items/nf_half_tau2.json, n: 30, sha256: 5603a598d265f1b8478a89e9ed3d3da3d99a05864aed22c1350955ef8f7dca9f}
+  statecarry: {path: src/samebits/bench/items/nf_half_statecarry2.json, n: 75, sha256: 78d9ed371e857fbaae9a0680f95858ec05303becad3d35f55de72e79aff4e0f4}
+
+# Pilot item lists (docs/briefs/p2-pilot.md): a seeded (seed 2) 10% of each main list, ceil(10% of n) of every stratum (at least 1),
+# every item a member of its parent list; run with run seed 0, so the main run must reproduce them token for token.
+# The P2 smoke lists are 3 BFCL single-turn items (a call, several calls, no call) and the 3 StateCarry 4k items of the pilot lists.
+# Regenerate: .venv/bin/python -m samebits.bench.pilot_items
+# StateCarry here is version 2. The pilot itself ran version 1: configs/pilot.yaml names the lists of `statecarry_v1` below.
+pilot:
+  bfcl: {path: src/samebits/bench/items/pilot_bfcl.json, n: 27, sha256: 1cc71edb8b78a0b4058605662f7d255b62c469bb924653ef4b51be6a366d2327}
+  tau2: {path: src/samebits/bench/items/pilot_tau2.json, n: 6, sha256: b922b50ddb82d050cea79e60cffa76a181ceb4b972b47b67f70fdb30d74bc50d}
+  statecarry: {path: src/samebits/bench/items/pilot_statecarry2.json, n: 15, sha256: a1d76bc1b2424d52587be73a464f937eb89099fbdb720494985728fdab068945}
+  smoke_bfcl: {path: src/samebits/bench/items/pilot_smoke_bfcl.json, n: 3, sha256: 0fe700e9f996cd5739bd49f117d0ee780c1f594333d2d5d46f4d4edea0ea924a}
+  smoke_statecarry: {path: src/samebits/bench/items/pilot_smoke_statecarry2.json, n: 3, sha256: b627f6a030ace2ef6b9cc90f6593361c932033befef31600281d93f6371eab51}
+
+# StateCarry version 1: the pilot and the re-checks ran it, and configs/pilot.yaml still names its lists. Never rewritten.
+statecarry_v1:
+  entry: samebits.bench.statecarry    # samebits.bench.statecarry2 also runs a version 1 list, with this adapter
+  dataset: data/statecarry/statecarry-v1.json
+  sha256_file: data/statecarry/statecarry-v1.sha256
+  lists:
+    full:  {path: src/samebits/bench/items/statecarry_150.json, n: 150, sha256: 80ede7342c939b4818cb7b060a7056fd3b41ca4f1948d6ae68389ffd942c8090}
+    nf_half: {path: src/samebits/bench/items/nf_half_statecarry.json, n: 75, sha256: 6c9a930e6caa135e6a279660a2fe5040ad5320be02249a052ae27d72d51170fb}
+    pilot: {path: src/samebits/bench/items/pilot_statecarry.json, n: 15, sha256: c614aede5f6f9de1a3af48f4a2f5f4b1eff9fc563ed8037b11fbce82150a5586}
+    smoke: {path: src/samebits/bench/items/pilot_smoke_statecarry.json, n: 3, sha256: 7e9980d408304539e25273685250a33fe81ff61df6b12072e5a4c4f149009453}

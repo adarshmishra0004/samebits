@@ -1,0 +1,25 @@
+{
+ "bench": "bfcl",
+ "items": [
+  {
+   "category": "live_simple",
+   "id": "live_simple_78-39-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_448-144-8"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_8"
+  }
+ ],
+ "n": 3,
+ "parent": {
+  "n": 27,
+  "path": "src/samebits/bench/items/pilot_bfcl.json",
+  "sha256": "1cc71edb8b78a0b4058605662f7d255b62c469bb924653ef4b51be6a366d2327"
+ },
+ "rule": "the first pilot item of each of: live_simple, live_multiple, irrelevance",
+ "schema": "pilot-smoke/1"
+}

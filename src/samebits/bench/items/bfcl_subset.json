@@ -1,0 +1,900 @@
+{
+ "items": [
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_6"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_13"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_25"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_67"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_74"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_76"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_90"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_93"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_103"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_110"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_116"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_133"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_139"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_175"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_186"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_22"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_29"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_58"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_66"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_72"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_81"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_82"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_87"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_97"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_114"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_115"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_128"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_178"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_181"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_195"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_55"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_73"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_74"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_94"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_105"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_121"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_134"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_135"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_144"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_145"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_158"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_160"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_165"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_168"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_177"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_21"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_33"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_40"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_55"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_66"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_73"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_80"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_95"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_117"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_118"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_126"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_145"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_158"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_177"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_190"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_0"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_8"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_14"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_25"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_27"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_50"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_63"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_74"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_80"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_84"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_85"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_87"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_90"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_95"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_106"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_107"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_118"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_122"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_164"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_167"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_187"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_195"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_201"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_217"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_219"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_5-0-5"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_50-2-38"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_72-2-60"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_99-2-87"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_150-15-3"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_214-34-3"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_221-34-10"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_239-43-1"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_257-56-0"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_299-73-6"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_300-74-0"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_353-81-14"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_420-98-0"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_490-142-1"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_492-142-3"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_506-148-3"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_563-172-4"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_621-196-2"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_624-197-0"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_634-201-2"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_648-205-2"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_765-274-1"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_790-299-0"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_809-308-0"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_842-332-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_0-0-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_1-1-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_2-2-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_3-3-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_4-4-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_5-5-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_6-6-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_7-7-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_8-8-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_9-9-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_10-10-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_11-11-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_12-12-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_13-13-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_14-14-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_15-15-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_6-3-2"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_11-3-7"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_26-6-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_34-11-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_40-17-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_78-39-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_82-43-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_85-46-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_87-48-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_107-64-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_112-68-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_117-73-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_122-78-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_126-82-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_135-88-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_148-95-5"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_150-95-7"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_153-95-10"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_156-95-13"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_180-105-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_187-112-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_192-116-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_195-116-3"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_200-116-8"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_256-137-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_46-18-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_91-40-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_93-41-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_97-42-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_135-51-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_237-106-3"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_300-130-9"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_321-132-11"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_448-144-8"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_529-151-5"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_530-151-6"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_554-154-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_581-157-2"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_679-163-4"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_695-164-11"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_712-164-28"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_741-168-3"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_781-173-3"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_788-174-2"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_795-175-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_852-180-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_860-181-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_904-186-1"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_1040-267-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_1050-277-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_0-0-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_1-0-1"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_2-0-2"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_3-0-3"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_4-1-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_5-2-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_6-3-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_7-3-1"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_8-4-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_9-5-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_10-6-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_11-7-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_12-8-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_13-9-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_14-10-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_15-11-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_0-0-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_1-1-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_2-2-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_3-2-1"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_4-3-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_5-4-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_6-5-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_7-6-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_8-7-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_9-8-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_10-9-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_11-10-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_12-10-1"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_13-11-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_14-12-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_15-13-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_16-14-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_17-15-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_18-16-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_19-16-1"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_20-17-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_21-18-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_22-19-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_23-20-0"
+  }
+ ],
+ "per_category_cap": {
+  "multi_turn": 15,
+  "other": 25
+ },
+ "population": {
+  "irrelevance": 240,
+  "live_irrelevance": 884,
+  "live_multiple": 1053,
+  "live_parallel": 16,
+  "live_parallel_multiple": 24,
+  "live_relevance": 16,
+  "live_simple": 258,
+  "multi_turn_base": 200,
+  "multi_turn_long_context": 200,
+  "multi_turn_miss_func": 200,
+  "multi_turn_miss_param": 200
+ },
+ "schema": "bfcl-items/1",
+ "seed": 0,
+ "taken": {
+  "irrelevance": 25,
+  "live_irrelevance": 25,
+  "live_multiple": 25,
+  "live_parallel": 16,
+  "live_parallel_multiple": 24,
+  "live_relevance": 16,
+  "live_simple": 25,
+  "multi_turn_base": 15,
+  "multi_turn_long_context": 15,
+  "multi_turn_miss_func": 15,
+  "multi_turn_miss_param": 15
+ }
+}

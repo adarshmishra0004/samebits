@@ -1,0 +1,14 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "ledger_lines": 873,
+  "real_calls": 765,
+  "cache_hits": 108,
+  "spent_usd": 0.978699,
+  "caps_usd": {
+    "dev_smoke": 0.25,
+    "pilot": 2.0,
+    "main": null
+  },
+  "price_in": 0.3,
+  "price_out": 2.5
+}

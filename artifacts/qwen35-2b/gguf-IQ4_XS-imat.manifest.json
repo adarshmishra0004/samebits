@@ -1,0 +1,174 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-2b/gguf/IQ4_XS-imat",
+ "tier": "core",
+ "status": "built",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+ },
+ "command": "$LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-2b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-2b-imatrix.dat --output-format dat --parse-special -c 512 -ngl 999 --no-ppl && $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-2b-imatrix.dat $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-IQ4_XS-imat.gguf IQ4_XS",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv-convert: gguf==0.19.0, numpy==2.2.6, safetensors==0.8.0, torch==2.11.0, transformers==4.57.6"
+ },
+ "files": [
+  {
+   "path": "gguf/qwen35-2b-IQ4_XS-imat.gguf",
+   "bytes": 1240274144,
+   "sha256": "f52043a9b74d368dd0118a2a56f36720c463f9ca0b4e03ab652599fb5047bf81"
+  }
+ ],
+ "calibration": {
+  "source": "allenai/tulu-3-sft-mixture@b14afda60f1bbebe55d5d2fa1e4df5042f97f8be train-00000-of-00006.parquet",
+  "n_samples": 512,
+  "seed": 0,
+  "sha256": "63000a1239246d7c5b7b3c48651802f62767f77d93c594b5848691261c84e59e",
+  "format": "rendered text (llama-imatrix --parse-special)",
+  "max_tokens_per_sample": 1024,
+  "imatrix_file": "gguf/qwen35-2b-imatrix.dat",
+  "imatrix_sha256": "128f1083b16eb44526687e06c37395f61f363187415ec75812539fe3df0eef03"
+ },
+ "n_params_total": 1942653248,
+ "bpw_all": 5.062409,
+ "bpw_linear": 4.530722,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 40,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 66,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 26,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky is blue because the sun emits more red light than blue light, and blue light scatters more i"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 107,
+     "errors": [],
+     "pass": true,
+     "text_head": "1. **Be specific about the change**: Clearly describe what was changed, what was added, and what was"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-01T20:13:10Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-01T19:57:08Z",
+ "details": {
+  "tensor_bytes_total": 1229313280,
+  "n_tensors": 299,
+  "bpw_all_excl_mtp": 5.087815,
+  "n_params_excl_mtp": 1881825088,
+  "n_params_linear": 1372717056,
+  "bpw_linear_quantized_tensors_only": 5.5,
+  "by_group": {
+   "other": {
+    "n_tensors": 133,
+    "n_params": 548672,
+    "bytes": 2194688,
+    "bpw": 32.0
+   },
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 508559360,
+    "bytes": 417177600,
+    "bpw": 6.5625
+   },
+   "linear": {
+    "n_tensors": 150,
+    "n_params": 1372717056,
+    "bytes": 777424896,
+    "bpw": 4.530722
+   },
+   "mtp": {
+    "n_tensors": 15,
+    "n_params": 60828160,
+    "bytes": 32516096,
+    "bpw": 4.276453
+   }
+  },
+  "bytes_by_dtype": {
+   "IQ4_XS": 597233664,
+   "Q6_K": 417177600,
+   "Q5_K": 212664320,
+   "F32": 2237696
+  },
+  "format": "gguf",
+  "gguf_meta": {
+   "gguf_version": 3,
+   "general.architecture": "qwen35",
+   "general.name": "Qwen3.5 2B",
+   "general.size_label": "2B",
+   "qwen35.block_count": 25,
+   "qwen35.embedding_length": 2048,
+   "qwen35.nextn_predict_layers": 1,
+   "general.quantization_version": 2,
+   "general.file_type": 30
+  },
+  "parent": [
+   "gguf/qwen35-2b-BF16.gguf"
+  ],
+  "notes": null,
+  "total_gb": 1.24,
+  "grid_cmd": "llama-quantize --imatrix imatrix.dat BF16.gguf IQ4_XS"
+ }
+}

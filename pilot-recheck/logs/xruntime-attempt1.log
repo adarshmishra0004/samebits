@@ -1,0 +1,23 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[llama] canary:arith: 4 positions
+[llama] canary:tool-weather: 32 positions
+[llama] canary:no-tool-needed: 5 positions
+[llama] canary:tool-result-followup: 15 positions
+[llama] canary:countdown: 32 positions
+[llama] tool:call_flights_typed: 32 positions
+[llama] tool:call_event_nested: 32 positions
+[llama] tool:call_sql: 32 positions
+[llama] tool:mt_after_result: 24 positions
+[llama] tool:mt_tool_error: 27 positions
+Traceback (most recent call last):
+  File "~/Research_activity/samebits/scripts/xruntime_sampler.py", line 286, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "~/Research_activity/samebits/scripts/xruntime_sampler.py", line 167, in main
+    server = Llama(gguf, OUT / "logs" / "xruntime-llama-nommap.log", ("--no-mmap",))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Research_activity/samebits/scripts/xruntime_sampler.py", line 84, in __init__
+    wait_http(self.url + "/health", 900, lambda: self.p.poll() is None)
+  File "~/Research_activity/samebits/src/samebits/runner.py", line 359, in wait_http
+    raise InfrastructureError(f"process died while waiting for {url}")
+samebits.errors.InfrastructureError: process died while waiting for http://127.0.0.1:55914/health

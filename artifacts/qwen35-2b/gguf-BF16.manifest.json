@@ -1,0 +1,163 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-2b/gguf/BF16",
+ "tier": "ref",
+ "status": "built",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+ },
+ "command": "$SAMEBITS_ROOT/.venv-convert/bin/python $LLAMA_CPP/convert_hf_to_gguf.py $MODELS_DIR/hf/Qwen3.5-2B --outtype bf16 --outfile $MODELS_DIR/gguf/qwen35-2b-BF16.gguf",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv-convert: gguf==0.19.0, numpy==2.2.6, safetensors==0.8.0, torch==2.11.0, transformers==4.57.6"
+ },
+ "files": [
+  {
+   "path": "gguf/qwen35-2b-BF16.gguf",
+   "bytes": 3897385984,
+   "sha256": "13683ce798b55378e2845e8270e53bdbb8b14ade02c011ce9ffd85ebc4141352"
+  }
+ ],
+ "calibration": null,
+ "n_params_total": 1942653248,
+ "bpw_all": 16.004608,
+ "bpw_linear": 16.0,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 40,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 42,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 27,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky appears blue because the molecules in the atmosphere scatter shorter wavelengths of light, s"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 104,
+     "errors": [],
+     "pass": true,
+     "text_head": "1.  **Be specific about the change**: Clearly describe what was changed, not just the file name (e.g"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-01T20:15:52Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-01T19:53:33Z",
+ "details": {
+  "tensor_bytes_total": 3886425344,
+  "n_tensors": 299,
+  "bpw_all_excl_mtp": 16.004665,
+  "n_params_excl_mtp": 1881825088,
+  "n_params_linear": 1372717056,
+  "bpw_linear_quantized_tensors_only": null,
+  "by_group": {
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 508559360,
+    "bytes": 1017118720,
+    "bpw": 16.0
+   },
+   "other": {
+    "n_tensors": 133,
+    "n_params": 548672,
+    "bytes": 2194688,
+    "bpw": 32.0
+   },
+   "linear": {
+    "n_tensors": 150,
+    "n_params": 1372717056,
+    "bytes": 2745434112,
+    "bpw": 16.0
+   },
+   "mtp": {
+    "n_tensors": 15,
+    "n_params": 60828160,
+    "bytes": 121677824,
+    "bpw": 16.002828
+   }
+  },
+  "bytes_by_dtype": {
+   "BF16": 3884187648,
+   "F32": 2237696
+  },
+  "format": "gguf",
+  "gguf_meta": {
+   "gguf_version": 3,
+   "general.architecture": "qwen35",
+   "general.name": "Qwen3.5 2B",
+   "general.size_label": "2B",
+   "qwen35.block_count": 25,
+   "qwen35.embedding_length": 2048,
+   "general.file_type": 32,
+   "qwen35.nextn_predict_layers": 1,
+   "general.quantization_version": 2
+  },
+  "parent": [
+   "hf/Qwen3.5-2B"
+  ],
+  "notes": "converter env .venv-convert (transformers 4.57 pin); the file keeps the Qwen3.5 MTP (nextn) layer",
+  "total_gb": 3.897,
+  "grid_cmd": "convert_hf_to_gguf.py --outtype bf16"
+ }
+}

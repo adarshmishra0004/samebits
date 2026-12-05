@@ -1,0 +1,28 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-4b/mlx/dwq-4bit",
+ "tier": "core",
+ "status": "dropped",
+ "reason": "Dropped 2026-12-02 (PREREGISTRATION Decision 8): replaced by qwen35-4b/mlx/dwq-4bit-gs32, the size-matched partner of Q4_K_M (5.00 vs 5.19 bpw). The gs64 recipe as in grid.yaml did not fit in memory. Measured when it was tried: mlx_lm dwq as in grid.yaml (teacher and student on the GPU, mlx-lm defaults: batch 4, max_seq 1025, full-vocab KL, --num-samples 480) does not fit the 19.07 GB GPU working-set limit of this 24 GB Mac: Metal out-of-memory in the first validation pass, MLX peak 19.26 GB at failure (log qwen35-4b-mlx-dwq-4bit.attempt1-batch4-OOM.log). batch 1 + --grad-checkpoint passes validation but dies in the first training step (19.26 GB at failure). A recipe that fits was measured but NOT built because it changes the recipe, so the master decides: two-stage (--targets-only --target-dir, then --quantized-model <4bit-gs64 files> --target-dir), batch 1, --grad-checkpoint, teacher top-1024 logits as targets: stage 1 peak 12.85 GB, stage 2 peak 12.67 GB, validation loss 0.058 -> 0.056 in an 8-sample probe.",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+ },
+ "command": "mlx_lm dwq --bits 4 --group-size 64 --data-path <calibration>",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv: mlx==0.32.5, mlx-lm==0.32.2, numpy==2.5.5, transformers==5.24.1"
+ },
+ "files": [],
+ "calibration": null,
+ "n_params_total": null,
+ "bpw_all": null,
+ "bpw_linear": null,
+ "canary": {
+  "passed": null,
+  "details": "Dropped 2026-12-02 (PREREGISTRATION Decision 8): replaced by qwen35-4b/mlx/dwq-4bit-gs32, the size-matched partner of Q4_K_M (5.00 vs 5.19 bpw). The gs64 recipe as in grid.yaml did not fit in memory. Measured when it was tried: mlx_lm dwq as in grid.yaml (teacher and student on the GPU, mlx-lm defaults: batch 4, max_seq 1025, full-vocab KL, --num-samples 480) does not fit the 19.07 GB GPU working-set limit of this 24 GB Mac: Metal out-of-memory in the first validation pass, MLX peak 19.26 GB at failure (log qwen35-4b-mlx-dwq-4bit.attempt1-batch4-OOM.log). batch 1 + --grad-checkpoint passes validation but dies in the first training step (19.26 GB at failure). A recipe that fits was measured but NOT built because it changes the recipe, so the master decides: two-stage (--targets-only --target-dir, then --quantized-model <4bit-gs64 files> --target-dir), batch 1, --grad-checkpoint, teacher top-1024 logits as targets: stage 1 peak 12.85 GB, stage 2 peak 12.67 GB, validation loss 0.058 -> 0.056 in an 8-sample probe."
+ },
+ "created_utc": "2026-12-02T07:49:09Z"
+}

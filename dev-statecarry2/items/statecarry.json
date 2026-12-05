@@ -1,0 +1,433 @@
+{
+ "bucket_models": {
+  "64k": [
+   "qwen35-2b",
+   "qwen35-4b"
+  ]
+ },
+ "dataset": "data/statecarry/statecarry-v2-dev.json",
+ "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+ "items": [
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L1-0",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L1-1",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L1-2",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L1-3",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L1-4",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L1-5",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L2-0",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L2-1",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L2-2",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L2-3",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L2-4",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L2-5",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L3-0",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L3-1",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L3-2",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L3-3",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L3-4",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L3-5",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L4-0",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L4-1",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L4-2",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L4-3",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L4-4",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L4-5",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L5-0",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L5-1",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L5-2",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L5-3",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L5-4",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-8k-L5-5",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L1-0",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L1-1",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L1-2",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L1-3",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L1-4",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L1-5",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L2-0",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L2-1",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L2-2",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L2-3",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L2-4",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L2-5",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L3-0",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L3-1",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L3-2",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L3-3",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L3-4",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L3-5",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L4-0",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L4-1",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L4-2",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L4-3",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L4-4",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L4-5",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L5-0",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L5-1",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L5-2",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L5-3",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L5-4",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "dataset": "data/statecarry/statecarry-v2-dev.json",
+   "dataset_sha256": "634c8d5c31d4ddba33fc82c9805b9e1555effa623b585f5977d38c2ab89617f0",
+   "id": "sc2dev-32k-L5-5",
+   "prompt_tokens_max": 32640
+  }
+ ],
+ "schema": "statecarry-items/1"
+}

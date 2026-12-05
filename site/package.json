@@ -1,0 +1,31 @@
+{
+  "name": "samebits-dashboard",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "samebits dashboard v0: static trace UI (Vite + TypeScript + DuckDB-WASM)",
+  "scripts": {
+    "predev": "node scripts/ensure-data.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/ensure-data.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "fixture": "node scripts/run-py.mjs scripts/fixture.py && node scripts/run-py.mjs scripts/export.py --root fixture --out public/data",
+    "export": "node scripts/run-py.mjs scripts/export.py --root .. --out public/data",
+    "export:pilot": "node scripts/run-py.mjs scripts/export.py --root .. --output-root pilot --spec configs/pilot.yaml --out public/data",
+    "export:watch": "node scripts/run-py.mjs scripts/export.py --root .. --out public/data --watch 20",
+    "check:data": "node scripts/run-py.mjs scripts/check_data.py",
+    "check:data:pilot": "node scripts/run-py.mjs scripts/check_data.py --root .. --output-root pilot",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/",
+    "shots": "node scripts/screenshot.mjs \"http://127.0.0.1:4173/#/health\" screenshots/run-health.png \".kpis\" 1440 && node scripts/screenshot.mjs \"http://127.0.0.1:4173/#/diff?model=qwen35-4b&bench=bfcl&seed=0&item=fx_multi_turn_base_004\" screenshots/item-diff.png \".cols .turn\" 1440"
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@observablehq/plot": "^0.6.17"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

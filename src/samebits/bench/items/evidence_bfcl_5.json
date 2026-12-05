@@ -1,0 +1,24 @@
+{
+ "items": [
+  {
+   "category": "live_simple",
+   "id": "live_simple_0-0-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_1-1-0"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_0-0-0"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_0"
+  }
+ ]
+}

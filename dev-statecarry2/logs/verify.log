@@ -1,0 +1,13 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS  ledger matches the runs on disk  (6 ledger lines, 6 closed runs)
+PASS  runs: traces, chains, canaries, manifests  (6 runs; 432 events: config, pinned sampler and backend_prompt_tokens == prompt_tokens checked; trace/2: 432/432 prompts rebuilt, cache_n == 0 on 216 GGUF events, canary_expected.json unchanged for 6/6 runs, peak memory in 6/6 runs)
+PASS  artifact manifests and model files (deep)  (58 configs)
+        warning: qwen35-2b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+        warning: qwen35-2b/mlx/dwq-4bit-gs32-v1: manifest status is 'superseded', not checked
+        warning: qwen35-4b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+        warning: qwen35-4b/mlx/dwq-4bit-gs32-v1: manifest status is 'superseded', not checked
+        warning: qwen35-9b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+PASS  rescoring reproduces data/items.parquet byte for byte  (360 rows)
+PASS  claims.json rebuild (Phase 5: not implemented yet)  (no claims.json yet)
+
+VERIFIED: every check passed

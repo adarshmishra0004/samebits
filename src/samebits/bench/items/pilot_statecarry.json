@@ -1,0 +1,109 @@
+{
+ "bench": "statecarry",
+ "items": [
+  {
+   "bucket": "4k",
+   "id": "sc-4k-03",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-05",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-10",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-07",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-20",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-21",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-13",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-15",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-19",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-01",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-06",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-28",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-03",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-08",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-18",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  }
+ ],
+ "n": 15,
+ "parent": {
+  "n": 150,
+  "path": "src/samebits/bench/items/statecarry_150.json",
+  "sha256": "80ede7342c939b4818cb7b060a7056fd3b41ca4f1948d6ae68389ffd942c8090"
+ },
+ "per_stratum": {
+  "16k": 3,
+  "32k": 3,
+  "4k": 3,
+  "64k": 3,
+  "8k": 3
+ },
+ "rule": "ceil(10% of n) of every stratum, at least 1",
+ "schema": "pilot-items/1",
+ "seed": 2,
+ "stratified_by": "bucket"
+}

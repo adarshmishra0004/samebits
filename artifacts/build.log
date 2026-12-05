@@ -1,0 +1,518 @@
+2026-12-01T19:43:43Z  === p1-models session started. Pinned: llama.cpp 1715275, mlx 0.32.5, mlx-lm 0.32.2 ===
+2026-12-01T19:43:43Z  power:  -InternalBattery-0 (id=24182883) 62%; discharging; 9:04 remaining present: true
+2026-12-01T19:43:43Z  DOWNLOAD PLAN (approved 2026-12-02 in CLAUDE.md rule 1; sizes from HF API, read-only metadata call)
+2026-12-01T19:43:43Z    D1 dataset allenai/tulu-3-sft-mixture @ b14afda60f1bbebe55d5d2fa1e4df5042f97f8be file data/train-00000-of-00006.parquet = 361046463 bytes (361.0 MB). One shard; shard 0 chosen by rule first-shard.
+2026-12-01T19:43:43Z    D2 model Qwen/Qwen3.5-2B @ 15852e8c16360a2fea060d615a32b45270f8a8fc : 12 files, 4571274023 bytes (4.57 GB); weights model.safetensors-00001-of-00001.safetensors = 4548221488 bytes
+2026-12-01T19:43:43Z    D3 model Qwen/Qwen3.5-9B @ c202236235762e1c871ad0ccb60c8ee5ba337b9a : 15 files, 19329393661 bytes (19.33 GB); weights = 4 shards 5276436216 + 5335161512 + 5368717440 + 3325995712 bytes
+2026-12-01T19:43:43Z    destination: ~/llm-models/samebits/hf (hf/tulu-3-sft-mixture, hf/Qwen3.5-2B, hf/Qwen3.5-9B); free disk: 621 GB
+2026-12-01T19:43:54Z  START [download tulu shard] ~/Research_activity/samebits/.venv/bin/python - allenai/tulu-3-sft-mixture b14afda60f1bbebe55d5d2fa1e4df5042f97f8be data/train-00000-of-00006.parquet ~/llm-models/samebits/hf/tulu-3-sft-mixture 361046463
+2026-12-01T19:44:29Z  END   [download tulu shard] rc=0 elapsed=35s
+2026-12-01T19:44:29Z  disk check ok: 620 GB free (need 60)
+2026-12-01T19:44:29Z  START [download Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc] ~/Research_activity/samebits/.venv/bin/python - Qwen/Qwen3.5-2B 15852e8c16360a2fea060d615a32b45270f8a8fc ~/llm-models/samebits/hf/Qwen3.5-2B
+2026-12-01T19:50:12Z  END   [download Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc] rc=0 elapsed=343s
+2026-12-01T19:50:12Z  disk check ok: 616 GB free (need 60)
+2026-12-01T19:50:12Z  START [download Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a] $SAMEBITS_ROOT/.venv/bin/python - Qwen/Qwen3.5-9B c202236235762e1c871ad0ccb60c8ee5ba337b9a $MODELS_DIR/hf/Qwen3.5-9B
+2026-12-01T19:50:34Z  disk check ok: 616 GB free (need 60)
+2026-12-01T19:50:34Z  power: on battery, 61%
+2026-12-01T19:50:34Z  power: on battery, 61%
+2026-12-01T19:50:34Z  START [qwen35-4b gguf Q8_0] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-Q8_0.gguf.partial Q8_0
+2026-12-01T19:50:42Z  END   [qwen35-4b gguf Q8_0] rc=0 elapsed=8s
+2026-12-01T19:50:42Z  power: on battery, 60%
+2026-12-01T19:50:42Z  START [qwen35-4b gguf Q6_K] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-Q6_K.gguf.partial Q6_K
+2026-12-01T19:50:49Z  END   [qwen35-4b gguf Q6_K] rc=0 elapsed=7s
+2026-12-01T19:50:50Z  power: on battery, 60%
+2026-12-01T19:50:50Z  START [qwen35-4b gguf Q5_K_M] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-Q5_K_M.gguf.partial Q5_K_M
+2026-12-01T19:50:59Z  END   [qwen35-4b gguf Q5_K_M] rc=0 elapsed=9s
+2026-12-01T19:50:59Z  power: on battery, 59%
+2026-12-01T19:50:59Z  START [qwen35-4b gguf Q4_K_M] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-Q4_K_M.gguf.partial Q4_K_M
+2026-12-01T19:51:10Z  END   [qwen35-4b gguf Q4_K_M] rc=0 elapsed=11s
+2026-12-01T19:51:10Z  power: on battery, 59%
+2026-12-01T19:51:10Z  START [qwen35-4b imatrix (ngl=999)] $LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-4b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-4b-imatrix.dat.partial --output-format dat --parse-special -c 512 -ngl 999 --no-ppl
+2026-12-01T19:53:10Z  disk check ok: 602 GB free (need 60)
+2026-12-01T19:53:10Z  power: on battery, 56%
+2026-12-01T19:53:10Z  START [qwen35-2b gguf BF16] $SAMEBITS_ROOT/.venv-convert/bin/python $LLAMA_CPP/convert_hf_to_gguf.py $MODELS_DIR/hf/Qwen3.5-2B --outtype bf16 --outfile $MODELS_DIR/gguf/qwen35-2b-BF16.gguf.partial
+2026-12-01T19:53:33Z  END   [qwen35-2b gguf BF16] rc=0 elapsed=23s
+2026-12-01T19:53:34Z  build_gguf.sh qwen35-2b finished: BF16
+2026-12-01T19:53:47Z  END   [qwen35-4b imatrix (ngl=999)] rc=0 elapsed=157s
+2026-12-01T19:53:47Z  imatrix qwen35-4b done, sha256 01615e995bd13b531b3e05383e9b3ebc0f2b96e6ba94ae82905d19be6ec32216: $LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-4b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-4b-imatrix.dat --output-format dat --parse-special -c 512 -ngl 999 --no-ppl
+2026-12-01T19:53:47Z  START [qwen35-4b gguf Q4_K_M-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-4b-imatrix.dat $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-Q4_K_M-imat.gguf.partial Q4_K_M
+2026-12-01T19:53:58Z  disk check ok: 592 GB free (need 60)
+2026-12-01T19:53:58Z  power: on battery, 54%
+2026-12-01T19:53:58Z  START [qwen35-4b mlx mixed_4_6] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-mixed_4_6.partial -q --quant-predicate mixed_4_6
+2026-12-01T19:54:04Z  END   [qwen35-4b gguf Q4_K_M-imat] rc=0 elapsed=17s
+2026-12-01T19:54:04Z  power: on battery, 54%
+2026-12-01T19:54:04Z  START [qwen35-4b gguf IQ4_XS-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-4b-imatrix.dat $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-IQ4_XS-imat.gguf.partial IQ4_XS
+2026-12-01T19:54:04Z  END   [qwen35-4b mlx mixed_4_6] rc=0 elapsed=5s
+2026-12-01T19:54:05Z  power: on battery, 54%
+2026-12-01T19:54:05Z  START [qwen35-4b mlx 4bit-gs64] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-4bit-gs64.partial -q --q-bits 4 --q-group-size 64
+2026-12-01T19:54:10Z  END   [qwen35-4b mlx 4bit-gs64] rc=0 elapsed=5s
+2026-12-01T19:54:10Z  power: on battery, 54%
+2026-12-01T19:54:10Z  START [qwen35-4b mlx 8bit] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-8bit.partial -q --q-bits 8 --q-group-size 64
+2026-12-01T19:54:16Z  END   [qwen35-4b mlx 8bit] rc=0 elapsed=6s
+2026-12-01T19:54:17Z  power: on battery, 54%
+2026-12-01T19:54:17Z  START [qwen35-4b mlx 6bit] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-6bit.partial -q --q-bits 6 --q-group-size 64
+2026-12-01T19:54:18Z  END   [qwen35-4b gguf IQ4_XS-imat] rc=0 elapsed=14s
+2026-12-01T19:54:18Z  power: on battery, 54%
+2026-12-01T19:54:18Z  START [qwen35-4b gguf Q3_K_M-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-4b-imatrix.dat $MODELS_DIR/gguf/qwen35-4b-BF16.gguf $MODELS_DIR/gguf/qwen35-4b-Q3_K_M-imat.gguf.partial Q3_K_M
+2026-12-01T19:54:21Z  END   [qwen35-4b mlx 6bit] rc=0 elapsed=4s
+2026-12-01T19:54:21Z  power: on battery, 54%
+2026-12-01T19:54:21Z  START [qwen35-4b mlx 5bit] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-5bit.partial -q --q-bits 5 --q-group-size 64
+2026-12-01T19:54:25Z  END   [qwen35-4b mlx 5bit] rc=0 elapsed=4s
+2026-12-01T19:54:25Z  power: on battery, 53%
+2026-12-01T19:54:25Z  START [qwen35-4b mlx 4bit-gs32] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-4bit-gs32.partial -q --q-bits 4 --q-group-size 32
+2026-12-01T19:54:30Z  END   [qwen35-4b mlx 4bit-gs32] rc=0 elapsed=5s
+2026-12-01T19:54:30Z  power: on battery, 53%
+2026-12-01T19:54:30Z  START [qwen35-4b mlx mxfp4] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-mxfp4.partial -q --q-mode mxfp4
+2026-12-01T19:54:32Z  END   [qwen35-4b gguf Q3_K_M-imat] rc=0 elapsed=14s
+2026-12-01T19:54:32Z  build_gguf.sh qwen35-4b finished: BF16 Q8_0 Q6_K Q5_K_M Q4_K_M Q4_K_M-imat IQ4_XS-imat Q3_K_M-imat
+2026-12-01T19:54:33Z  END   [qwen35-4b mlx mxfp4] rc=0 elapsed=3s
+2026-12-01T19:54:33Z  power: on battery, 53%
+2026-12-01T19:54:33Z  START [qwen35-4b mlx 3bit-gs64] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-4B --mlx-path $MODELS_DIR/mlx/qwen35-4b-3bit-gs64.partial -q --q-bits 3 --q-group-size 64
+2026-12-01T19:54:36Z  END   [qwen35-4b mlx 3bit-gs64] rc=0 elapsed=3s
+2026-12-01T19:54:36Z  build_mlx.sh qwen35-4b finished: mixed_4_6 4bit-gs64 8bit 6bit 5bit 4bit-gs32 mxfp4 3bit-gs64
+2026-12-01T19:55:10Z  disk check ok: 566 GB free (need 60)
+2026-12-01T19:55:10Z  power: on battery, 53%
+2026-12-01T19:55:10Z  power: on battery, 53%
+2026-12-01T19:55:10Z  START [qwen35-2b gguf Q8_0] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q8_0.gguf.partial Q8_0
+2026-12-01T19:55:11Z  END   [qwen35-2b gguf Q8_0] rc=0 elapsed=1s
+2026-12-01T19:55:11Z  power: on battery, 53%
+2026-12-01T19:55:11Z  START [qwen35-2b gguf Q6_K] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q6_K.gguf.partial Q6_K
+2026-12-01T19:55:14Z  END   [qwen35-2b gguf Q6_K] rc=0 elapsed=3s
+2026-12-01T19:55:14Z  power: on battery, 53%
+2026-12-01T19:55:14Z  START [qwen35-2b gguf Q5_K_M] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q5_K_M.gguf.partial Q5_K_M
+2026-12-01T19:55:18Z  END   [qwen35-2b gguf Q5_K_M] rc=0 elapsed=4s
+2026-12-01T19:55:18Z  power: on battery, 53%
+2026-12-01T19:55:18Z  START [qwen35-2b gguf Q4_K_M] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q4_K_M.gguf.partial Q4_K_M
+2026-12-01T19:55:22Z  END   [qwen35-2b gguf Q4_K_M] rc=0 elapsed=4s
+2026-12-01T19:55:22Z  power: on battery, 53%
+2026-12-01T19:55:22Z  START [qwen35-2b imatrix (ngl=999)] $LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-2b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-2b-imatrix.dat.partial --output-format dat --parse-special -c 512 -ngl 999 --no-ppl
+2026-12-01T19:56:31Z  power: on battery, 51%
+2026-12-01T19:56:31Z  START [canary qwen35-4b/gguf/BF16] art canary qwen35-4b/gguf/BF16
+2026-12-01T19:56:38Z  END   [canary qwen35-4b/gguf/BF16] rc=1 elapsed=7s
+2026-12-01T19:56:38Z  canary qwen35-4b/gguf/BF16 exit=1: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. Traceback (most recent call last):   File "<frozen runpy>", line 198, in _run_module_as_main   File "<frozen runpy>", line 88, in _run_code   File "~
+2026-12-01T19:56:38Z  START [manifest qwen35-4b/gguf/BF16] art manifest qwen35-4b/gguf/BF16
+2026-12-01T19:56:42Z  END   [manifest qwen35-4b/gguf/BF16] rc=0 elapsed=4s
+2026-12-01T19:56:42Z  power: on battery, 51%
+2026-12-01T19:56:42Z  START [canary qwen35-4b/gguf/Q8_0] art canary qwen35-4b/gguf/Q8_0
+2026-12-01T19:56:49Z  END   [qwen35-2b imatrix (ngl=999)] rc=0 elapsed=87s
+2026-12-01T19:56:49Z  imatrix qwen35-2b done, sha256 128f1083b16eb44526687e06c37395f61f363187415ec75812539fe3df0eef03: $LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-2b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-2b-imatrix.dat --output-format dat --parse-special -c 512 -ngl 999 --no-ppl
+2026-12-01T19:56:49Z  START [qwen35-2b gguf Q4_K_M-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-2b-imatrix.dat $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q4_K_M-imat.gguf.partial Q4_K_M
+2026-12-01T19:57:00Z  END   [qwen35-2b gguf Q4_K_M-imat] rc=0 elapsed=11s
+2026-12-01T19:57:00Z  power: on battery, 50%
+2026-12-01T19:57:01Z  START [qwen35-2b gguf IQ4_XS-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-2b-imatrix.dat $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-IQ4_XS-imat.gguf.partial IQ4_XS
+2026-12-01T19:57:02Z  END   [canary qwen35-4b/gguf/Q8_0] rc=0 elapsed=20s
+2026-12-01T19:57:02Z  canary qwen35-4b/gguf/Q8_0 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/Q8_0: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T19:57:02Z  START [manifest qwen35-4b/gguf/Q8_0] art manifest qwen35-4b/gguf/Q8_0
+2026-12-01T19:57:06Z  END   [manifest qwen35-4b/gguf/Q8_0] rc=0 elapsed=4s
+2026-12-01T19:57:06Z  power: on battery, 50%
+2026-12-01T19:57:07Z  START [canary qwen35-4b/gguf/Q6_K] art canary qwen35-4b/gguf/Q6_K
+2026-12-01T19:57:08Z  END   [qwen35-2b gguf IQ4_XS-imat] rc=0 elapsed=7s
+2026-12-01T19:57:08Z  power: on battery, 50%
+2026-12-01T19:57:08Z  START [qwen35-2b gguf Q3_K_M-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-2b-imatrix.dat $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q3_K_M-imat.gguf.partial Q3_K_M
+2026-12-01T19:57:15Z  END   [qwen35-2b gguf Q3_K_M-imat] rc=0 elapsed=7s
+2026-12-01T19:57:15Z  build_gguf.sh qwen35-2b finished: BF16 Q8_0 Q6_K Q5_K_M Q4_K_M Q4_K_M-imat IQ4_XS-imat Q3_K_M-imat
+2026-12-01T19:57:15Z  disk check ok: 552 GB free (need 60)
+2026-12-01T19:57:15Z  power: on battery, 49%
+2026-12-01T19:57:16Z  START [qwen35-2b mlx bf16] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-bf16.partial --dtype bfloat16
+2026-12-01T19:57:21Z  END   [qwen35-2b mlx bf16] rc=0 elapsed=5s
+2026-12-01T19:57:21Z  power: on battery, 49%
+2026-12-01T19:57:21Z  START [qwen35-2b mlx mixed_4_6] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-mixed_4_6.partial -q --quant-predicate mixed_4_6
+2026-12-01T19:57:25Z  END   [qwen35-2b mlx mixed_4_6] rc=0 elapsed=4s
+2026-12-01T19:57:25Z  power: on battery, 49%
+2026-12-01T19:57:25Z  START [qwen35-2b mlx 4bit-gs64] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-4bit-gs64.partial -q --q-bits 4 --q-group-size 64
+2026-12-01T19:57:26Z  END   [canary qwen35-4b/gguf/Q6_K] rc=0 elapsed=19s
+2026-12-01T19:57:26Z  canary qwen35-4b/gguf/Q6_K exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/Q6_K: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T19:57:26Z  START [manifest qwen35-4b/gguf/Q6_K] art manifest qwen35-4b/gguf/Q6_K
+2026-12-01T19:57:28Z  END   [manifest qwen35-4b/gguf/Q6_K] rc=0 elapsed=2s
+2026-12-01T19:57:28Z  power: on battery, 49%
+2026-12-01T19:57:28Z  START [canary qwen35-4b/gguf/Q5_K_M] art canary qwen35-4b/gguf/Q5_K_M
+2026-12-01T19:57:28Z  END   [qwen35-2b mlx 4bit-gs64] rc=0 elapsed=3s
+2026-12-01T19:57:28Z  power: on battery, 49%
+2026-12-01T19:57:28Z  START [qwen35-2b mlx 8bit] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-8bit.partial -q --q-bits 8 --q-group-size 64
+2026-12-01T19:57:33Z  END   [qwen35-2b mlx 8bit] rc=0 elapsed=5s
+2026-12-01T19:57:33Z  power: on battery, 49%
+2026-12-01T19:57:33Z  START [qwen35-2b mlx 6bit] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-6bit.partial -q --q-bits 6 --q-group-size 64
+2026-12-01T19:57:38Z  END   [qwen35-2b mlx 6bit] rc=0 elapsed=5s
+2026-12-01T19:57:38Z  power: on battery, 48%
+2026-12-01T19:57:38Z  START [qwen35-2b mlx 5bit] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-5bit.partial -q --q-bits 5 --q-group-size 64
+2026-12-01T19:57:42Z  END   [qwen35-2b mlx 5bit] rc=0 elapsed=4s
+2026-12-01T19:57:43Z  power: on battery, 48%
+2026-12-01T19:57:43Z  START [qwen35-2b mlx 4bit-gs32] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-4bit-gs32.partial -q --q-bits 4 --q-group-size 32
+2026-12-01T19:57:46Z  END   [qwen35-2b mlx 4bit-gs32] rc=0 elapsed=3s
+2026-12-01T19:57:46Z  power: on battery, 48%
+2026-12-01T19:57:47Z  START [qwen35-2b mlx mxfp4] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-mxfp4.partial -q --q-mode mxfp4
+2026-12-01T19:57:50Z  END   [canary qwen35-4b/gguf/Q5_K_M] rc=0 elapsed=22s
+2026-12-01T19:57:50Z  canary qwen35-4b/gguf/Q5_K_M exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/Q5_K_M: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=Tr
+2026-12-01T19:57:50Z  START [manifest qwen35-4b/gguf/Q5_K_M] art manifest qwen35-4b/gguf/Q5_K_M
+2026-12-01T19:57:50Z  END   [qwen35-2b mlx mxfp4] rc=0 elapsed=3s
+2026-12-01T19:57:50Z  power: on battery, 48%
+2026-12-01T19:57:50Z  START [qwen35-2b mlx 3bit-gs64] $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-2B --mlx-path $MODELS_DIR/mlx/qwen35-2b-3bit-gs64.partial -q --q-bits 3 --q-group-size 64
+2026-12-01T19:57:51Z  END   [manifest qwen35-4b/gguf/Q5_K_M] rc=0 elapsed=1s
+2026-12-01T19:57:51Z  power: on battery, 48%
+2026-12-01T19:57:51Z  START [manifest qwen35-4b/gguf/Q4_K_M] art manifest qwen35-4b/gguf/Q4_K_M
+2026-12-01T19:57:53Z  END   [qwen35-2b mlx 3bit-gs64] rc=0 elapsed=3s
+2026-12-01T19:57:53Z  END   [manifest qwen35-4b/gguf/Q4_K_M] rc=0 elapsed=2s
+2026-12-01T19:57:53Z  power: on battery, 48%
+2026-12-01T19:57:53Z  START [canary qwen35-4b/gguf/Q4_K_M-imat] art canary qwen35-4b/gguf/Q4_K_M-imat
+2026-12-01T19:57:53Z  build_mlx.sh qwen35-2b finished: bf16 mixed_4_6 4bit-gs64 8bit 6bit 5bit 4bit-gs32 mxfp4 3bit-gs64
+2026-12-01T19:58:13Z  END   [canary qwen35-4b/gguf/Q4_K_M-imat] rc=0 elapsed=20s
+2026-12-01T19:58:13Z  canary qwen35-4b/gguf/Q4_K_M-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/Q4_K_M-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T19:58:13Z  START [manifest qwen35-4b/gguf/Q4_K_M-imat] art manifest qwen35-4b/gguf/Q4_K_M-imat
+2026-12-01T19:58:15Z  END   [manifest qwen35-4b/gguf/Q4_K_M-imat] rc=0 elapsed=2s
+2026-12-01T19:58:15Z  START [canary qwen35-4b/gguf/IQ4_XS-imat] art canary qwen35-4b/gguf/IQ4_XS-imat
+2026-12-01T19:58:37Z  END   [canary qwen35-4b/gguf/IQ4_XS-imat] rc=0 elapsed=22s
+2026-12-01T19:58:37Z  canary qwen35-4b/gguf/IQ4_XS-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/IQ4_XS-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T19:58:37Z  START [manifest qwen35-4b/gguf/IQ4_XS-imat] art manifest qwen35-4b/gguf/IQ4_XS-imat
+2026-12-01T19:58:38Z  END   [manifest qwen35-4b/gguf/IQ4_XS-imat] rc=0 elapsed=1s
+2026-12-01T19:58:38Z  START [canary qwen35-4b/gguf/Q3_K_M-imat] art canary qwen35-4b/gguf/Q3_K_M-imat
+2026-12-01T19:58:58Z  END   [canary qwen35-4b/gguf/Q3_K_M-imat] rc=0 elapsed=20s
+2026-12-01T19:58:59Z  canary qwen35-4b/gguf/Q3_K_M-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/Q3_K_M-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T19:58:59Z  START [manifest qwen35-4b/gguf/Q3_K_M-imat] art manifest qwen35-4b/gguf/Q3_K_M-imat
+2026-12-01T19:59:00Z  END   [manifest qwen35-4b/gguf/Q3_K_M-imat] rc=0 elapsed=1s
+2026-12-01T19:59:00Z  START [canary qwen35-4b/mlx/bf16] art canary qwen35-4b/mlx/bf16
+2026-12-01T20:08:50Z  START [manifest qwen35-4b/mlx/mixed_4_6] art manifest qwen35-4b/mlx/mixed_4_6
+2026-12-01T20:08:52Z  END   [manifest qwen35-4b/mlx/mixed_4_6] rc=0 elapsed=2s
+2026-12-01T20:08:52Z  START [canary qwen35-4b/mlx/4bit-gs64] art canary qwen35-4b/mlx/4bit-gs64
+2026-12-01T20:09:10Z  END   [canary qwen35-4b/mlx/4bit-gs64] rc=0 elapsed=18s
+2026-12-01T20:09:10Z  canary qwen35-4b/mlx/4bit-gs64 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/4bit-gs64: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:09:10Z  START [manifest qwen35-4b/mlx/4bit-gs64] art manifest qwen35-4b/mlx/4bit-gs64
+2026-12-01T20:09:12Z  END   [manifest qwen35-4b/mlx/4bit-gs64] rc=0 elapsed=2s
+2026-12-01T20:09:12Z  START [canary qwen35-4b/mlx/8bit] art canary qwen35-4b/mlx/8bit
+2026-12-01T20:09:38Z  END   [canary qwen35-4b/mlx/8bit] rc=0 elapsed=26s
+2026-12-01T20:09:38Z  canary qwen35-4b/mlx/8bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/8bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:09:38Z  START [manifest qwen35-4b/mlx/8bit] art manifest qwen35-4b/mlx/8bit
+2026-12-01T20:09:40Z  END   [manifest qwen35-4b/mlx/8bit] rc=0 elapsed=2s
+2026-12-01T20:09:41Z  START [canary qwen35-4b/mlx/6bit] art canary qwen35-4b/mlx/6bit
+2026-12-01T20:10:04Z  END   [canary qwen35-4b/mlx/6bit] rc=0 elapsed=23s
+2026-12-01T20:10:04Z  canary qwen35-4b/mlx/6bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/6bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:10:04Z  START [manifest qwen35-4b/mlx/6bit] art manifest qwen35-4b/mlx/6bit
+2026-12-01T20:10:06Z  END   [manifest qwen35-4b/mlx/6bit] rc=0 elapsed=2s
+2026-12-01T20:10:06Z  START [canary qwen35-4b/mlx/5bit] art canary qwen35-4b/mlx/5bit
+2026-12-01T20:10:29Z  END   [canary qwen35-4b/mlx/5bit] rc=0 elapsed=23s
+2026-12-01T20:10:29Z  canary qwen35-4b/mlx/5bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/5bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:10:29Z  START [manifest qwen35-4b/mlx/5bit] art manifest qwen35-4b/mlx/5bit
+2026-12-01T20:10:30Z  END   [manifest qwen35-4b/mlx/5bit] rc=0 elapsed=1s
+2026-12-01T20:10:30Z  START [canary qwen35-4b/mlx/4bit-gs32] art canary qwen35-4b/mlx/4bit-gs32
+2026-12-01T20:10:46Z  END   [canary qwen35-4b/mlx/4bit-gs32] rc=0 elapsed=16s
+2026-12-01T20:10:46Z  canary qwen35-4b/mlx/4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:10:46Z  START [manifest qwen35-4b/mlx/4bit-gs32] art manifest qwen35-4b/mlx/4bit-gs32
+2026-12-01T20:10:48Z  END   [manifest qwen35-4b/mlx/4bit-gs32] rc=0 elapsed=2s
+2026-12-01T20:10:48Z  START [canary qwen35-4b/mlx/mxfp4] art canary qwen35-4b/mlx/mxfp4
+2026-12-01T20:11:12Z  END   [canary qwen35-4b/mlx/mxfp4] rc=0 elapsed=24s
+2026-12-01T20:11:12Z  canary qwen35-4b/mlx/mxfp4 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/mxfp4: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:11:12Z  START [manifest qwen35-4b/mlx/mxfp4] art manifest qwen35-4b/mlx/mxfp4
+2026-12-01T20:11:13Z  END   [manifest qwen35-4b/mlx/mxfp4] rc=0 elapsed=1s
+2026-12-01T20:11:13Z  START [canary qwen35-4b/mlx/3bit-gs64] art canary qwen35-4b/mlx/3bit-gs64
+2026-12-01T20:11:27Z  END   [canary qwen35-4b/mlx/3bit-gs64] rc=0 elapsed=14s
+2026-12-01T20:11:27Z  canary qwen35-4b/mlx/3bit-gs64 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/3bit-gs64: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:11:27Z  START [manifest qwen35-4b/mlx/3bit-gs64] art manifest qwen35-4b/mlx/3bit-gs64
+2026-12-01T20:11:29Z  END   [manifest qwen35-4b/mlx/3bit-gs64] rc=0 elapsed=2s
+2026-12-01T20:11:29Z  build_verify.sh qwen35-4b finished (8 configs)
+2026-12-01T20:11:29Z  START [canary qwen35-2b/gguf/Q8_0] art canary qwen35-2b/gguf/Q8_0
+2026-12-01T20:11:49Z  END   [canary qwen35-2b/gguf/Q8_0] rc=0 elapsed=20s
+2026-12-01T20:11:49Z  canary qwen35-2b/gguf/Q8_0 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/Q8_0: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:11:49Z  START [manifest qwen35-2b/gguf/Q8_0] art manifest qwen35-2b/gguf/Q8_0
+2026-12-01T20:11:50Z  END   [manifest qwen35-2b/gguf/Q8_0] rc=0 elapsed=1s
+2026-12-01T20:11:50Z  START [canary qwen35-2b/gguf/Q6_K] art canary qwen35-2b/gguf/Q6_K
+2026-12-01T20:12:05Z  END   [canary qwen35-2b/gguf/Q6_K] rc=0 elapsed=15s
+2026-12-01T20:12:05Z  canary qwen35-2b/gguf/Q6_K exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/Q6_K: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:12:05Z  START [manifest qwen35-2b/gguf/Q6_K] art manifest qwen35-2b/gguf/Q6_K
+2026-12-01T20:12:06Z  END   [manifest qwen35-2b/gguf/Q6_K] rc=0 elapsed=1s
+2026-12-01T20:12:06Z  START [canary qwen35-2b/gguf/Q5_K_M] art canary qwen35-2b/gguf/Q5_K_M
+2026-12-01T20:12:23Z  END   [canary qwen35-2b/gguf/Q5_K_M] rc=0 elapsed=17s
+2026-12-01T20:12:23Z  canary qwen35-2b/gguf/Q5_K_M exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/Q5_K_M: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=Tr
+2026-12-01T20:12:23Z  START [manifest qwen35-2b/gguf/Q5_K_M] art manifest qwen35-2b/gguf/Q5_K_M
+2026-12-01T20:12:24Z  END   [manifest qwen35-2b/gguf/Q5_K_M] rc=0 elapsed=1s
+2026-12-01T20:12:24Z  START [canary qwen35-2b/gguf/Q4_K_M] art canary qwen35-2b/gguf/Q4_K_M
+2026-12-01T20:12:40Z  END   [canary qwen35-2b/gguf/Q4_K_M] rc=0 elapsed=16s
+2026-12-01T20:12:40Z  canary qwen35-2b/gguf/Q4_K_M exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/Q4_K_M: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=Tr
+2026-12-01T20:12:40Z  START [manifest qwen35-2b/gguf/Q4_K_M] art manifest qwen35-2b/gguf/Q4_K_M
+2026-12-01T20:12:41Z  END   [manifest qwen35-2b/gguf/Q4_K_M] rc=0 elapsed=1s
+2026-12-01T20:12:41Z  START [canary qwen35-2b/gguf/Q4_K_M-imat] art canary qwen35-2b/gguf/Q4_K_M-imat
+2026-12-01T20:12:54Z  END   [canary qwen35-2b/gguf/Q4_K_M-imat] rc=0 elapsed=13s
+2026-12-01T20:12:54Z  canary qwen35-2b/gguf/Q4_K_M-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/Q4_K_M-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T20:12:54Z  START [manifest qwen35-2b/gguf/Q4_K_M-imat] art manifest qwen35-2b/gguf/Q4_K_M-imat
+2026-12-01T20:12:55Z  END   [manifest qwen35-2b/gguf/Q4_K_M-imat] rc=0 elapsed=1s
+2026-12-01T20:12:55Z  START [canary qwen35-2b/gguf/IQ4_XS-imat] art canary qwen35-2b/gguf/IQ4_XS-imat
+2026-12-01T20:13:10Z  END   [canary qwen35-2b/gguf/IQ4_XS-imat] rc=0 elapsed=15s
+2026-12-01T20:13:10Z  canary qwen35-2b/gguf/IQ4_XS-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/IQ4_XS-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T20:13:10Z  START [manifest qwen35-2b/gguf/IQ4_XS-imat] art manifest qwen35-2b/gguf/IQ4_XS-imat
+2026-12-01T20:13:11Z  END   [manifest qwen35-2b/gguf/IQ4_XS-imat] rc=0 elapsed=1s
+2026-12-01T20:13:11Z  START [canary qwen35-2b/gguf/Q3_K_M-imat] art canary qwen35-2b/gguf/Q3_K_M-imat
+2026-12-01T20:13:24Z  END   [canary qwen35-2b/gguf/Q3_K_M-imat] rc=0 elapsed=13s
+2026-12-01T20:13:24Z  canary qwen35-2b/gguf/Q3_K_M-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/Q3_K_M-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T20:13:24Z  START [manifest qwen35-2b/gguf/Q3_K_M-imat] art manifest qwen35-2b/gguf/Q3_K_M-imat
+2026-12-01T20:13:25Z  END   [manifest qwen35-2b/gguf/Q3_K_M-imat] rc=0 elapsed=1s
+2026-12-01T20:13:25Z  START [canary qwen35-2b/mlx/8bit] art canary qwen35-2b/mlx/8bit
+2026-12-01T20:13:38Z  END   [canary qwen35-2b/mlx/8bit] rc=0 elapsed=13s
+2026-12-01T20:13:38Z  canary qwen35-2b/mlx/8bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/8bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:13:38Z  START [manifest qwen35-2b/mlx/8bit] art manifest qwen35-2b/mlx/8bit
+2026-12-01T20:13:39Z  END   [manifest qwen35-2b/mlx/8bit] rc=0 elapsed=1s
+2026-12-01T20:13:39Z  START [canary qwen35-2b/mlx/6bit] art canary qwen35-2b/mlx/6bit
+2026-12-01T20:13:50Z  END   [canary qwen35-2b/mlx/6bit] rc=0 elapsed=11s
+2026-12-01T20:13:50Z  canary qwen35-2b/mlx/6bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/6bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:13:50Z  START [manifest qwen35-2b/mlx/6bit] art manifest qwen35-2b/mlx/6bit
+2026-12-01T20:13:51Z  END   [manifest qwen35-2b/mlx/6bit] rc=0 elapsed=1s
+2026-12-01T20:13:51Z  START [canary qwen35-2b/mlx/5bit] art canary qwen35-2b/mlx/5bit
+2026-12-01T20:13:51Z  END   [download Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a] rc=0 elapsed=1419s
+2026-12-01T20:14:00Z  END   [canary qwen35-2b/mlx/5bit] rc=0 elapsed=9s
+2026-12-01T20:14:00Z  canary qwen35-2b/mlx/5bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/5bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:14:00Z  START [manifest qwen35-2b/mlx/5bit] art manifest qwen35-2b/mlx/5bit
+2026-12-01T20:14:01Z  END   [manifest qwen35-2b/mlx/5bit] rc=0 elapsed=1s
+2026-12-01T20:14:01Z  START [canary qwen35-2b/mlx/4bit-gs64] art canary qwen35-2b/mlx/4bit-gs64
+2026-12-01T20:14:12Z  END   [canary qwen35-2b/mlx/4bit-gs64] rc=0 elapsed=11s
+2026-12-01T20:14:12Z  canary qwen35-2b/mlx/4bit-gs64 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/4bit-gs64: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:14:12Z  START [manifest qwen35-2b/mlx/4bit-gs64] art manifest qwen35-2b/mlx/4bit-gs64
+2026-12-01T20:14:12Z  END   [manifest qwen35-2b/mlx/4bit-gs64] rc=0 elapsed=0s
+2026-12-01T20:14:13Z  START [canary qwen35-2b/mlx/4bit-gs32] art canary qwen35-2b/mlx/4bit-gs32
+2026-12-01T20:14:23Z  END   [canary qwen35-2b/mlx/4bit-gs32] rc=0 elapsed=10s
+2026-12-01T20:14:23Z  canary qwen35-2b/mlx/4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:14:23Z  START [manifest qwen35-2b/mlx/4bit-gs32] art manifest qwen35-2b/mlx/4bit-gs32
+2026-12-01T20:14:23Z  END   [manifest qwen35-2b/mlx/4bit-gs32] rc=0 elapsed=0s
+2026-12-01T20:14:23Z  START [canary qwen35-2b/mlx/mixed_4_6] art canary qwen35-2b/mlx/mixed_4_6
+2026-12-01T20:14:34Z  END   [canary qwen35-2b/mlx/mixed_4_6] rc=0 elapsed=11s
+2026-12-01T20:14:34Z  canary qwen35-2b/mlx/mixed_4_6 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/mixed_4_6: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:14:35Z  START [manifest qwen35-2b/mlx/mixed_4_6] art manifest qwen35-2b/mlx/mixed_4_6
+2026-12-01T20:14:35Z  END   [manifest qwen35-2b/mlx/mixed_4_6] rc=0 elapsed=0s
+2026-12-01T20:14:35Z  START [canary qwen35-2b/mlx/mxfp4] art canary qwen35-2b/mlx/mxfp4
+2026-12-01T20:14:47Z  END   [canary qwen35-2b/mlx/mxfp4] rc=0 elapsed=12s
+2026-12-01T20:14:47Z  canary qwen35-2b/mlx/mxfp4 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/mxfp4: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:14:47Z  START [manifest qwen35-2b/mlx/mxfp4] art manifest qwen35-2b/mlx/mxfp4
+2026-12-01T20:14:47Z  END   [manifest qwen35-2b/mlx/mxfp4] rc=0 elapsed=0s
+2026-12-01T20:14:47Z  START [canary qwen35-2b/mlx/3bit-gs64] art canary qwen35-2b/mlx/3bit-gs64
+2026-12-01T20:15:07Z  END   [canary qwen35-2b/mlx/3bit-gs64] rc=3 elapsed=20s
+2026-12-01T20:15:07Z  canary qwen35-2b/mlx/3bit-gs64 exit=3: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/3bit-gs64: canary FAIL   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=False stop=False stric
+2026-12-01T20:15:07Z  START [manifest qwen35-2b/mlx/3bit-gs64] art manifest qwen35-2b/mlx/3bit-gs64
+2026-12-01T20:15:08Z  END   [manifest qwen35-2b/mlx/3bit-gs64] rc=0 elapsed=1s
+2026-12-01T20:15:08Z  build_verify.sh qwen35-2b finished (15 configs)
+2026-12-01T20:15:37Z  START [canary qwen35-2b/gguf/BF16] art canary qwen35-2b/gguf/BF16
+2026-12-01T20:15:52Z  END   [canary qwen35-2b/gguf/BF16] rc=0 elapsed=15s
+2026-12-01T20:15:52Z  canary qwen35-2b/gguf/BF16 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/gguf/BF16: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:15:52Z  START [manifest qwen35-2b/gguf/BF16] art manifest qwen35-2b/gguf/BF16
+2026-12-01T20:15:54Z  END   [manifest qwen35-2b/gguf/BF16] rc=0 elapsed=2s
+2026-12-01T20:15:54Z  START [canary qwen35-2b/mlx/bf16] art canary qwen35-2b/mlx/bf16
+2026-12-01T20:16:13Z  END   [canary qwen35-2b/mlx/bf16] rc=0 elapsed=19s
+2026-12-01T20:16:13Z  canary qwen35-2b/mlx/bf16 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/bf16: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:16:13Z  START [manifest qwen35-2b/mlx/bf16] art manifest qwen35-2b/mlx/bf16
+2026-12-01T20:16:14Z  END   [manifest qwen35-2b/mlx/bf16] rc=0 elapsed=1s
+2026-12-01T20:16:14Z  build_verify.sh qwen35-2b finished (2 configs)
+2026-12-01T20:16:29Z  disk check ok: 525 GB free (need 60)
+2026-12-01T20:16:29Z  START [qwen35-9b gguf BF16] $SAMEBITS_ROOT/.venv-convert/bin/python $LLAMA_CPP/convert_hf_to_gguf.py $MODELS_DIR/hf/Qwen3.5-9B --outtype bf16 --outfile $MODELS_DIR/gguf/qwen35-9b-BF16.gguf.partial
+2026-12-01T20:17:49Z  END   [qwen35-9b gguf BF16] rc=0 elapsed=80s
+2026-12-01T20:18:13Z  disk check ok: 505 GB free (need 60)
+2026-12-01T20:18:13Z  START [qwen35-9b gguf Q8_0] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-Q8_0.gguf.partial Q8_0
+2026-12-01T20:18:30Z  END   [qwen35-9b gguf Q8_0] rc=0 elapsed=17s
+2026-12-01T20:18:31Z  START [qwen35-9b gguf Q6_K] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-Q6_K.gguf.partial Q6_K
+2026-12-01T20:19:26Z  END   [qwen35-9b gguf Q6_K] rc=0 elapsed=55s
+2026-12-01T20:19:26Z  START [qwen35-9b gguf Q5_K_M] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-Q5_K_M.gguf.partial Q5_K_M
+2026-12-01T20:20:41Z  END   [qwen35-9b gguf Q5_K_M] rc=0 elapsed=75s
+2026-12-01T20:20:41Z  START [qwen35-9b gguf Q4_K_M] $LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-Q4_K_M.gguf.partial Q4_K_M
+2026-12-01T20:21:44Z  END   [qwen35-9b gguf Q4_K_M] rc=0 elapsed=63s
+2026-12-01T20:21:44Z  build_gguf.sh qwen35-9b finished: Q8_0 Q6_K Q5_K_M Q4_K_M
+2026-12-01T20:21:55Z  disk check ok: 477 GB free (need 60)
+2026-12-01T20:21:55Z  START [qwen35-9b mlx 8bit] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-8bit.partial -q --q-bits 8 --q-group-size 64
+2026-12-01T20:22:03Z  END   [qwen35-9b mlx 8bit] rc=0 elapsed=8s
+2026-12-01T20:22:03Z  mlx qwen35-9b 8bit peak (OS-reported): max-rss 6.48 GB; footprint 9.71 GB; 
+2026-12-01T20:22:04Z  START [qwen35-9b mlx 6bit] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-6bit.partial -q --q-bits 6 --q-group-size 64
+2026-12-01T20:22:15Z  END   [qwen35-9b mlx 6bit] rc=0 elapsed=11s
+2026-12-01T20:22:15Z  mlx qwen35-9b 6bit peak (OS-reported): max-rss 5.27 GB; footprint 10.02 GB; 
+2026-12-01T20:22:15Z  START [qwen35-9b mlx 5bit] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-5bit.partial -q --q-bits 5 --q-group-size 64
+2026-12-01T20:22:22Z  END   [qwen35-9b mlx 5bit] rc=0 elapsed=7s
+2026-12-01T20:22:22Z  mlx qwen35-9b 5bit peak (OS-reported): max-rss 6.39 GB; footprint 10.08 GB; 
+2026-12-01T20:22:22Z  START [qwen35-9b mlx 4bit-gs64] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-4bit-gs64.partial -q --q-bits 4 --q-group-size 64
+2026-12-01T20:22:34Z  END   [qwen35-9b mlx 4bit-gs64] rc=0 elapsed=12s
+2026-12-01T20:22:34Z  mlx qwen35-9b 4bit-gs64 peak (OS-reported): max-rss 6.19 GB; footprint 11.73 GB; 
+2026-12-01T20:22:34Z  START [qwen35-9b mlx 4bit-gs32] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-4bit-gs32.partial -q --q-bits 4 --q-group-size 32
+2026-12-01T20:22:44Z  END   [qwen35-9b mlx 4bit-gs32] rc=0 elapsed=10s
+2026-12-01T20:22:44Z  mlx qwen35-9b 4bit-gs32 peak (OS-reported): max-rss 5.18 GB; footprint 9.71 GB; 
+2026-12-01T20:22:44Z  START [qwen35-9b mlx mixed_4_6] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-mixed_4_6.partial -q --quant-predicate mixed_4_6
+2026-12-01T20:23:01Z  END   [qwen35-9b mlx mixed_4_6] rc=0 elapsed=17s
+2026-12-01T20:23:01Z  mlx qwen35-9b mixed_4_6 peak (OS-reported): max-rss 4.46 GB; footprint 10.17 GB; 
+2026-12-01T20:23:01Z  START [qwen35-9b mlx mxfp4] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-mxfp4.partial -q --q-mode mxfp4
+2026-12-01T20:23:08Z  END   [qwen35-9b mlx mxfp4] rc=0 elapsed=7s
+2026-12-01T20:23:08Z  mlx qwen35-9b mxfp4 peak (OS-reported): max-rss 5.74 GB; footprint 9.30 GB; 
+2026-12-01T20:23:08Z  START [qwen35-9b mlx 3bit-gs64] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m mlx_lm convert --hf-path $MODELS_DIR/hf/Qwen3.5-9B --mlx-path $MODELS_DIR/mlx/qwen35-9b-3bit-gs64.partial -q --q-bits 3 --q-group-size 64
+2026-12-01T20:23:18Z  END   [qwen35-9b mlx 3bit-gs64] rc=0 elapsed=10s
+2026-12-01T20:23:18Z  mlx qwen35-9b 3bit-gs64 peak (OS-reported): max-rss 6.38 GB; footprint 10.62 GB; 
+2026-12-01T20:23:18Z  build_mlx.sh qwen35-9b finished: 8bit 6bit 5bit 4bit-gs64 4bit-gs32 mixed_4_6 mxfp4 3bit-gs64
+2026-12-01T20:23:28Z  START [canary qwen35-9b/gguf/Q4_K_M] art canary qwen35-9b/gguf/Q4_K_M
+2026-12-01T20:23:57Z  END   [canary qwen35-9b/gguf/Q4_K_M] rc=0 elapsed=29s
+2026-12-01T20:23:57Z  canary qwen35-9b/gguf/Q4_K_M exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/Q4_K_M: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=Tr
+2026-12-01T20:23:57Z  START [manifest qwen35-9b/gguf/Q4_K_M] art manifest qwen35-9b/gguf/Q4_K_M
+2026-12-01T20:23:59Z  END   [manifest qwen35-9b/gguf/Q4_K_M] rc=0 elapsed=2s
+2026-12-01T20:23:59Z  START [canary qwen35-9b/gguf/Q5_K_M] art canary qwen35-9b/gguf/Q5_K_M
+2026-12-01T20:24:37Z  END   [canary qwen35-9b/gguf/Q5_K_M] rc=0 elapsed=38s
+2026-12-01T20:24:37Z  canary qwen35-9b/gguf/Q5_K_M exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/Q5_K_M: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=Tr
+2026-12-01T20:24:37Z  START [manifest qwen35-9b/gguf/Q5_K_M] art manifest qwen35-9b/gguf/Q5_K_M
+2026-12-01T20:24:40Z  END   [manifest qwen35-9b/gguf/Q5_K_M] rc=0 elapsed=3s
+2026-12-01T20:24:40Z  START [canary qwen35-9b/gguf/Q6_K] art canary qwen35-9b/gguf/Q6_K
+2026-12-01T20:25:16Z  END   [canary qwen35-9b/gguf/Q6_K] rc=0 elapsed=36s
+2026-12-01T20:25:16Z  canary qwen35-9b/gguf/Q6_K exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/Q6_K: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:25:16Z  START [manifest qwen35-9b/gguf/Q6_K] art manifest qwen35-9b/gguf/Q6_K
+2026-12-01T20:25:19Z  END   [manifest qwen35-9b/gguf/Q6_K] rc=0 elapsed=3s
+2026-12-01T20:25:20Z  START [canary qwen35-9b/mlx/4bit-gs64] art canary qwen35-9b/mlx/4bit-gs64
+2026-12-01T20:25:33Z  END   [canary qwen35-9b/mlx/4bit-gs64] rc=0 elapsed=13s
+2026-12-01T20:25:33Z  canary qwen35-9b/mlx/4bit-gs64 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/4bit-gs64: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:25:33Z  START [manifest qwen35-9b/mlx/4bit-gs64] art manifest qwen35-9b/mlx/4bit-gs64
+2026-12-01T20:25:35Z  END   [manifest qwen35-9b/mlx/4bit-gs64] rc=0 elapsed=2s
+2026-12-01T20:25:35Z  START [canary qwen35-9b/mlx/4bit-gs32] art canary qwen35-9b/mlx/4bit-gs32
+2026-12-01T20:25:47Z  END   [canary qwen35-9b/mlx/4bit-gs32] rc=0 elapsed=12s
+2026-12-01T20:25:47Z  canary qwen35-9b/mlx/4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:25:47Z  START [manifest qwen35-9b/mlx/4bit-gs32] art manifest qwen35-9b/mlx/4bit-gs32
+2026-12-01T20:25:49Z  END   [manifest qwen35-9b/mlx/4bit-gs32] rc=0 elapsed=2s
+2026-12-01T20:25:49Z  START [canary qwen35-9b/mlx/mixed_4_6] art canary qwen35-9b/mlx/mixed_4_6
+2026-12-01T20:26:02Z  END   [canary qwen35-9b/mlx/mixed_4_6] rc=0 elapsed=13s
+2026-12-01T20:26:02Z  canary qwen35-9b/mlx/mixed_4_6 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/mixed_4_6: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:26:02Z  START [manifest qwen35-9b/mlx/mixed_4_6] art manifest qwen35-9b/mlx/mixed_4_6
+2026-12-01T20:26:04Z  END   [manifest qwen35-9b/mlx/mixed_4_6] rc=0 elapsed=2s
+2026-12-01T20:26:04Z  START [canary qwen35-9b/mlx/mxfp4] art canary qwen35-9b/mlx/mxfp4
+2026-12-01T20:26:15Z  END   [canary qwen35-9b/mlx/mxfp4] rc=0 elapsed=11s
+2026-12-01T20:26:15Z  canary qwen35-9b/mlx/mxfp4 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/mxfp4: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:26:15Z  START [manifest qwen35-9b/mlx/mxfp4] art manifest qwen35-9b/mlx/mxfp4
+2026-12-01T20:26:17Z  END   [manifest qwen35-9b/mlx/mxfp4] rc=0 elapsed=2s
+2026-12-01T20:26:17Z  START [canary qwen35-9b/mlx/3bit-gs64] art canary qwen35-9b/mlx/3bit-gs64
+2026-12-01T20:26:28Z  END   [canary qwen35-9b/mlx/3bit-gs64] rc=0 elapsed=11s
+2026-12-01T20:26:28Z  canary qwen35-9b/mlx/3bit-gs64 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/3bit-gs64: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=
+2026-12-01T20:26:28Z  START [manifest qwen35-9b/mlx/3bit-gs64] art manifest qwen35-9b/mlx/3bit-gs64
+2026-12-01T20:26:30Z  END   [manifest qwen35-9b/mlx/3bit-gs64] rc=0 elapsed=2s
+2026-12-01T20:26:30Z  START [canary qwen35-9b/mlx/5bit] art canary qwen35-9b/mlx/5bit
+2026-12-01T20:26:44Z  END   [canary qwen35-9b/mlx/5bit] rc=0 elapsed=14s
+2026-12-01T20:26:44Z  canary qwen35-9b/mlx/5bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/5bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:26:44Z  START [manifest qwen35-9b/mlx/5bit] art manifest qwen35-9b/mlx/5bit
+2026-12-01T20:26:46Z  END   [manifest qwen35-9b/mlx/5bit] rc=0 elapsed=2s
+2026-12-01T20:26:46Z  START [canary qwen35-9b/mlx/6bit] art canary qwen35-9b/mlx/6bit
+2026-12-01T20:27:01Z  END   [canary qwen35-9b/mlx/6bit] rc=0 elapsed=15s
+2026-12-01T20:27:01Z  canary qwen35-9b/mlx/6bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/6bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:27:01Z  START [manifest qwen35-9b/mlx/6bit] art manifest qwen35-9b/mlx/6bit
+2026-12-01T20:27:04Z  END   [manifest qwen35-9b/mlx/6bit] rc=0 elapsed=3s
+2026-12-01T20:27:04Z  build_verify.sh qwen35-9b finished (10 configs)
+2026-12-01T20:27:32Z  START [canary qwen35-4b/gguf/BF16] art canary qwen35-4b/gguf/BF16
+2026-12-01T20:27:50Z  END   [canary qwen35-4b/gguf/BF16] rc=0 elapsed=18s
+2026-12-01T20:27:50Z  canary qwen35-4b/gguf/BF16 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/gguf/BF16: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:27:50Z  START [manifest qwen35-4b/gguf/BF16] art manifest qwen35-4b/gguf/BF16
+2026-12-01T20:27:53Z  END   [manifest qwen35-4b/gguf/BF16] rc=0 elapsed=3s
+2026-12-01T20:27:53Z  START [canary qwen35-4b/mlx/bf16] art canary qwen35-4b/mlx/bf16
+2026-12-01T20:28:09Z  END   [canary qwen35-4b/mlx/bf16] rc=0 elapsed=16s
+2026-12-01T20:28:09Z  canary qwen35-4b/mlx/bf16 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/bf16: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:28:09Z  START [manifest qwen35-4b/mlx/bf16] art manifest qwen35-4b/mlx/bf16
+2026-12-01T20:28:12Z  END   [manifest qwen35-4b/mlx/bf16] rc=0 elapsed=3s
+2026-12-01T20:28:12Z  build_verify.sh qwen35-4b finished (2 configs)
+2026-12-01T20:28:12Z  START [canary qwen35-9b/gguf/Q8_0] art canary qwen35-9b/gguf/Q8_0
+2026-12-01T20:28:30Z  END   [canary qwen35-9b/gguf/Q8_0] rc=0 elapsed=18s
+2026-12-01T20:28:30Z  canary qwen35-9b/gguf/Q8_0 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/Q8_0: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True
+2026-12-01T20:28:30Z  START [manifest qwen35-9b/gguf/Q8_0] art manifest qwen35-9b/gguf/Q8_0
+2026-12-01T20:28:33Z  END   [manifest qwen35-9b/gguf/Q8_0] rc=0 elapsed=3s
+2026-12-01T20:28:33Z  START [canary qwen35-9b/mlx/8bit] art canary qwen35-9b/mlx/8bit
+2026-12-01T20:28:49Z  END   [canary qwen35-9b/mlx/8bit] rc=0 elapsed=16s
+2026-12-01T20:28:49Z  canary qwen35-9b/mlx/8bit exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/mlx/8bit: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True strict=True 
+2026-12-01T20:28:49Z  START [manifest qwen35-9b/mlx/8bit] art manifest qwen35-9b/mlx/8bit
+2026-12-01T20:28:53Z  END   [manifest qwen35-9b/mlx/8bit] rc=0 elapsed=4s
+2026-12-01T20:28:53Z  build_verify.sh qwen35-9b finished (2 configs)
+2026-12-01T20:28:59Z  disk check ok: 437 GB free (need 60)
+2026-12-01T20:28:59Z  START [qwen35-4b mlx dwq-4bit] $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --bits 4 --group-size 64 --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --mlx-path $MODELS_DIR/mlx/qwen35-4b-dwq-4bit.partial
+2026-12-01T20:29:14Z  END   [qwen35-4b mlx dwq-4bit] rc=1 elapsed=15s
+2026-12-01T20:30:33Z  dwq qwen35-4b attempt 1 (mlx-lm defaults: batch 4, max_seq 1025, no grad checkpoint): FAILED in the initial validation with Metal kIOGPUCommandBufferCallbackErrorOutOfMemory. GPU working-set limit on this Mac = 19.07 GB (mx.device_info max_recommended_working_set_size). Infra/memory failure, not model-dependent.
+2026-12-01T20:30:33Z  disk check ok: 437 GB free (need 60)
+2026-12-01T20:30:33Z  START [qwen35-4b mlx dwq-4bit] $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --bits 4 --group-size 64 --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --grad-checkpoint --mlx-path $MODELS_DIR/mlx/qwen35-4b-dwq-4bit.partial
+2026-12-01T20:30:45Z  END   [qwen35-4b mlx dwq-4bit] rc=1 elapsed=12s
+2026-12-01T20:51:27Z  disk check ok: 438 GB free (need 60)
+2026-12-01T20:51:27Z  START [qwen35-9b imatrix (ngl=999)] $LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-9b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-9b-imatrix.dat.partial --output-format dat --parse-special -c 512 -ngl 999 --no-ppl
+2026-12-01T20:55:54Z  END   [qwen35-9b imatrix (ngl=999)] rc=0 elapsed=267s
+2026-12-01T20:55:54Z  imatrix qwen35-9b done, sha256 915a6cd00e1e43370cab29729406e68d786422fae13c9e9196f6f961663805a0: $LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-9b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-9b-imatrix.dat --output-format dat --parse-special -c 512 -ngl 999 --no-ppl
+2026-12-01T20:55:54Z  START [qwen35-9b gguf Q4_K_M-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-9b-imatrix.dat $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-Q4_K_M-imat.gguf.partial Q4_K_M
+2026-12-01T20:56:32Z  END   [qwen35-9b gguf Q4_K_M-imat] rc=0 elapsed=38s
+2026-12-01T20:56:32Z  START [qwen35-9b gguf IQ4_XS-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-9b-imatrix.dat $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-IQ4_XS-imat.gguf.partial IQ4_XS
+2026-12-01T20:56:59Z  END   [qwen35-9b gguf IQ4_XS-imat] rc=0 elapsed=26s
+2026-12-01T20:56:59Z  START [qwen35-9b gguf Q3_K_M-imat] $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-9b-imatrix.dat $MODELS_DIR/gguf/qwen35-9b-BF16.gguf $MODELS_DIR/gguf/qwen35-9b-Q3_K_M-imat.gguf.partial Q3_K_M
+2026-12-01T20:57:24Z  END   [qwen35-9b gguf Q3_K_M-imat] rc=0 elapsed=25s
+2026-12-01T20:57:25Z  build_gguf.sh qwen35-9b finished: Q4_K_M-imat IQ4_XS-imat Q3_K_M-imat
+2026-12-01T20:57:33Z  START [canary qwen35-9b/gguf/Q4_K_M-imat] art canary qwen35-9b/gguf/Q4_K_M-imat
+2026-12-01T20:57:48Z  END   [canary qwen35-9b/gguf/Q4_K_M-imat] rc=0 elapsed=15s
+2026-12-01T20:57:48Z  canary qwen35-9b/gguf/Q4_K_M-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/Q4_K_M-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T20:57:48Z  START [manifest qwen35-9b/gguf/Q4_K_M-imat] art manifest qwen35-9b/gguf/Q4_K_M-imat
+2026-12-01T20:57:50Z  END   [manifest qwen35-9b/gguf/Q4_K_M-imat] rc=0 elapsed=2s
+2026-12-01T20:57:50Z  START [canary qwen35-9b/gguf/IQ4_XS-imat] art canary qwen35-9b/gguf/IQ4_XS-imat
+2026-12-01T20:58:04Z  END   [canary qwen35-9b/gguf/IQ4_XS-imat] rc=0 elapsed=14s
+2026-12-01T20:58:04Z  canary qwen35-9b/gguf/IQ4_XS-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/IQ4_XS-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T20:58:04Z  START [manifest qwen35-9b/gguf/IQ4_XS-imat] art manifest qwen35-9b/gguf/IQ4_XS-imat
+2026-12-01T20:58:06Z  END   [manifest qwen35-9b/gguf/IQ4_XS-imat] rc=0 elapsed=2s
+2026-12-01T20:58:06Z  START [canary qwen35-9b/gguf/Q3_K_M-imat] art canary qwen35-9b/gguf/Q3_K_M-imat
+2026-12-01T20:58:20Z  END   [canary qwen35-9b/gguf/Q3_K_M-imat] rc=0 elapsed=14s
+2026-12-01T20:58:20Z  canary qwen35-9b/gguf/Q3_K_M-imat exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-9b/gguf/Q3_K_M-imat: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True stri
+2026-12-01T20:58:20Z  START [manifest qwen35-9b/gguf/Q3_K_M-imat] art manifest qwen35-9b/gguf/Q3_K_M-imat
+2026-12-01T20:58:21Z  END   [manifest qwen35-9b/gguf/Q3_K_M-imat] rc=0 elapsed=1s
+2026-12-01T20:58:22Z  build_verify.sh qwen35-9b finished (3 configs)
+2026-12-01T20:58:27Z  disk check ok: 422 GB free (need 60)
+2026-12-01T20:58:27Z  START [qwen35-2b mlx dwq-4bit] $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-2B --bits 4 --group-size 64 --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --mlx-path $MODELS_DIR/mlx/qwen35-2b-dwq-4bit.partial
+2026-12-01T20:58:43Z  END   [qwen35-2b mlx dwq-4bit] rc=1 elapsed=16s
+2026-12-01T20:58:59Z  disk check ok: 422 GB free (need 60)
+2026-12-01T20:58:59Z  START [qwen35-9b mlx dwq-4bit] $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-9B --bits 4 --group-size 64 --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --mlx-path $MODELS_DIR/mlx/qwen35-9b-dwq-4bit.partial
+2026-12-01T20:59:04Z  END   [qwen35-9b mlx dwq-4bit] rc=1 elapsed=5s
+2026-12-01T21:04:20Z  DWQ probes (run by hand, scratch outputs, nothing kept): 4B batch1+grad-checkpoint single process: validation ok, OOM in first train step (peak at failure 19.26 GB, limit 19.07 GB).
+2026-12-01T21:04:20Z  DWQ probes: 4B batch4 stage1 targets-only: OOM (26.15 GB at failure); 4B batch1 stage1: ok, peak 12.85 GB; stage2 (student = 4bit-gs64 files) batch1 without grad-checkpoint: OOM in first train step (18.98 GB at failure); with --grad-checkpoint: ok, peak 12.67 GB, validation loss 0.058 -> 0.056 (8 samples).
+2026-12-01T21:04:20Z  DWQ via build_mlx.sh: 2B defaults OOM in first validation (19.27 GB at failure); 9B defaults OOM in first validation forward (20.25 GB at failure, teacher BF16 = 19.33 GB). Not-built manifests written for 4B/2B/9B dwq-4bit. Decision needed from master.
+2026-12-01T21:04:20Z  9B imatrix: BF16 GGUF, -ngl 999 fits (token_embd 2 GB and the unused MTP layer stay on CPU): 267 s. No design choice needed; all 9B -imat files come from the BF16 imatrix.
+2026-12-01T21:04:20Z  p1-models finished: 54 manifests (50 of 53 grid configs built: 48 canary pass, 1 canary FAIL qwen35-2b/mlx/3bit-gs64, fp32head canary n/a; 3 dwq-4bit not built; 9B BF16 GGUF = source).
+2026-12-01T21:06:44Z  Decision (chat, 2026-12-02): skip DWQ. dwq-4bit manifests stay not_built for 4B, 2B, 9B.
+2026-12-02T07:49:26Z  Master reversed the skip (PREREGISTRATION Decision 8): old dwq-4bit manifests are now status=dropped. dwq-4bit-gs32 builds for 4B/2B NOT started: the background launch was denied by the permission classifier because the user last said Skip DWQ in this chat and a peer message cannot approve a reversal. Waiting for the user.
+2026-12-02T07:55:20Z  === DWQ builds start: master relayed the user answer (Yes, build DWQ) after the earlier Skip DWQ. dwq-4bit-gs32 for 4B then 2B, two-stage recipe (teacher top-1024 targets, batch 1, --grad-checkpoint, --num-samples 480)
+2026-12-02T07:55:32Z  dwq-4bit-gs32 launch denied again by the permission classifier: the master relayed the user answer, but the user has not said it in this session. Nothing started. Waiting for the user to confirm here.
+2026-12-02T07:56:14Z  === DWQ builds start: the user confirmed in this chat (Yes, build DWQ). dwq-4bit-gs32 for 4B then 2B, two-stage recipe (teacher top-1024 targets, batch 1, --grad-checkpoint, --num-samples 480)
+2026-12-02T07:56:14Z  disk check ok: 420 GB free (need 60)
+2026-12-02T07:56:14Z  power: on battery, 79%
+2026-12-02T07:56:14Z  START [qwen35-4b dwq stage 1 (teacher targets)] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --target-dir $MODELS_DIR/dwq-targets/qwen35-4b --targets-only
+2026-12-02T07:58:30Z  END   [qwen35-4b dwq stage 1 (teacher targets)] rc=0 elapsed=136s
+2026-12-02T07:58:30Z  dwq qwen35-4b stage 1: {"stage": "targets", "ok": true, "mlx_peak_memory_gb": 13.0, "gpu_working_set_limit_gb": 19.07, "seconds": 134.1, "args": ["--model", "--data-path", "--num-samples", "480", "--bits", "4", "--group-size", "32", "--batch-size", "1", "--target-dir", "--targets-only"], "finished_utc": "2026-12-02T07:58:29Z"} | OS peak footprint: 19.17 GB; targets on disk: 1.0G
+2026-12-02T07:58:30Z  START [qwen35-4b dwq stage 2 (student, batch 1, grad-checkpoint)] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --grad-checkpoint --quantized-model $MODELS_DIR/mlx/qwen35-4b-4bit-gs32 --target-dir $MODELS_DIR/dwq-targets/qwen35-4b --mlx-path $MODELS_DIR/mlx/qwen35-4b-dwq-4bit-gs32.partial
+2026-12-02T09:03:13Z  END   [qwen35-4b dwq stage 2 (student, batch 1, grad-checkpoint)] rc=0 elapsed=3883s
+2026-12-02T09:03:13Z  dwq qwen35-4b stage 2: {"stage": "student", "ok": true, "mlx_peak_memory_gb": 17.01, "gpu_working_set_limit_gb": 19.07, "seconds": 3881.8, "args": ["--model", "--data-path", "--num-samples", "480", "--bits", "4", "--group-size", "32", "--batch-size", "1", "--grad-checkpoint", "--quantized-model", "--target-dir", "--mlx-path"], "finished_utc": "2026-12-02T09:03:13Z"} | OS peak footprint: 21.92 GB
+2026-12-02T09:03:13Z  dwq qwen35-4b validation lines: Validation: it=0, loss=0.053|loss=0.0332:  83%|████████▎ | 399/480 [52:22<06:24,  4.75s/it]Validation: it=199, loss=0.069|Validation: it=399, loss=0.057|Validation: it=479, loss=0.061|
+2026-12-02T09:03:13Z  build_mlx.sh qwen35-4b finished: dwq-4bit-gs32
+2026-12-02T09:03:13Z  START [canary qwen35-4b/mlx/dwq-4bit-gs32] art canary qwen35-4b/mlx/dwq-4bit-gs32
+2026-12-02T09:03:20Z  END   [canary qwen35-4b/mlx/dwq-4bit-gs32] rc=0 elapsed=7s
+2026-12-02T09:03:20Z  canary qwen35-4b/mlx/dwq-4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/dwq-4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True str
+2026-12-02T09:03:20Z  START [manifest qwen35-4b/mlx/dwq-4bit-gs32] art manifest qwen35-4b/mlx/dwq-4bit-gs32
+2026-12-02T09:03:21Z  END   [manifest qwen35-4b/mlx/dwq-4bit-gs32] rc=0 elapsed=1s
+2026-12-02T09:03:22Z  build_verify.sh qwen35-4b finished (1 configs)
+2026-12-02T09:03:22Z  disk check ok: 415 GB free (need 60)
+2026-12-02T09:03:22Z  START [qwen35-2b dwq stage 1 (teacher targets)] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-2B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --target-dir $MODELS_DIR/dwq-targets/qwen35-2b --targets-only
+2026-12-02T09:04:48Z  END   [qwen35-2b dwq stage 1 (teacher targets)] rc=0 elapsed=86s
+2026-12-02T09:04:48Z  dwq qwen35-2b stage 1: {"stage": "targets", "ok": true, "mlx_peak_memory_gb": 8.35, "gpu_working_set_limit_gb": 19.07, "seconds": 85.1, "args": ["--model", "--data-path", "--num-samples", "480", "--bits", "4", "--group-size", "32", "--batch-size", "1", "--target-dir", "--targets-only"], "finished_utc": "2026-12-02T09:04:48Z"} | OS peak footprint: 19.12 GB; targets on disk: 1.0G
+2026-12-02T09:04:48Z  START [qwen35-2b dwq stage 2 (student, batch 1, grad-checkpoint)] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-2B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --grad-checkpoint --quantized-model $MODELS_DIR/mlx/qwen35-2b-4bit-gs32 --target-dir $MODELS_DIR/dwq-targets/qwen35-2b --mlx-path $MODELS_DIR/mlx/qwen35-2b-dwq-4bit-gs32.partial
+2026-12-02T09:38:08Z  END   [qwen35-2b dwq stage 2 (student, batch 1, grad-checkpoint)] rc=0 elapsed=2000s
+2026-12-02T09:38:08Z  dwq qwen35-2b stage 2: {"stage": "student", "ok": true, "mlx_peak_memory_gb": 8.83, "gpu_working_set_limit_gb": 19.07, "seconds": 1998.3, "args": ["--model", "--data-path", "--num-samples", "480", "--bits", "4", "--group-size", "32", "--batch-size", "1", "--grad-checkpoint", "--quantized-model", "--target-dir", "--mlx-path"], "finished_utc": "2026-12-02T09:38:07Z"} | OS peak footprint: 20.72 GB
+2026-12-02T09:38:08Z  dwq qwen35-2b validation lines: Validation: it=0, loss=0.052|loss=0.0454:  83%|████████▎ | 399/480 [26:05<04:17,  3.17s/it]Validation: it=199, loss=0.048|Validation: it=399, loss=0.095|Validation: it=479, loss=0.080|
+2026-12-02T09:38:08Z  build_mlx.sh qwen35-2b finished: dwq-4bit-gs32
+2026-12-02T09:38:08Z  START [canary qwen35-2b/mlx/dwq-4bit-gs32] art canary qwen35-2b/mlx/dwq-4bit-gs32
+2026-12-02T09:38:12Z  END   [canary qwen35-2b/mlx/dwq-4bit-gs32] rc=0 elapsed=4s
+2026-12-02T09:38:12Z  canary qwen35-2b/mlx/dwq-4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/dwq-4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True str
+2026-12-02T09:38:12Z  START [manifest qwen35-2b/mlx/dwq-4bit-gs32] art manifest qwen35-2b/mlx/dwq-4bit-gs32
+2026-12-02T09:38:13Z  END   [manifest qwen35-2b/mlx/dwq-4bit-gs32] rc=0 elapsed=1s
+2026-12-02T09:38:13Z  build_verify.sh qwen35-2b finished (1 configs)
+2026-12-02T09:39:09Z  DWQ v1 done for 4B and 2B (lr 1e-6, batch 1): validation KL 4B 0.053->0.061, 2B 0.052->0.080 (worse). Master: set both aside as -v1 (status superseded) and rebuild with --learning-rate 2.5e-7. v1 folders renamed *-v1-lr1e-6, manifests mlx-dwq-4bit-gs32-v1.manifest.json. v2 staged in build_mlx.sh, NOT started (user needs to close the laptop lid).
+2026-12-02T13:43:57Z  === DWQ v2 start requested by master (user said Yes, build DWQ): 2B then 4B, --learning-rate 2.5e-7, stage-1 targets reused. The chain waits for mains power first.
+2026-12-02T13:49:57Z  disk check ok: 413 GB free (need 60)
+2026-12-02T13:49:57Z  START [qwen35-2b dwq stage 2 (student, batch 1, grad-checkpoint)] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-2B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --learning-rate 2.5e-7 --grad-checkpoint --quantized-model $MODELS_DIR/mlx/qwen35-2b-4bit-gs32 --target-dir $MODELS_DIR/dwq-targets/qwen35-2b --mlx-path $MODELS_DIR/mlx/qwen35-2b-dwq-4bit-gs32.partial
+2026-12-02T14:13:04Z  END   [qwen35-2b dwq stage 2 (student, batch 1, grad-checkpoint)] rc=0 elapsed=1387s
+2026-12-02T14:13:04Z  dwq qwen35-2b stage 2: {"stage": "student", "ok": true, "mlx_peak_memory_gb": 8.83, "gpu_working_set_limit_gb": 19.07, "seconds": 1385.9, "args": ["--model", "--data-path", "--num-samples", "480", "--bits", "4", "--group-size", "32", "--batch-size", "1", "--learning-rate", "2.5e-7", "--grad-checkpoint", "--quantized-model", "--target-dir", "--mlx-path"], "finished_utc": "2026-12-02T14:13:04Z"} | OS peak footprint: 20.95 GB
+2026-12-02T14:13:04Z  dwq qwen35-2b validation lines: Validation: it=0, loss=0.052|loss=0.0278:  83%|████████▎ | 399/480 [18:22<02:19,  1.73s/it]Validation: it=199, loss=0.034|Validation: it=399, loss=0.030|Validation: it=479, loss=0.029|
+2026-12-02T14:13:04Z  build_mlx.sh qwen35-2b finished: dwq-4bit-gs32
+2026-12-02T14:13:04Z  START [canary qwen35-2b/mlx/dwq-4bit-gs32] art canary qwen35-2b/mlx/dwq-4bit-gs32
+2026-12-02T14:13:09Z  END   [canary qwen35-2b/mlx/dwq-4bit-gs32] rc=0 elapsed=5s
+2026-12-02T14:13:09Z  canary qwen35-2b/mlx/dwq-4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-2b/mlx/dwq-4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True str
+2026-12-02T14:13:09Z  START [manifest qwen35-2b/mlx/dwq-4bit-gs32] art manifest qwen35-2b/mlx/dwq-4bit-gs32
+2026-12-02T14:13:09Z  END   [manifest qwen35-2b/mlx/dwq-4bit-gs32] rc=0 elapsed=0s
+2026-12-02T14:13:09Z  build_verify.sh qwen35-2b finished (1 configs)
+2026-12-02T14:13:09Z  disk check ok: 412 GB free (need 60)
+2026-12-02T14:13:09Z  START [qwen35-4b dwq stage 2 (student, batch 1, grad-checkpoint)] /usr/bin/time -l $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --learning-rate 2.5e-7 --grad-checkpoint --quantized-model $MODELS_DIR/mlx/qwen35-4b-4bit-gs32 --target-dir $MODELS_DIR/dwq-targets/qwen35-4b --mlx-path $MODELS_DIR/mlx/qwen35-4b-dwq-4bit-gs32.partial
+2026-12-02T15:06:39Z  END   [qwen35-4b dwq stage 2 (student, batch 1, grad-checkpoint)] rc=0 elapsed=3210s
+2026-12-02T15:06:39Z  dwq qwen35-4b stage 2: {"stage": "student", "ok": true, "mlx_peak_memory_gb": 16.87, "gpu_working_set_limit_gb": 19.07, "seconds": 3208.0, "args": ["--model", "--data-path", "--num-samples", "480", "--bits", "4", "--group-size", "32", "--batch-size", "1", "--learning-rate", "2.5e-7", "--grad-checkpoint", "--quantized-model", "--target-dir", "--mlx-path"], "finished_utc": "2026-12-02T15:06:38Z"} | OS peak footprint: 21.76 GB
+2026-12-02T15:06:39Z  dwq qwen35-4b validation lines: Validation: it=0, loss=0.053|loss=0.0232:  83%|████████▎ | 399/480 [42:31<05:19,  3.95s/it]Validation: it=199, loss=0.041|Validation: it=399, loss=0.043|Validation: it=479, loss=0.040|
+2026-12-02T15:06:39Z  build_mlx.sh qwen35-4b finished: dwq-4bit-gs32
+2026-12-02T15:06:39Z  START [canary qwen35-4b/mlx/dwq-4bit-gs32] art canary qwen35-4b/mlx/dwq-4bit-gs32
+2026-12-02T15:06:46Z  END   [canary qwen35-4b/mlx/dwq-4bit-gs32] rc=0 elapsed=7s
+2026-12-02T15:06:46Z  canary qwen35-4b/mlx/dwq-4bit-gs32 exit=0: [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used. qwen35-4b/mlx/dwq-4bit-gs32: canary PASS   call_weather         pass=True stop=True strict=True calls=['get_weather']   call_flights_typed   pass=True stop=True str
+2026-12-02T15:06:46Z  START [manifest qwen35-4b/mlx/dwq-4bit-gs32] art manifest qwen35-4b/mlx/dwq-4bit-gs32
+2026-12-02T15:06:47Z  END   [manifest qwen35-4b/mlx/dwq-4bit-gs32] rc=0 elapsed=1s
+2026-12-02T15:06:47Z  build_verify.sh qwen35-4b finished (1 configs)
+2026-12-02T15:08:18Z  DWQ v2 done (lr 2.5e-7): 2B KL 0.052->0.034->0.030->0.029, canary pass, stage 2 1386 s, peak 8.83 GB; 4B KL 0.053->0.041->0.043->0.040, canary pass, stage 2 3208 s, peak 16.87 GB. Both accepted (Decision 8). Nothing running.

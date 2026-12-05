@@ -1,0 +1,14 @@
+2026-12-02T17:44:36Z duty cycle: 10 min frozen after every 5 closed runs
+waiting for the current run to close (ledger lines: 21); runner pid 49104
+2026-12-02T18:17:50Z paused after 20261202T181314-qwen35-2b_gguf_Q4_K_M-s0-bfcl: 49104 63121; resuming in 10 min
+2026-12-02T18:27:50Z resumed
+waiting for the current run to close (ledger lines: 26); runner pid 49104
+2026-12-02T18:44:12Z paused after 20261202T184251-qwen35-2b_mlx_4bit-gs32-s0-statecarry: 49104; resuming in 10 min
+2026-12-02T18:54:12Z resumed
+2026-12-02T18:54:31Z duty cycle: 10 min frozen after at least 45 min of running
+2026-12-02T19:24:39Z the batch ended: duty cycle over
+2026-12-03T05:44:55Z duty cycle: 10 min frozen after at least 45 min of running
+waiting for the current run to close (ledger lines: 36); runner pid 84194
+2026-12-03T06:40:52Z paused after 20261203T062734-qwen35-9b_mlx_4bit-gs32-s0-bfcl: 84194; resuming in 10 min
+2026-12-03T06:50:52Z resumed
+2026-12-03T07:17:38Z the batch ended: duty cycle over

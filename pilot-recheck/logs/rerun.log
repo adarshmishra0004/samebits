@@ -1,0 +1,27 @@
+[runner] 10 runs to do, 0 already closed, 0 waiting for a model build
+[launcher] llama-server qwen35-4b-BF16.gguf on :56431 (ctx 65536)
+[runner] P1 R1 20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl
+[runner] closed 20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl: trace 1c449f0a5629
+[runner] P1 R1 20261203T171122-qwen35-4b_gguf_BF16-s0-statecarry
+[launcher] llama-server qwen35-4b-BF16.gguf on :56456 (ctx 65536)
+[runner] closed 20261203T171122-qwen35-4b_gguf_BF16-s0-statecarry: trace 3d994f654ead
+[runner] P1 R1 20261203T171152-qwen35-4b_gguf_BF16-s0-tau2
+[launcher] llama-server qwen35-4b-BF16.gguf on :56475 (ctx 65536)
+[runner] closed 20261203T171152-qwen35-4b_gguf_BF16-s0-tau2: trace 0e041e7b9015
+[runner] P1 R1 20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl
+[runner] closed 20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl: trace 80ce592d95a8
+[runner] P1 R1 20261203T172107-qwen35-4b_mlx_bf16-s0-statecarry
+[runner] closed 20261203T172107-qwen35-4b_mlx_bf16-s0-statecarry: trace 8fbe9e0e23d9
+[runner] P1 R1 20261203T172135-qwen35-4b_mlx_bf16-s0-tau2
+[runner] closed 20261203T172135-qwen35-4b_mlx_bf16-s0-tau2: trace 947031f25d98
+[launcher] llama-server qwen35-4b-Q4_K_M.gguf on :56699 (ctx 65536)
+[runner] P2 R2 20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl
+[runner] closed 20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl: trace 8d978328d5b3
+[runner] P2 R2 20261203T172854-qwen35-4b_gguf_Q4_K_M-s0-statecarry
+[launcher] llama-server qwen35-4b-Q4_K_M.gguf on :56722 (ctx 65536)
+[runner] closed 20261203T172854-qwen35-4b_gguf_Q4_K_M-s0-statecarry: trace ebe6bfee5d0b
+[runner] P2 R2 20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl
+[runner] closed 20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl: trace 6e92a97a9f74
+[runner] P2 R2 20261203T172932-qwen35-4b_mlx_4bit-gs32-s0-statecarry
+[runner] closed 20261203T172932-qwen35-4b_mlx_4bit-gs32-s0-statecarry: trace edaaddb37439
+done: 10 runs closed, 0 skipped, 0 infrastructure retries

@@ -1,0 +1,286 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-4b/mlx/dwq-4bit-gs32-v1",
+ "tier": "dropped",
+ "status": "superseded",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+ },
+ "command": "$SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --target-dir $MODELS_DIR/dwq-targets/qwen35-4b --targets-only && $SAMEBITS_ROOT/.venv/bin/python -m samebits.artifacts dwq --model $MODELS_DIR/hf/Qwen3.5-4B --data-path $MODELS_DIR/calib/tulu512 --num-samples 480 --bits 4 --group-size 32 --batch-size 1 --grad-checkpoint --quantized-model $MODELS_DIR/mlx/qwen35-4b-4bit-gs32 --target-dir $MODELS_DIR/dwq-targets/qwen35-4b --mlx-path $MODELS_DIR/mlx/qwen35-4b-dwq-4bit-gs32",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv: mlx==0.32.5, mlx-lm==0.32.2, numpy==2.5.5, transformers==5.24.1"
+ },
+ "files": [
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/README.md",
+   "bytes": 81,
+   "sha256": "748c964f9b7e5f2c3770ce013bbc0153be7c54311d9692c343b6188eefe77ac6"
+  },
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/chat_template.jinja",
+   "bytes": 7756,
+   "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+  },
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/config.json",
+   "bytes": 2878,
+   "sha256": "bc32f17a276957eb9caa71d6892f49aa2c7115db6fef2ccb32f64530725f8e17"
+  },
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/model.safetensors",
+   "bytes": 2630036689,
+   "sha256": "9dc662e018a8c1d201ad5b37ae9c8ecd7ab825bf791ae871d2ecc5dc26d57666"
+  },
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/model.safetensors.index.json",
+   "bytes": 81008,
+   "sha256": "a56b2c574c3525bc05e75d686a5b62bcfb5ee5d0b0f97b27c12132a604fd564d"
+  },
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/tokenizer.json",
+   "bytes": 19989339,
+   "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f"
+  },
+  {
+   "path": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6/tokenizer_config.json",
+   "bytes": 1502,
+   "sha256": "4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892"
+  }
+ ],
+ "calibration": {
+  "source": "allenai/tulu-3-sft-mixture@b14afda60f1bbebe55d5d2fa1e4df5042f97f8be train-00000-of-00006.parquet",
+  "n_samples": 512,
+  "seed": 0,
+  "sha256": "9773bba6b234e379b7978fc89cb79a141c0df3f613d68a25f76cf24fabec20c6",
+  "format": "JSONL {text} (mlx_lm dwq)",
+  "max_tokens_per_sample": 1024
+ },
+ "n_params_total": 4205751296,
+ "bpw_all": 5.002515,
+ "bpw_linear": 5.0,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 40,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 42,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 28,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky appears blue because sunlight is scattered by the Earth's atmosphere, with shorter blue wave"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 108,
+     "errors": [],
+     "pass": true,
+     "text_head": "Here are three short tips for writing clear commit messages:\n\n1.  **Use the imperative mood**: Start"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-02T09:03:20Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-02T09:03:13Z",
+ "details": {
+  "tensor_bytes_total": 2629916672,
+  "n_tensors": 426,
+  "bpw_all_excl_mtp": 5.002515,
+  "n_params_excl_mtp": 4205751296,
+  "n_params_linear": 3569090560,
+  "bpw_linear_quantized_tensors_only": 5.0,
+  "by_group": {
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 635699200,
+    "bytes": 397312000,
+    "bpw": 5.0
+   },
+   "other": {
+    "n_tensors": 177,
+    "n_params": 961536,
+    "bytes": 1923072,
+    "bpw": 16.0
+   },
+   "linear": {
+    "n_tensors": 248,
+    "n_params": 3569090560,
+    "bytes": 2230681600,
+    "bpw": 5.0
+   }
+  },
+  "bytes_by_dtype": {
+   "U32/q4g32-affine": 2627993600,
+   "BF16": 1923072
+  },
+  "format": "mlx",
+  "quantization_config": {
+   "group_size": 32,
+   "bits": 4,
+   "mode": "affine"
+  },
+  "quantization_per_layer_entries": 0,
+  "parent": [
+   "mlx/qwen35-4b-4bit-gs32",
+   "hf/Qwen3.5-4B"
+  ],
+  "notes": "two-stage DWQ, a memory-fitting adaptation of mlx_lm dwq (departures listed in details.recipe); samebits.artifacts dwq is mlx_lm.quant.dwq with a local-JSONL loader and a stats file",
+  "build_stats": [
+   {
+    "stage": "targets",
+    "ok": true,
+    "mlx_peak_memory_gb": 13.0,
+    "gpu_working_set_limit_gb": 19.07,
+    "seconds": 134.1,
+    "args": [
+     "--model",
+     "--data-path",
+     "--num-samples",
+     "480",
+     "--bits",
+     "4",
+     "--group-size",
+     "32",
+     "--batch-size",
+     "1",
+     "--target-dir",
+     "--targets-only"
+    ],
+    "finished_utc": "2026-12-02T07:58:29Z"
+   },
+   {
+    "stage": "student",
+    "ok": true,
+    "mlx_peak_memory_gb": 17.01,
+    "gpu_working_set_limit_gb": 19.07,
+    "seconds": 3881.8,
+    "args": [
+     "--model",
+     "--data-path",
+     "--num-samples",
+     "480",
+     "--bits",
+     "4",
+     "--group-size",
+     "32",
+     "--batch-size",
+     "1",
+     "--grad-checkpoint",
+     "--quantized-model",
+     "--target-dir",
+     "--mlx-path"
+    ],
+    "finished_utc": "2026-12-02T09:03:13Z"
+   }
+  ],
+  "recipe": {
+   "name": "two-stage DWQ, gs32 (PREREGISTRATION Decision 8)",
+   "stock": "mlx_lm dwq as shipped: teacher and student resident together, full-vocabulary KL targets, batch size 4",
+   "why_it_departs": "the stock recipe runs out of GPU memory on this Mac (19.07 GB working-set limit): measured on 4B, 2B and 9B, see artifacts/NOTES.md",
+   "departures_from_stock_dwq": [
+    "two stages: stage 1 runs the BF16 teacher alone and saves its targets (--targets-only --target-dir); stage 2 trains the student alone, so teacher and student are never on the GPU together",
+    "targets are the teacher's top-1024 logits per position with their token ids (mlx-lm's own --target-dir format), not the full 248,320-token vocabulary; the KL loss is computed on those 1024 entries",
+    "batch size 1 (mlx-lm default 4) with --grad-checkpoint (exact gradients, only saves memory)",
+    "the student starts from the plain 4bit-gs32 files (mlx_lm convert -q --q-bits 4 --q-group-size 32) instead of quantizing in-process",
+    "--num-samples 480 train + 32 validation = the 512 calibration samples (the default 2048 leaves no validation set)",
+    "calibration JSONL is read by a local loader (samebits.artifacts dwq) because the datasets package is not installed; selection, shuffling and tokenisation copy mlx_lm.quant.dwq.load_data"
+   ],
+   "unchanged_from_stock": {
+    "learning_rate": 1e-06,
+    "optimizer": "Adam, bias_correction=True",
+    "seed": 123,
+    "max_seq_length": 1025,
+    "kl_temperature": 2.0,
+    "trained_parameters": "scales and biases of the quantized layers only (6.27% of the parameters on the 4B at group size 32)"
+   }
+  },
+  "dwq_validation": {
+   "points": [
+    {
+     "it": 0,
+     "loss": 0.053
+    },
+    {
+     "it": 199,
+     "loss": 0.069
+    },
+    {
+     "it": 399,
+     "loss": 0.057
+    },
+    {
+     "it": 479,
+     "loss": 0.061
+    }
+   ],
+   "initial": 0.053,
+   "final": 0.061,
+   "final_worse_than_initial": true,
+   "metric": "KL to the teacher's top-1024 logits, 32 held-out calibration samples, kl_temperature 2.0 (mlx-lm DWQ validation)"
+  },
+  "total_gb": 2.65,
+  "grid_cmd": "two-stage DWQ (decision 8): teacher top-1024 logits, batch 1, --grad-checkpoint, --bits 4 --group-size 32, --num-samples 480",
+  "set_aside_folder": "mlx/qwen35-4b-dwq-4bit-gs32-v1-lr1e-6"
+ },
+ "superseded_by": "qwen35-4b/mlx/dwq-4bit-gs32",
+ "reason": "DWQ v1 (learning rate 1e-6, the stock value, at batch 1 instead of the stock 4, so each step is about 4x noisier). Mechanically fine (canary passed, bpw 5.00) but the validation KL did not improve and ended worse than it started; mlx-lm warned that quality will likely be degraded. Set aside as a documented failed attempt; replaced by v2 with --learning-rate 2.5e-7 (linear scaling for batch 1), PREREGISTRATION Decision 8."
+}

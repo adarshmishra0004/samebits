@@ -1,0 +1,164 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-2b/gguf/Q4_K_M",
+ "tier": "core",
+ "status": "built",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+ },
+ "command": "$LLAMA_BIN/llama-quantize $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q4_K_M.gguf Q4_K_M",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv-convert: gguf==0.19.0, numpy==2.2.6, safetensors==0.8.0, torch==2.11.0, transformers==4.57.6"
+ },
+ "files": [
+  {
+   "path": "gguf/qwen35-2b-Q4_K_M.gguf",
+   "bytes": 1322976256,
+   "sha256": "d5bd4f501162a6f319e92e5f74c680532826bd920660820d9f2987d28c80d2eb"
+  }
+ ],
+ "calibration": null,
+ "n_params_total": 1942653248,
+ "bpw_all": 5.402984,
+ "bpw_linear": 4.982097,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 40,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 90,
+     "errors": [],
+     "pass": true,
+     "text_head": ""
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 65,
+     "errors": [],
+     "pass": true,
+     "text_head": "I will query the sales database to find the number of orders returned last month."
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 32,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky appears blue because the sun emits more blue light than other colors, and this light scatter"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 149,
+     "errors": [],
+     "pass": true,
+     "text_head": "Here are three short tips for writing clear commit messages:\n\n1.  **Be Specific and Descriptive**: I"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-01T20:12:40Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-01T19:55:22Z",
+ "details": {
+  "tensor_bytes_total": 1312015616,
+  "n_tensors": 299,
+  "bpw_all_excl_mtp": 5.417075,
+  "n_params_excl_mtp": 1881825088,
+  "n_params_linear": 1372717056,
+  "bpw_linear_quantized_tensors_only": 4.982097,
+  "by_group": {
+   "other": {
+    "n_tensors": 133,
+    "n_params": 548672,
+    "bytes": 2194688,
+    "bpw": 32.0
+   },
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 508559360,
+    "bytes": 417177600,
+    "bpw": 6.5625
+   },
+   "linear": {
+    "n_tensors": 150,
+    "n_params": 1372717056,
+    "bytes": 854876160,
+    "bpw": 4.982097
+   },
+   "mtp": {
+    "n_tensors": 15,
+    "n_params": 60828160,
+    "bytes": 37767168,
+    "bpw": 4.967064
+   }
+  },
+  "bytes_by_dtype": {
+   "Q6_K": 691568640,
+   "Q4_K": 618209280,
+   "F32": 2237696
+  },
+  "format": "gguf",
+  "gguf_meta": {
+   "gguf_version": 3,
+   "general.architecture": "qwen35",
+   "general.name": "Qwen3.5 2B",
+   "general.size_label": "2B",
+   "qwen35.block_count": 25,
+   "qwen35.embedding_length": 2048,
+   "qwen35.nextn_predict_layers": 1,
+   "general.quantization_version": 2,
+   "general.file_type": 15
+  },
+  "parent": [
+   "gguf/qwen35-2b-BF16.gguf"
+  ],
+  "notes": null,
+  "total_gb": 1.323,
+  "grid_cmd": "llama-quantize BF16.gguf Q4_K_M"
+ }
+}

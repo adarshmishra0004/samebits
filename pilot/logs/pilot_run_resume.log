@@ -1,0 +1,104 @@
+[runner] 45 runs to do, 31 already closed, 0 waiting for a model build
+[launcher] llama-server qwen35-9b-Q8_0.gguf on :51113 (ctx 65536)
+[runner] P1 P1 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry
+[runner] archived the earlier attempt of 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry to attempts/3
+[runner] closed 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry: trace b24661aa616f
+[runner] P1 P1 20261203T054843-qwen35-9b_mlx_8bit-s0-bfcl
+[runner] closed 20261203T054843-qwen35-9b_mlx_8bit-s0-bfcl: trace 515b3247f678
+[runner] P1 P1 20261203T060427-qwen35-9b_mlx_8bit-s0-statecarry
+[runner] closed 20261203T060427-qwen35-9b_mlx_8bit-s0-statecarry: trace b09eede3b525
+[launcher] llama-server qwen35-9b-Q4_K_M.gguf on :51308 (ctx 65536)
+[runner] P1 P1 20261203T060750-qwen35-9b_gguf_Q4_K_M-s0-bfcl
+[runner] closed 20261203T060750-qwen35-9b_gguf_Q4_K_M-s0-bfcl: trace d0cb15461db8
+[runner] P1 P1 20261203T062342-qwen35-9b_gguf_Q4_K_M-s0-statecarry
+[runner] closed 20261203T062342-qwen35-9b_gguf_Q4_K_M-s0-statecarry: trace 0a0ee6d0a1fe
+[runner] P1 P1 20261203T062734-qwen35-9b_mlx_4bit-gs32-s0-bfcl
+[runner] closed 20261203T062734-qwen35-9b_mlx_4bit-gs32-s0-bfcl: trace d746785e6643
+[runner] P1 P1 20261203T065052-qwen35-9b_mlx_4bit-gs32-s0-statecarry
+[runner] closed 20261203T065052-qwen35-9b_mlx_4bit-gs32-s0-statecarry: trace 5378049451bd
+[runner] P1 P1 20261203T065318-qwen35-9b_mlx_4bit-gs64-s0-bfcl
+[runner] closed 20261203T065318-qwen35-9b_mlx_4bit-gs64-s0-bfcl: trace ab8f3009c830
+[runner] P1 P1 20261203T070603-qwen35-9b_mlx_4bit-gs64-s0-statecarry
+[runner] closed 20261203T070603-qwen35-9b_mlx_4bit-gs64-s0-statecarry: trace 93a2452f5f69
+[launcher] llama-server qwen35-4b-Q4_K_M-imat.gguf on :51450 (ctx 65536)
+[runner] P2 P2 20261203T070839-qwen35-4b_gguf_Q4_K_M-imat-s0-bfcl
+[runner] closed 20261203T070839-qwen35-4b_gguf_Q4_K_M-imat-s0-bfcl: trace 76af7039b6be
+[runner] P2 P2 20261203T070857-qwen35-4b_gguf_Q4_K_M-imat-s0-statecarry
+[runner] closed 20261203T070857-qwen35-4b_gguf_Q4_K_M-imat-s0-statecarry: trace 7319bfb56fd0
+[runner] P2 P2 20261203T070912-qwen35-4b_mlx_dwq-4bit-gs32-s0-bfcl
+[runner] closed 20261203T070912-qwen35-4b_mlx_dwq-4bit-gs32-s0-bfcl: trace eb9d49e0d981
+[runner] P2 P2 20261203T070929-qwen35-4b_mlx_dwq-4bit-gs32-s0-statecarry
+[runner] closed 20261203T070929-qwen35-4b_mlx_dwq-4bit-gs32-s0-statecarry: trace 9001d7593360
+[launcher] llama-server qwen35-4b-IQ4_XS-imat.gguf on :51510 (ctx 65536)
+[runner] P2 P2 20261203T070943-qwen35-4b_gguf_IQ4_XS-imat-s0-bfcl
+[runner] closed 20261203T070943-qwen35-4b_gguf_IQ4_XS-imat-s0-bfcl: trace b46dcde1d77a
+[runner] P2 P2 20261203T071001-qwen35-4b_gguf_IQ4_XS-imat-s0-statecarry
+[runner] closed 20261203T071001-qwen35-4b_gguf_IQ4_XS-imat-s0-statecarry: trace 5e9cbcac94c7
+[runner] P2 P2 20261203T071016-qwen35-4b_mlx_mixed_4_6-s0-bfcl
+[runner] closed 20261203T071016-qwen35-4b_mlx_mixed_4_6-s0-bfcl: trace 4f2a92594efa
+[runner] P2 P2 20261203T071032-qwen35-4b_mlx_mixed_4_6-s0-statecarry
+[runner] closed 20261203T071032-qwen35-4b_mlx_mixed_4_6-s0-statecarry: trace c4a3911dba6c
+[launcher] llama-server qwen35-4b-Q8_0.gguf on :51570 (ctx 65536)
+[runner] P2 P2 20261203T071045-qwen35-4b_gguf_Q8_0-s0-bfcl
+[runner] closed 20261203T071045-qwen35-4b_gguf_Q8_0-s0-bfcl: trace e4ec93098b64
+[runner] P2 P2 20261203T071107-qwen35-4b_gguf_Q8_0-s0-statecarry
+[runner] closed 20261203T071107-qwen35-4b_gguf_Q8_0-s0-statecarry: trace 9d21d3d0d319
+[launcher] llama-server qwen35-4b-Q6_K.gguf on :51602 (ctx 65536)
+[runner] P2 P2 20261203T071126-qwen35-4b_gguf_Q6_K-s0-bfcl
+[runner] closed 20261203T071126-qwen35-4b_gguf_Q6_K-s0-bfcl: trace 84451f81e266
+[runner] P2 P2 20261203T071147-qwen35-4b_gguf_Q6_K-s0-statecarry
+[runner] closed 20261203T071147-qwen35-4b_gguf_Q6_K-s0-statecarry: trace 4efcf474d945
+[launcher] llama-server qwen35-4b-Q5_K_M.gguf on :51633 (ctx 65536)
+[runner] P2 P2 20261203T071205-qwen35-4b_gguf_Q5_K_M-s0-bfcl
+[runner] closed 20261203T071205-qwen35-4b_gguf_Q5_K_M-s0-bfcl: trace 879d0e18d8c2
+[runner] P2 P2 20261203T071224-qwen35-4b_gguf_Q5_K_M-s0-statecarry
+[runner] closed 20261203T071224-qwen35-4b_gguf_Q5_K_M-s0-statecarry: trace 9fc2f9566056
+[launcher] llama-server qwen35-4b-Q3_K_M-imat.gguf on :51664 (ctx 65536)
+[runner] P2 P2 20261203T071241-qwen35-4b_gguf_Q3_K_M-imat-s0-bfcl
+[runner] closed 20261203T071241-qwen35-4b_gguf_Q3_K_M-imat-s0-bfcl: trace ccf28b8f5682
+[runner] P2 P2 20261203T071259-qwen35-4b_gguf_Q3_K_M-imat-s0-statecarry
+[runner] closed 20261203T071259-qwen35-4b_gguf_Q3_K_M-imat-s0-statecarry: trace effd03f101dc
+[runner] P2 P2 20261203T071315-qwen35-4b_mlx_8bit-s0-bfcl
+[runner] closed 20261203T071315-qwen35-4b_mlx_8bit-s0-bfcl: trace 6bd7e822a79d
+[runner] P2 P2 20261203T071336-qwen35-4b_mlx_8bit-s0-statecarry
+[runner] closed 20261203T071336-qwen35-4b_mlx_8bit-s0-statecarry: trace 683ff5804dd1
+[runner] P2 P2 20261203T071352-qwen35-4b_mlx_6bit-s0-bfcl
+[runner] closed 20261203T071352-qwen35-4b_mlx_6bit-s0-bfcl: trace befc9792fe36
+[runner] P2 P2 20261203T071410-qwen35-4b_mlx_6bit-s0-statecarry
+[runner] closed 20261203T071410-qwen35-4b_mlx_6bit-s0-statecarry: trace e52389f94dff
+[runner] P2 P2 20261203T071424-qwen35-4b_mlx_5bit-s0-bfcl
+[runner] closed 20261203T071424-qwen35-4b_mlx_5bit-s0-bfcl: trace 62dee1355cd8
+[runner] P2 P2 20261203T071441-qwen35-4b_mlx_5bit-s0-statecarry
+[runner] closed 20261203T071441-qwen35-4b_mlx_5bit-s0-statecarry: trace 582521b08f7d
+[runner] P2 P2 20261203T071454-qwen35-4b_mlx_3bit-gs64-s0-bfcl
+[runner] closed 20261203T071454-qwen35-4b_mlx_3bit-gs64-s0-bfcl: trace 406dda6ce582
+[runner] P2 P2 20261203T071510-qwen35-4b_mlx_3bit-gs64-s0-statecarry
+[runner] closed 20261203T071510-qwen35-4b_mlx_3bit-gs64-s0-statecarry: trace b7189619bccc
+[runner] P2 P2 20261203T071522-qwen35-4b_mlx_mxfp4-s0-bfcl
+[runner] closed 20261203T071522-qwen35-4b_mlx_mxfp4-s0-bfcl: trace 510dd0c46362
+[runner] P2 P2 20261203T071537-qwen35-4b_mlx_mxfp4-s0-statecarry
+[runner] closed 20261203T071537-qwen35-4b_mlx_mxfp4-s0-statecarry: trace 7b5359d73c6f
+[runner] P2 P2 20261203T071550-qwen35-4b_mlx_4bit-gs64-fp32head-s0-bfcl
+[runner] closed 20261203T071550-qwen35-4b_mlx_4bit-gs64-fp32head-s0-bfcl: trace 9d28f3ad0b8d
+[runner] P2 P2 20261203T071606-qwen35-4b_mlx_4bit-gs64-fp32head-s0-statecarry
+[runner] closed 20261203T071606-qwen35-4b_mlx_4bit-gs64-fp32head-s0-statecarry: trace f053b693a99a
+[launcher] llama-server qwen35-2b-Q4_K_M-imat.gguf on :51868 (ctx 65536)
+[runner] P2 P2 20261203T071619-qwen35-2b_gguf_Q4_K_M-imat-s0-bfcl
+[runner] closed 20261203T071619-qwen35-2b_gguf_Q4_K_M-imat-s0-bfcl: trace d42c40372982
+[runner] P2 P2 20261203T071630-qwen35-2b_gguf_Q4_K_M-imat-s0-statecarry
+[runner] closed 20261203T071630-qwen35-2b_gguf_Q4_K_M-imat-s0-statecarry: trace f8306ba61bb6
+[runner] P2 P2 20261203T071639-qwen35-2b_mlx_dwq-4bit-gs32-s0-bfcl
+[runner] closed 20261203T071639-qwen35-2b_mlx_dwq-4bit-gs32-s0-bfcl: trace d18d5bd43a81
+[runner] P2 P2 20261203T071649-qwen35-2b_mlx_dwq-4bit-gs32-s0-statecarry
+[runner] closed 20261203T071649-qwen35-2b_mlx_dwq-4bit-gs32-s0-statecarry: trace 72fce9ee3389
+[launcher] llama-server qwen35-2b-IQ4_XS-imat.gguf on :51925 (ctx 65536)
+[runner] P2 P2 20261203T071657-qwen35-2b_gguf_IQ4_XS-imat-s0-bfcl
+[runner] closed 20261203T071657-qwen35-2b_gguf_IQ4_XS-imat-s0-bfcl: trace 329b1bebba3c
+[runner] P2 P2 20261203T071708-qwen35-2b_gguf_IQ4_XS-imat-s0-statecarry
+[runner] closed 20261203T071708-qwen35-2b_gguf_IQ4_XS-imat-s0-statecarry: trace e7d2e7bf8e7f
+[runner] P2 P2 20261203T071716-qwen35-2b_mlx_mixed_4_6-s0-bfcl
+[runner] closed 20261203T071716-qwen35-2b_mlx_mixed_4_6-s0-bfcl: trace 1f73db9b0f54
+[runner] P2 P2 20261203T071727-qwen35-2b_mlx_mixed_4_6-s0-statecarry
+[runner] closed 20261203T071727-qwen35-2b_mlx_mixed_4_6-s0-statecarry: trace 2c67552b2a98
+done: 45 runs closed, 31 skipped, 1 infrastructure retries
+exit 0

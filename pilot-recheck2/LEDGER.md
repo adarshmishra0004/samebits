@@ -1,0 +1,19 @@
+# LEDGER
+
+One line per closed run. Append only. Commit this file the day a run closes (PLAN.md §2).
+
+- `trace_last_hash`: the chain head in the trace's close record. Rewriting a trace cannot reproduce it.
+- `run_json_sha256`, `results_sha256`: hashes of `run.json` and `results.jsonl` as they were when the run closed.
+- `prev_line_sha256`: sha256 of the entry line before this one (64 zeros for the first), so a line cannot be edited,
+  removed or reordered without breaking every line after it.
+- The first three columns are the contract (docs/CONTRACTS.md §8); the rest extend it.
+
+| run_id | trace_last_hash | date | n_events | run_json_sha256 | results_sha256 | prev_line_sha256 |
+|---|---|---|---|---|---|---|
+| 20261203T181009-qwen35-4b_gguf_BF16-s0-bfcl | 2c01cbddf15aa37ecebc2d4fa9120748c825e252bb9e3336dd7f7815e01d87b8 | 2026-12-03 | 15 | 5f2491c6ccc46ff1fc3a20098f3fefd81c25f3bb830ad1043320ace6dafdeb14 | 5b849848f8400e2285152c473bb47557ebd5d2efd9db20c84f502f0572945371 | 0000000000000000000000000000000000000000000000000000000000000000 |
+| 20261203T181048-qwen35-4b_gguf_BF16-s0-statecarry | b30b98ebc6b0bf980d0ddc4673ff5269bd4741543647372ee0c6ee5c8104a11e | 2026-12-03 | 15 | eeba942cc336741291ba02fee1a9c309edc788ebf39cddbab5d9cbab192d311a | 7cfc6315bf188ba0898fb7a033e129fb38790d1142a100163db701a0302d53ba | 3494d0e18cac22aa3be0daac819412035fad4f1b0b599874948d0e31300c027b |
+| 20261203T181122-qwen35-4b_gguf_Q4_K_M-s0-bfcl | 495ac0d98416634aa2593a743800aca1e7e24991f935517d7dfffadd70432476 | 2026-12-03 | 15 | 35b9420efefd2028bfed88a519ff46db476978428e89df16b13890218cf1cb47 | 195c5c6e4ee93370f4795cf819fe77fed5586a916ed4a5a654f019141a9e4de1 | e5b6bc25148705d761c7f05cf38f75c1186675ba21d40dc6ea02e453c1b52ec9 |
+| 20261203T181143-qwen35-4b_gguf_Q4_K_M-s0-statecarry | 335e25f8279ca735456f816ecc6759fba0d3c7fa65b4f77a2632bac2a837edc7 | 2026-12-03 | 15 | 6c625bca4a6feed5d0b3cc65936b3d65a34de76bb0a928b7f701a407ef3ea9db | 7cfc6315bf188ba0898fb7a033e129fb38790d1142a100163db701a0302d53ba | 16dd0527b6bc94c756465e7cb8bb4aa5d6e8e6247a2eefe535e204fc87003cd2 |
+| 20261203T181205-qwen35-9b_gguf_Q8_0-s0-bfcl | f7f6153ed46f23123a452eb7f225f0285a60d1e7103acbb3a6e7d7a622c37892 | 2026-12-03 | 15 | eca19cf8be8ec2cc380550569527b75a02996ee8551266c67458f3df50ce5696 | 55ce02c9fc4f8f81cbd27aa5e943d4ddff9fdfa97c65f6d8899853c14d193ec7 | 81b6d714ab8c16f31bb6a724e98bed02df8eb4e9736c2e968b2e6953d4c1177b |
+| 20261203T181245-qwen35-9b_gguf_Q8_0-s0-statecarry | 7c2b265ee9234d75b978e39506e133201673443fbc4afe3fe8f7ee582606353d | 2026-12-03 | 15 | ec5c06267b34ee6d488087599c23d89338977a87db3ee71ea70f2680685696cf | d16d4f391406589b00bff0b5e79c35049b3295d0d4f315330a26f945a973d788 | 9734b04ba9b70919f8e9a7aa2bc333bec6470f43c7e1c864e97f740d5d93826f |
+| 20261203T181325-qwen35-4b_gguf_BF16-s0-tau2 | e930852fce77b7691e92b3d6a26e08e23f49deb5d4ac64479be5a2e0f382769c | 2026-12-03 | 71 | 1716850aa560efe6018c05d20a4279f3177f0c886d693ae90111c9fb1138ac9e | a26b07f01555f91d4a7ba7b6a83107cfc98d035d0a6a2f8b9722ad754e784550 | 63f3c4aca39c90aab9467d5d508dc0ddd3291fbf38e74742239fa85a11232fa7 |

@@ -1,0 +1,25 @@
+{
+ "results": [
+  {
+   "config_id": "qwen35-4b/mlx/4bit-gs64",
+   "stable_start_vs_end": true,
+   "hash": "6c2bac28dcd57ab66d4c446e892fe5231f2a7c76841cb95f37cd1df9cc1680a8",
+   "fp32_head": [
+    "False"
+   ],
+   "decode_tok_per_s": 94.2
+  },
+  {
+   "config_id": "qwen35-4b/mlx/4bit-gs64-fp32head",
+   "stable_start_vs_end": true,
+   "hash": "6c2bac28dcd57ab66d4c446e892fe5231f2a7c76841cb95f37cd1df9cc1680a8",
+   "fp32_head": [
+    "True"
+   ],
+   "decode_tok_per_s": 94.8
+  }
+ ],
+ "leading_tokens_identical_to_first_config": {
+  "qwen35-4b/mlx/4bit-gs64-fp32head": "5/5 prompts"
+ }
+}

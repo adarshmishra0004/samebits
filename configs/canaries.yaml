@@ -1,0 +1,64 @@
+# Canary prompts (PLAN.md §2). Five fixed prompts, sent through the proxy at the start and at
+# the end of every run. The model's output tokens must be bit-identical every time for the same
+# config and sampler: the first observation of a config is stored in runs/canary_expected.json,
+# every later one must match it. A mismatch aborts the batch.
+#
+# Do not edit after the first run: the sha256 of this resolved content is part of the stored
+# expectation, so a changed prompt is reported instead of silently re-baselined.
+version: 1
+max_tokens: 160      # sent in the request; the proxy ignores it when it pins sampling (override mode)
+
+tools:
+  get_weather:
+    description: Get the current weather for a city.
+    parameters:
+      type: object
+      properties:
+        city: {type: string, description: City name}
+        unit: {type: string, enum: [celsius, fahrenheit]}
+      required: [city]
+  search_flights:
+    description: Search flights between two airports on a date.
+    parameters:
+      type: object
+      properties:
+        origin: {type: string}
+        destination: {type: string}
+        date: {type: string, description: ISO date}
+      required: [origin, destination, date]
+
+prompts:
+  - id: arith                       # short factual answer, no tools offered
+    messages:
+      - {role: user, content: "What is 17 multiplied by 23? Answer with just the number."}
+  - id: tool-weather                # a tool call is expected
+    tools: [get_weather, search_flights]
+    messages:
+      - {role: user, content: "What is the weather in Pune right now? Use celsius."}
+  - id: no-tool-needed              # tools are offered but none is needed
+    tools: [get_weather, search_flights]
+    messages:
+      - {role: user, content: "Say hello in exactly three words."}
+  - id: tool-result-followup        # answer from a tool result already in the conversation
+    tools: [get_weather]
+    messages:
+      - {role: user, content: "What is the weather in Pune right now? Use celsius."}
+      - role: assistant
+        content: ""
+        tool_calls:
+          - {id: call_canary_1, type: function, function: {name: get_weather, arguments: "{\"city\": \"Pune\", \"unit\": \"celsius\"}"}}
+      - {role: tool, tool_call_id: call_canary_1, name: get_weather, content: "{\"temp_c\": 31, \"sky\": \"clear\"}"}
+  - id: countdown                   # a longer greedy generation
+    messages:
+      - {role: user, content: "Count from 1 to 20, separated by commas, and write nothing else."}
+
+# One sampled canary (docs/briefs/p2-pilot-fixes.md, decision 18): drawn with the study's sampler and a fixed seed, so
+# the sampler path that the greedy canaries skip is exercised. Deterministic within a runtime (an expectation per config,
+# turns 2 and 3). It is not part of the greedy set's sha256 above.
+sampled:
+  id: sampled-draw
+  seed: 20261203
+  max_tokens: 160
+  sampler: {temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0}     # as configs/study.yaml `sampling`
+  messages:
+    - {role: user, content: "Write a short story about a lighthouse keeper in about eighty words."}

@@ -1,0 +1,304 @@
+{
+ "bench": "bfcl",
+ "items": [
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_67",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_90",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_93",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_133",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_97",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_114",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_178",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_195",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_94",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_135",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_160",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_177",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_21",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_40",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_95",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_117",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_25",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_63",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_80",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_118",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_122",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_201",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_217",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_150-15-3",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_221-34-10",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_239-43-1",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_420-98-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_490-142-1",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_621-196-2",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_809-308-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_3-3-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_8-8-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_13-13-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_14-14-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_78-39-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_82-43-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_85-46-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_122-78-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_187-112-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_192-116-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_200-116-8",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_93-41-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_300-130-9",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_530-151-6",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_581-157-2",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_695-164-11",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_781-173-3",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_795-175-1",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_1-0-1",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_8-4-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_11-7-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_14-10-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_3-2-1",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_6-5-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_9-8-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_15-13-0",
+   "trajectory": "gguf"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_18-16-0",
+   "trajectory": "mlx"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_23-20-0",
+   "trajectory": "mlx"
+  }
+ ],
+ "n": 58,
+ "parent": {
+  "n": 216,
+  "path": "src/samebits/bench/items/bfcl_subset.json",
+  "sha256": "3b8a4ce39c8bdb906e164ac7aa6451de931578bfe28ad9a4510a94c53f148f9e"
+ },
+ "rule": "ceil(n/4) of every stratum; reference runtime alternates in the seeded order",
+ "schema": "mechanism-items/1",
+ "seed": 3
+}

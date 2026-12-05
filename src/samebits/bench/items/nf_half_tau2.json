@@ -1,0 +1,165 @@
+{
+ "bench": "tau2",
+ "items": [
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "111"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "94"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "75"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "62"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "45"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "36"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "52"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "90"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "84"
+  },
+  {
+   "domain": "retail",
+   "split": "base",
+   "task_id": "10"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "3"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "32"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "29"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "20"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "39"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "5"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "30"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "2"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "7"
+  },
+  {
+   "domain": "airline",
+   "split": "base",
+   "task_id": "37"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[service_issue]airplane_mode_on|break_apn_settings|unseat_sim_card[PERSONA:None]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|bad_vpn|data_mode_off|data_saver_mode_on|user_abroad_roaming_disabled_off[PERSONA:Hard]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mms_issue]bad_network_preference|data_mode_off|user_abroad_roaming_disabled_on[PERSONA:None]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[service_issue]overdue_bill_suspension|unseat_sim_card[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_storage_permission|data_mode_off|data_usage_exceeded|unseat_sim_card[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|data_saver_mode_on|user_abroad_roaming_disabled_on[PERSONA:None]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|user_abroad_roaming_enabled_off[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]"
+  }
+ ],
+ "n": 30,
+ "parent": {
+  "n": 60,
+  "path": "src/samebits/bench/items/tau2_subset_60.json",
+  "sha256": "c484c7a1ff7a8d46546271b31eb0be90d3e373d87c5cd86ea402264459bdcac5"
+ },
+ "rule": "ceil(n/2) of every stratum",
+ "schema": "nf-half/1",
+ "seed": 1,
+ "stratified_by": "domain"
+}

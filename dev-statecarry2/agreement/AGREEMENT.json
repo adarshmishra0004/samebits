@@ -1,0 +1,107 @@
+{
+ "bfcl_category_accuracy": {},
+ "by_bench": {
+  "statecarry": {
+   "agree": 360,
+   "disagree": 0,
+   "episodes": 360,
+   "no_official_verdict": 0,
+   "parquet_differs": 0
+  }
+ },
+ "disagreements": [],
+ "n_episodes": 360,
+ "notes": [],
+ "ok": true,
+ "schema": "agreement/1",
+ "statecarry_hand_check": [
+  {
+   "config_id": "qwen35-9b/gguf/Q8_0",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "booking_code": "SGV8EV",
+       "departure_date": "2026-11-23",
+       "seat": "35A"
+      },
+      "name": "check_in"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "booking_code": "25KGGB",
+      "departure_date": "2026-11-14",
+      "seat": "35A"
+     },
+     "name": "check_in"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc2dev-32k-L5-2:s0",
+   "official": false,
+   "ours": false
+  },
+  {
+   "config_id": "qwen35-9b/gguf/Q8_0",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "asset_tag": "AT-DBDZY",
+       "assignee_id": "AGT-6560",
+       "ticket_id": 811784
+      },
+      "name": "escalate_ticket"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "asset_tag": "AT-DBDZY",
+      "assignee_id": "AGT-6560",
+      "ticket_id": 811784
+     },
+     "name": "escalate_ticket"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc2dev-32k-L3-0:s0",
+   "official": true,
+   "ours": true
+  },
+  {
+   "config_id": "qwen35-9b/mlx/8bit",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "account_number": "8080471694",
+       "amount": 35.49,
+       "payment_reference": "REF-DNUVWB9"
+      },
+      "name": "run_standing_payment"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "account_number": "8080471694",
+      "amount": 35.49,
+      "payment_reference": "REF-DNUVWB9"
+     },
+     "name": "run_standing_payment"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc2dev-8k-L2-5:s0",
+   "official": true,
+   "ours": true
+  }
+ ],
+ "statecarry_prompt_checks": {
+  "prompt_is_the_datasets": true,
+  "reparse_equals_trace": true
+ }
+}

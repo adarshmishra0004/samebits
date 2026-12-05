@@ -1,0 +1,25 @@
+# Paid API use (the τ²-bench user simulator only). Enforced in code: a call that would
+# exceed a cap is refused before it is sent. Raising a cap needs the user's OK in chat.
+provider: gemini
+model: gemini-3.5-flash-lite      # pinned stable version (checked 2026-12-02); never a -latest alias
+temperature: 0
+max_output_tokens: 512
+thinking_level: minimal            # pinned explicitly; thinking tokens are billed as output
+
+caps_usd:                         # hard stops on TOTAL cumulative spend in the ledger, all phases together
+                                  # (e.g. the pilot cap of 2.00 includes whatever dev_smoke spent)
+  dev_smoke: 0.25                 # adapter development: at most 3 real tasks, everything else mocked
+  pilot: 2.00                     # Phase 2 pilot: measures $ per τ² task
+  main: 20.00                     # set by the user on 2026-12-05, before the freeze: $20 in total, every phase included
+
+pricing_usd_per_million_tokens:   # Standard paid tier, verified 2026-12-02 on aistudio.google.com/docs/pricing
+  input: 0.30                     # text
+  output: 2.50                    # includes thinking tokens
+  # Google also lists a free tier for this model. Whether this key is billed is unknown,
+  # so the ledger always assumes the paid price (conservative).
+
+cache:
+  dir: cache/gemini               # content-addressed: sha256(model, params, messages) -> reply
+  reuse_across_configs: true      # identical conversation prefix => same reply, no new call
+
+ledger: runs/api_ledger.jsonl     # one line per real call: time, phase, tokens, est. cost, cache hit

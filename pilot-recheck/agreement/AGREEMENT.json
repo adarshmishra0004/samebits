@@ -1,0 +1,236 @@
+{
+ "bfcl_category_accuracy": {
+  "20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl/irrelevance": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl/live_multiple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl/live_simple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 0.0,
+   "our_accuracy": 0.0
+  },
+  "20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl/irrelevance": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl/live_multiple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 0.0,
+   "our_accuracy": 0.0
+  },
+  "20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl/live_simple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl/irrelevance": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl/live_multiple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl/live_simple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl/irrelevance": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl/live_multiple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  },
+  "20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl/live_simple": {
+   "agree": true,
+   "n": 1,
+   "official_accuracy": 1.0,
+   "our_accuracy": 1.0
+  }
+ },
+ "by_bench": {
+  "bfcl": {
+   "agree": 12,
+   "disagree": 0,
+   "episodes": 12,
+   "no_official_verdict": 0,
+   "parquet_differs": 0
+  },
+  "statecarry": {
+   "agree": 12,
+   "disagree": 0,
+   "episodes": 12,
+   "no_official_verdict": 0,
+   "parquet_differs": 0
+  },
+  "tau2": {
+   "agree": 4,
+   "disagree": 0,
+   "episodes": 4,
+   "no_official_verdict": 0,
+   "parquet_differs": 0
+  }
+ },
+ "disagreements": [],
+ "n_episodes": 28,
+ "notes": [],
+ "ok": true,
+ "schema": "agreement/1",
+ "statecarry_hand_check": [
+  {
+   "config_id": "qwen35-4b/mlx/4bit-gs32",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "amount": 120,
+       "to_account": "7671201024"
+      },
+      "name": "transfer_funds"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "amount": 120,
+      "to_account": "7671201024"
+     },
+     "name": "transfer_funds"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc-4k-03:s0",
+   "official": true,
+   "ours": true
+  },
+  {
+   "config_id": "qwen35-4b/gguf/Q4_K_M",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "ticket_id": 979259
+      },
+      "name": "close_ticket"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "ticket_id": 979259
+     },
+     "name": "close_ticket"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc-4k-10:s0",
+   "official": true,
+   "ours": true
+  },
+  {
+   "config_id": "qwen35-4b/mlx/4bit-gs32",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "ticket_id": 979259
+      },
+      "name": "close_ticket"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "ticket_id": 979259
+     },
+     "name": "close_ticket"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc-4k-10:s0",
+   "official": true,
+   "ours": true
+  },
+  {
+   "config_id": "qwen35-4b/gguf/BF16",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "amount": 120,
+       "to_account": "7671201024"
+      },
+      "name": "transfer_funds"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "amount": 120,
+      "to_account": "7671201024"
+     },
+     "name": "transfer_funds"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc-4k-03:s0",
+   "official": true,
+   "ours": true
+  },
+  {
+   "config_id": "qwen35-4b/gguf/Q4_K_M",
+   "detail": {
+    "calls": [
+     {
+      "arguments": {
+       "amount": 451.62,
+       "payment_id": "pay_bNdoRGhoQdb3"
+      },
+      "name": "issue_refund"
+     }
+    ],
+    "expected": {
+     "arguments": {
+      "amount": 451.62,
+      "payment_id": "pay_bNdoRGhoQdb3"
+     },
+     "name": "issue_refund"
+    },
+    "prompt_is_the_datasets": true,
+    "reparse_equals_trace": true
+   },
+   "episode_id": "statecarry:sc-4k-05:s0",
+   "official": true,
+   "ours": true
+  }
+ ],
+ "statecarry_prompt_checks": {
+  "prompt_is_the_datasets": true,
+  "reparse_equals_trace": true
+ }
+}

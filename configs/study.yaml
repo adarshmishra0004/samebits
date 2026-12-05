@@ -1,0 +1,112 @@
+# The runner spec of the whole study: `samebits run configs/study.yaml [--dry-run]`.
+# Source of truth: PLAN.md §6 (tiers) and PREREGISTRATION Decisions 7-10, 13. Owner: p2-integrate; the master decides changes.
+#
+# One sampled run per config (run seed 0, Decision 9). The noise floor (NF) is run seed 1 of the four 2B/4B
+# references on a seeded half of the items. Tau2 (the only paid benchmark: the Gemini user simulator) runs for the
+# 2B and 4B in T1 and in NF, nowhere else. The runner works by priority (T1 first), is resumable, retries only
+# infrastructure failures, and skips configs whose model files are not built yet (DWQ), so a partial batch is valid.
+name: samebits-study-v1
+
+sampling:                 # Qwen3.5 recommended non-thinking sampler (PREREGISTRATION §3.5, Decision 2); max_tokens per call
+  mode: override          # the proxy pins it: what the adapter asks for is only logged
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  max_tokens: 2048
+enable_thinking: false
+
+items:                    # sha256 of each file goes into every run.json; they are frozen at `prereg-v1`
+  bfcl: src/samebits/bench/items/bfcl_subset.json          # 216 items: 15 per multi-turn category, 25 per other (or all)
+  tau2: src/samebits/bench/items/tau2_subset_60.json       # 60 tasks: 20 per domain
+  statecarry: src/samebits/bench/items/statecarry2_150.json # version 2 (Decision 19): 150 tasks; the 64k bucket only for the 2B and 4B (Decision 10)
+
+adapters:                 # the runner calls: <cmd> --endpoint E --items F --seed S --run-id R --out-dir D  (exit 75 = infrastructure)
+  bfcl: {cmd: [.venv-bench/bin/python, -m, samebits.bench.bfcl_adapter]}
+  tau2: {cmd: [.venv-bench/bin/python, -m, samebits.bench.tau2_adapter]}
+  statecarry: {cmd: [.venv/bin/python, -m, samebits.bench.statecarry2, run]}
+
+server:
+  health_timeout_s: 900
+  # llama-server -c, one server per config at its maximum over all its cells (runner.ctx_needed):
+  #  * StateCarry: longest prompt of the config's items (bucket target + 2%) + max_tokens, rounded up to 4096
+  #    -> 69,632 with the 64k bucket (2B, 4B), 36,864 for 32k (the 9B skips 64k);
+  #  * BFCL and tau2 grow while they run: this size. 65,536 (the 9B at Q8_0 still fits: ~9.5 GB + ~4 GB of KV).
+  # A request that does not fit is refused loudly (HTTP 400, the adapter stops), never truncated.
+  ctx: {bfcl: 65536, tau2: 65536}
+
+estimates:                # dry run only
+  tau2: {usd_per_episode: 0.026}    # the top of the projected range, $12 to $19 for 720 conversations (PREREGISTRATION, pilot-recheck/REPORT.md)
+
+tiers:
+  - name: T1              # main question + size ladder (H1, H5): both references, Q4_K_M, 4bit-gs32, 4bit-gs64 at every size
+    priority: 1
+    seeds: [0]
+    benches: [bfcl, tau2, statecarry]
+    benches_by_model: {qwen35-9b: [bfcl, statecarry]}      # tau2 only for the 2B and 4B
+    configs:
+      - qwen35-4b/gguf/BF16
+      - qwen35-4b/mlx/bf16
+      - qwen35-4b/gguf/Q4_K_M
+      - qwen35-4b/mlx/4bit-gs32
+      - qwen35-4b/mlx/4bit-gs64
+      - qwen35-2b/gguf/BF16
+      - qwen35-2b/mlx/bf16
+      - qwen35-2b/gguf/Q4_K_M
+      - qwen35-2b/mlx/4bit-gs32
+      - qwen35-2b/mlx/4bit-gs64
+      - qwen35-9b/gguf/Q8_0         # the 9B's references are the 8-bit files (BF16 does not fit in 24 GB)
+      - qwen35-9b/mlx/8bit
+      - qwen35-9b/gguf/Q4_K_M
+      - qwen35-9b/mlx/4bit-gs32
+      - qwen35-9b/mlx/4bit-gs64
+
+  - name: NF              # noise floor: run seed 1 of the four 2B/4B references on a seeded (seed 1) half of the items
+    priority: 2
+    seeds: [1]
+    benches: [bfcl, tau2, statecarry]
+    items:
+      bfcl: src/samebits/bench/items/nf_half_bfcl.json
+      tau2: src/samebits/bench/items/nf_half_tau2.json
+      statecarry: src/samebits/bench/items/nf_half_statecarry2.json
+    configs:
+      - qwen35-4b/gguf/BF16
+      - qwen35-4b/mlx/bf16
+      - qwen35-2b/gguf/BF16
+      - qwen35-2b/mlx/bf16
+
+  - name: T2              # H2 2x2 (with T1's Q4_K_M and 4bit-gs32) + a second matched pair; 2B and 4B only (Decision 8)
+    priority: 3
+    seeds: [0]
+    benches: [bfcl, statecarry]
+    configs:
+      - qwen35-4b/gguf/Q4_K_M-imat
+      - qwen35-4b/mlx/dwq-4bit-gs32      # not built until p1-models finishes DWQ: skipped (and listed) until then
+      - qwen35-4b/gguf/IQ4_XS-imat
+      - qwen35-4b/mlx/mixed_4_6
+      - qwen35-2b/gguf/Q4_K_M-imat
+      - qwen35-2b/mlx/dwq-4bit-gs32
+      - qwen35-2b/gguf/IQ4_XS-imat
+      - qwen35-2b/mlx/mixed_4_6
+
+  - name: T3              # the 4B bit-width curve, both formats (the frontier figure); mxfp4 is MLX only
+    priority: 4
+    seeds: [0]
+    benches: [bfcl, statecarry]
+    configs:
+      - qwen35-4b/gguf/Q8_0
+      - qwen35-4b/gguf/Q6_K
+      - qwen35-4b/gguf/Q5_K_M
+      - qwen35-4b/gguf/Q3_K_M-imat
+      - qwen35-4b/mlx/8bit
+      - qwen35-4b/mlx/6bit
+      - qwen35-4b/mlx/5bit
+      - qwen35-4b/mlx/3bit-gs64
+      - qwen35-4b/mlx/mxfp4
+
+  - name: T4              # mechanism arm (Decision 5): the 4bit-gs64 files with the final norm + LM head in float32, 4B only
+    priority: 5
+    seeds: [0]
+    benches: [bfcl, statecarry]
+    configs:
+      - qwen35-4b/mlx/4bit-gs64-fp32head

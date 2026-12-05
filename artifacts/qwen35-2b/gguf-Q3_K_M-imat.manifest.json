@@ -1,0 +1,175 @@
+{
+ "schema": "artifact/1",
+ "config_id": "qwen35-2b/gguf/Q3_K_M-imat",
+ "tier": "stress",
+ "status": "built",
+ "source": {
+  "hf_repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+ },
+ "command": "$LLAMA_BIN/llama-imatrix -m $MODELS_DIR/gguf/qwen35-2b-BF16.gguf -f $MODELS_DIR/calib/tulu512.txt -o $MODELS_DIR/gguf/qwen35-2b-imatrix.dat --output-format dat --parse-special -c 512 -ngl 999 --no-ppl && $LLAMA_BIN/llama-quantize --imatrix $MODELS_DIR/gguf/qwen35-2b-imatrix.dat $MODELS_DIR/gguf/qwen35-2b-BF16.gguf $MODELS_DIR/gguf/qwen35-2b-Q3_K_M-imat.gguf Q3_K_M",
+ "tools": {
+  "llama_cpp_commit": "1715275",
+  "mlx": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "converter_env": ".venv-convert: gguf==0.19.0, numpy==2.2.6, safetensors==0.8.0, torch==2.11.0, transformers==4.57.6"
+ },
+ "files": [
+  {
+   "path": "gguf/qwen35-2b-Q3_K_M-imat.gguf",
+   "bytes": 1138876640,
+   "sha256": "31e6e9c4b99387ac5e5ac75b3b36b5f5fff3c5b4c68687d129da79141b0b8433"
+  }
+ ],
+ "calibration": {
+  "source": "allenai/tulu-3-sft-mixture@b14afda60f1bbebe55d5d2fa1e4df5042f97f8be train-00000-of-00006.parquet",
+  "n_samples": 512,
+  "seed": 0,
+  "sha256": "63000a1239246d7c5b7b3c48651802f62767f77d93c594b5848691261c84e59e",
+  "format": "rendered text (llama-imatrix --parse-special)",
+  "max_tokens_per_sample": 1024,
+  "imatrix_file": "gguf/qwen35-2b-imatrix.dat",
+  "imatrix_sha256": "128f1083b16eb44526687e06c37395f61f363187415ec75812539fe3df0eef03"
+ },
+ "n_params_total": 1942653248,
+ "bpw_all": 4.644847,
+ "bpw_linear": 3.962946,
+ "canary": {
+  "passed": true,
+  "details": {
+   "results": [
+    {
+     "fixture": "call_weather",
+     "expect_tool": "get_weather",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "get_weather"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 52,
+     "errors": [],
+     "pass": true,
+     "text_head": "I'll check the current weather in Pune for you."
+    },
+    {
+     "fixture": "call_flights_typed",
+     "expect_tool": "search_flights",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "search_flights"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 130,
+     "errors": [],
+     "pass": true,
+     "text_head": "I'll search for flights from BOM to SFO on 2027-01-15 with at most 1 stop and a maximum price of $90"
+    },
+    {
+     "fixture": "call_sql",
+     "expect_tool": "run_sql",
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [
+      "run_sql"
+     ],
+     "tool_call_as_expected": true,
+     "completion_tokens": 74,
+     "errors": [],
+     "pass": true,
+     "text_head": "I'll help you query the sales database to find the number of orders returned last month. Let me run "
+    },
+    {
+     "fixture": "nocall_chitchat",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 23,
+     "errors": [],
+     "pass": true,
+     "text_head": "The sky appears blue because sunlight scatters more in the blue part of the spectrum when it hits th"
+    },
+    {
+     "fixture": "plain_no_tools",
+     "expect_tool": null,
+     "stop_token": true,
+     "strict_ok": true,
+     "tool_calls": [],
+     "tool_call_as_expected": true,
+     "completion_tokens": 108,
+     "errors": [],
+     "pass": true,
+     "text_head": "Here are three short tips for writing clear commit messages:\n\n1.  **Be Specific**: Include the commi"
+    }
+   ],
+   "max_tokens": 384,
+   "ctx": 16384,
+   "sampling": "greedy (proxy override, temperature 0)",
+   "run_utc": "2026-12-01T20:13:24Z",
+   "note": "smoke test only, not a quality or speed measurement"
+  }
+ },
+ "created_utc": "2026-12-01T19:57:15Z",
+ "details": {
+  "tensor_bytes_total": 1127915776,
+  "n_tensors": 299,
+  "bpw_all_excl_mtp": 4.673645,
+  "n_params_excl_mtp": 1881825088,
+  "n_params_linear": 1372717056,
+  "bpw_linear_quantized_tensors_only": 3.962946,
+  "by_group": {
+   "other": {
+    "n_tensors": 133,
+    "n_params": 548672,
+    "bytes": 2194688,
+    "bpw": 32.0
+   },
+   "embedding": {
+    "n_tensors": 1,
+    "n_params": 508559360,
+    "bytes": 417177600,
+    "bpw": 6.5625
+   },
+   "linear": {
+    "n_tensors": 150,
+    "n_params": 1372717056,
+    "bytes": 680000512,
+    "bpw": 3.962946
+   },
+   "mtp": {
+    "n_tensors": 15,
+    "n_params": 60828160,
+    "bytes": 28542976,
+    "bpw": 3.753916
+   }
+  },
+  "bytes_by_dtype": {
+   "Q6_K": 417177600,
+   "Q4_K": 341508096,
+   "Q3_K": 335272960,
+   "Q5_K": 31719424,
+   "F32": 2237696
+  },
+  "format": "gguf",
+  "gguf_meta": {
+   "gguf_version": 3,
+   "general.architecture": "qwen35",
+   "general.name": "Qwen3.5 2B",
+   "general.size_label": "2B",
+   "qwen35.block_count": 25,
+   "qwen35.embedding_length": 2048,
+   "qwen35.nextn_predict_layers": 1,
+   "general.quantization_version": 2,
+   "general.file_type": 12
+  },
+  "parent": [
+   "gguf/qwen35-2b-BF16.gguf"
+  ],
+  "notes": null,
+  "total_gb": 1.139,
+  "grid_cmd": "llama-quantize --imatrix imatrix.dat BF16.gguf Q3_K_M"
+ }
+}

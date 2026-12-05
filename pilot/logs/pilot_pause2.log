@@ -1,0 +1,3 @@
+waiting for the current run to close (ledger lines: 16); runner pid 49104
+2026-12-02T17:38:28Z paused after 20261202T173331-qwen35-2b_gguf_BF16-s0-tau2: 49104 55480 55699; resuming in 10 min
+scripts/pilot_pause.sh: line 43: 58753 Terminated: 15          sleep $((MIN * 60))

@@ -1,0 +1,151 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[replay] checked the prompts of 10 of 10 runs
+[replay] 119 of 119 replayable calls (119 traced calls in 10 closed runs; seed 0)
+[replay] server 1/4: qwen35-4b/gguf/BF16 (54 calls)
+[launcher] llama-server qwen35-4b-BF16.gguf on :56776 (ctx 65536)
+[replay]   20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl seq 6 (bfcl-single-turn, turn 0, 327 tokens): identical
+[replay]   20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl seq 7 (bfcl-single-turn, turn 0, 65 tokens): identical
+[replay]   20261203T171042-qwen35-4b_gguf_BF16-s0-bfcl seq 8 (bfcl-single-turn, turn 0, 78 tokens): identical
+[replay]   20261203T171122-qwen35-4b_gguf_BF16-s0-statecarry seq 6 (statecarry, turn 0, 51 tokens): identical
+[replay]   20261203T171122-qwen35-4b_gguf_BF16-s0-statecarry seq 7 (statecarry, turn 0, 53 tokens): identical
+[replay]   20261203T171122-qwen35-4b_gguf_BF16-s0-statecarry seq 8 (statecarry, turn 0, 32 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 6 (tau2, turn 0, 34 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 7 (tau2, turn 1, 85 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 8 (tau2, turn 2, 71 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 9 (tau2, turn 3, 139 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 10 (tau2, turn 4, 62 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 11 (tau2, turn 5, 262 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 12 (tau2, turn 6, 102 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 13 (tau2, turn 7, 109 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 14 (tau2, turn 8, 57 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 15 (tau2, turn 9, 67 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 16 (tau2, turn 10, 67 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 17 (tau2, turn 11, 279 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 18 (tau2, turn 12, 439 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 19 (tau2, turn 13, 187 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 20 (tau2, turn 14, 74 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 21 (tau2, turn 15, 108 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 22 (tau2, turn 16, 174 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 23 (tau2, turn 17, 62 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 24 (tau2, turn 18, 364 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 25 (tau2, turn 19, 105 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 26 (tau2, turn 0, 72 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 27 (tau2, turn 1, 52 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 28 (tau2, turn 2, 78 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 29 (tau2, turn 3, 71 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 30 (tau2, turn 4, 63 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 31 (tau2, turn 5, 175 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 32 (tau2, turn 6, 85 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 33 (tau2, turn 7, 72 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 34 (tau2, turn 8, 147 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 35 (tau2, turn 9, 61 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 36 (tau2, turn 10, 36 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 37 (tau2, turn 11, 66 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 38 (tau2, turn 12, 135 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 39 (tau2, turn 13, 51 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 40 (tau2, turn 14, 92 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 41 (tau2, turn 15, 54 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 42 (tau2, turn 16, 72 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 43 (tau2, turn 17, 83 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 44 (tau2, turn 18, 93 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 45 (tau2, turn 19, 100 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 46 (tau2, turn 20, 39 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 47 (tau2, turn 21, 74 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 48 (tau2, turn 22, 56 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 49 (tau2, turn 23, 44 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 50 (tau2, turn 24, 86 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 51 (tau2, turn 25, 119 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 52 (tau2, turn 26, 42 tokens): identical
+[replay]   20261203T171152-qwen35-4b_gguf_BF16-s0-tau2 seq 53 (tau2, turn 27, 42 tokens): identical
+[replay] server 2/4: qwen35-4b/gguf/Q4_K_M (6 calls)
+[launcher] llama-server qwen35-4b-Q4_K_M.gguf on :56804 (ctx 65536)
+[replay]   20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl seq 6 (bfcl-single-turn, turn 0, 297 tokens): identical
+[replay]   20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl seq 7 (bfcl-single-turn, turn 0, 65 tokens): identical
+[replay]   20261203T172833-qwen35-4b_gguf_Q4_K_M-s0-bfcl seq 8 (bfcl-single-turn, turn 0, 64 tokens): identical
+[replay]   20261203T172854-qwen35-4b_gguf_Q4_K_M-s0-statecarry seq 6 (statecarry, turn 0, 51 tokens): identical
+[replay]   20261203T172854-qwen35-4b_gguf_Q4_K_M-s0-statecarry seq 7 (statecarry, turn 0, 53 tokens): identical
+[replay]   20261203T172854-qwen35-4b_gguf_Q4_K_M-s0-statecarry seq 8 (statecarry, turn 0, 32 tokens): identical
+[replay] server 3/4: qwen35-4b/mlx/4bit-gs32 (6 calls)
+[replay]   20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl seq 6 (bfcl-single-turn, turn 0, 314 tokens): identical
+[replay]   20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl seq 7 (bfcl-single-turn, turn 0, 72 tokens): identical
+[replay]   20261203T172913-qwen35-4b_mlx_4bit-gs32-s0-bfcl seq 8 (bfcl-single-turn, turn 0, 64 tokens): identical
+[replay]   20261203T172932-qwen35-4b_mlx_4bit-gs32-s0-statecarry seq 6 (statecarry, turn 0, 51 tokens): identical
+[replay]   20261203T172932-qwen35-4b_mlx_4bit-gs32-s0-statecarry seq 7 (statecarry, turn 0, 53 tokens): identical
+[replay]   20261203T172932-qwen35-4b_mlx_4bit-gs32-s0-statecarry seq 8 (statecarry, turn 0, 32 tokens): identical
+[replay] server 4/4: qwen35-4b/mlx/bf16 (53 calls)
+[replay]   20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl seq 6 (bfcl-single-turn, turn 0, 293 tokens): identical
+[replay]   20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl seq 7 (bfcl-single-turn, turn 0, 47 tokens): identical
+[replay]   20261203T172028-qwen35-4b_mlx_bf16-s0-bfcl seq 8 (bfcl-single-turn, turn 0, 64 tokens): identical
+[replay]   20261203T172107-qwen35-4b_mlx_bf16-s0-statecarry seq 6 (statecarry, turn 0, 51 tokens): identical
+[replay]   20261203T172107-qwen35-4b_mlx_bf16-s0-statecarry seq 7 (statecarry, turn 0, 53 tokens): identical
+[replay]   20261203T172107-qwen35-4b_mlx_bf16-s0-statecarry seq 8 (statecarry, turn 0, 32 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 6 (tau2, turn 0, 41 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 7 (tau2, turn 1, 76 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 8 (tau2, turn 2, 69 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 9 (tau2, turn 3, 141 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 10 (tau2, turn 4, 63 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 11 (tau2, turn 5, 265 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 12 (tau2, turn 6, 223 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 13 (tau2, turn 7, 71 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 14 (tau2, turn 8, 61 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 15 (tau2, turn 9, 62 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 16 (tau2, turn 10, 183 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 17 (tau2, turn 11, 388 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 18 (tau2, turn 12, 66 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 19 (tau2, turn 13, 122 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 20 (tau2, turn 14, 423 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 21 (tau2, turn 15, 77 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 22 (tau2, turn 16, 170 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 23 (tau2, turn 17, 167 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 24 (tau2, turn 0, 82 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 25 (tau2, turn 1, 52 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 26 (tau2, turn 2, 80 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 27 (tau2, turn 3, 63 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 28 (tau2, turn 4, 81 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 29 (tau2, turn 5, 161 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 30 (tau2, turn 6, 72 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 31 (tau2, turn 7, 70 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 32 (tau2, turn 8, 125 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 33 (tau2, turn 9, 74 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 34 (tau2, turn 10, 70 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 35 (tau2, turn 11, 86 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 36 (tau2, turn 12, 122 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 37 (tau2, turn 13, 99 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 38 (tau2, turn 14, 97 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 39 (tau2, turn 15, 91 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 40 (tau2, turn 16, 104 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 41 (tau2, turn 17, 84 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 42 (tau2, turn 18, 54 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 43 (tau2, turn 19, 57 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 44 (tau2, turn 20, 84 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 45 (tau2, turn 21, 56 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 46 (tau2, turn 22, 41 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 47 (tau2, turn 23, 91 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 48 (tau2, turn 24, 103 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 49 (tau2, turn 25, 39 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 50 (tau2, turn 26, 54 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 51 (tau2, turn 27, 105 tokens): identical
+[replay]   20261203T172135-qwen35-4b_mlx_bf16-s0-tau2 seq 52 (tau2, turn 28, 198 tokens): identical
+# Replay audit 20261203T173101-n119-s0
+
+**ALL IDENTICAL**: 119 of 119 replayed calls gave the identical token ids (and the identical prompt and sampler).
+
+- sampled 119 of 119 replayable calls (100.00%), out of 119 traced calls in 10 closed runs; seed 0; uniform random; canary calls excluded
+- 2026-12-03T17:31:01Z to 2026-12-03T17:45:36Z
+- a tau2 call is the agent's call only: the Gemini simulator is never replayed
+
+## Which traced prompts can be rebuilt exactly
+
+A call that cannot be rebuilt from its trace is not sampled and is neither a pass nor a mismatch.
+
+| runtime and kind | traced calls | as traced / as sent | after restoring the tool order | cannot be rebuilt |
+|---|---:|---:|---:|---:|
+| gguf bfcl-single-turn | 6 | 6 | 0 | 0 |
+| gguf statecarry | 6 | 6 | 0 | 0 |
+| gguf tau2 | 48 | 48 | 0 | 0 |
+| mlx bfcl-single-turn | 6 | 6 | 0 | 0 |
+| mlx statecarry | 6 | 6 | 0 | 0 |
+| mlx tau2 | 47 | 47 | 0 | 0 |
+
+Total: 119 traced calls, 0 cannot be rebuilt.
+report: pilot-recheck/replay/20261203T173101-n119-s0.json and pilot-recheck/replay/20261203T173101-n119-s0.md

@@ -1,0 +1,90 @@
+# The pilot (Phase 2 gate): a 10% run of the real thing, on real models. `samebits run configs/pilot.yaml [--dry-run]`.
+# Owner: p2-pilot (docs/briefs/p2-pilot.md). It proves the pipeline end to end, measures the real hours and Gemini dollars of every
+# tier, and writes everything under pilot/ (runs/, data/, LEDGER.md), apart from the main study. Sampling, adapters, server
+# settings and the 15 reference/T1 configs are those of configs/study.yaml (tests/test_pilot.py checks that they stay equal).
+#
+# Real Gemini calls happen here and nowhere else before the main run: SAMEBITS_SIM=gemini SAMEBITS_API_PHASE=pilot, under the
+# `pilot` cap of configs/api_budget.yaml ($2.00 cumulative, the Gemini ledger stays the one file runs/api_ledger.jsonl).
+#
+#   SAMEBITS_SIM=gemini SAMEBITS_API_PHASE=pilot caffeinate -i .venv/bin/samebits run configs/pilot.yaml
+name: samebits-pilot-v1
+output_root: pilot       # runs/, data/ and LEDGER.md of this batch live in pilot/; artifacts, configs and the Gemini ledger and cache stay shared
+
+sampling:                 # as study.yaml
+  mode: override
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  max_tokens: 2048
+enable_thinking: false
+
+items:                    # seeded (seed 2) 10% of the main lists, ceil(10% of n) of every stratum; subsets of the main items (configs/benchmarks.yaml `pilot`)
+  bfcl: src/samebits/bench/items/pilot_bfcl.json              # 27 items: 2-3 per BFCL category
+  tau2: src/samebits/bench/items/pilot_tau2.json              # 6 tasks: 2 per domain
+  statecarry: src/samebits/bench/items/pilot_statecarry.json  # 15 tasks: 3 per bucket; the 64k bucket only for the 2B and 4B (120 -> 12 for the 9B)
+
+adapters:                 # as study.yaml
+  bfcl: {cmd: [.venv-bench/bin/python, -m, samebits.bench.bfcl_adapter]}
+  tau2: {cmd: [.venv-bench/bin/python, -m, samebits.bench.tau2_adapter]}
+  statecarry: {cmd: [.venv/bin/python, -m, samebits.bench.statecarry, run]}
+
+server:                   # as study.yaml: the pilot measures whether 65,536 is the right window (samebits ctx-report)
+  health_timeout_s: 900
+  ctx: {bfcl: 65536, tau2: 65536}
+
+estimates:                # dry run only
+  tau2: {usd_per_episode: 0.0073}   # configs/benchmarks.yaml tau2.measured_cost; an upper bound, the cache lowers it
+
+tiers:
+  - name: P1              # every T1 config on the pilot items: 15 configs x their T1 benches (tau2 for the 2B and 4B only)
+    priority: 1
+    seeds: [0]
+    benches: [bfcl, tau2, statecarry]
+    benches_by_model: {qwen35-9b: [bfcl, statecarry]}
+    configs:
+      - qwen35-4b/gguf/BF16
+      - qwen35-4b/mlx/bf16
+      - qwen35-4b/gguf/Q4_K_M
+      - qwen35-4b/mlx/4bit-gs32
+      - qwen35-4b/mlx/4bit-gs64
+      - qwen35-2b/gguf/BF16
+      - qwen35-2b/mlx/bf16
+      - qwen35-2b/gguf/Q4_K_M
+      - qwen35-2b/mlx/4bit-gs32
+      - qwen35-2b/mlx/4bit-gs64
+      - qwen35-9b/gguf/Q8_0
+      - qwen35-9b/mlx/8bit
+      - qwen35-9b/gguf/Q4_K_M
+      - qwen35-9b/mlx/4bit-gs32
+      - qwen35-9b/mlx/4bit-gs64
+
+  - name: P2              # smoke: every other config of study.yaml (T2, T3, T4, both DWQ files) loads and answers through the real launcher
+    priority: 2
+    seeds: [0]
+    benches: [bfcl, statecarry]
+    items:
+      bfcl: src/samebits/bench/items/pilot_smoke_bfcl.json              # 3 single-turn items: a call, several calls, no call
+      statecarry: src/samebits/bench/items/pilot_smoke_statecarry.json  # the 3 items of the 4k bucket
+    configs:
+      # T2
+      - qwen35-4b/gguf/Q4_K_M-imat
+      - qwen35-4b/mlx/dwq-4bit-gs32
+      - qwen35-4b/gguf/IQ4_XS-imat
+      - qwen35-4b/mlx/mixed_4_6
+      - qwen35-2b/gguf/Q4_K_M-imat
+      - qwen35-2b/mlx/dwq-4bit-gs32
+      - qwen35-2b/gguf/IQ4_XS-imat
+      - qwen35-2b/mlx/mixed_4_6
+      # T3
+      - qwen35-4b/gguf/Q8_0
+      - qwen35-4b/gguf/Q6_K
+      - qwen35-4b/gguf/Q5_K_M
+      - qwen35-4b/gguf/Q3_K_M-imat
+      - qwen35-4b/mlx/8bit
+      - qwen35-4b/mlx/6bit
+      - qwen35-4b/mlx/5bit
+      - qwen35-4b/mlx/3bit-gs64
+      - qwen35-4b/mlx/mxfp4
+      # T4
+      - qwen35-4b/mlx/4bit-gs64-fp32head

@@ -1,0 +1,79 @@
+BATCH ABORTED: 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry: infrastructure failed 3 times: adapter exited 75 (infrastructure failure); see ~/Research_activity/samebits/pilot/runs/20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry/adapter.log
+[runner] 76 runs to do, 0 already closed, 0 waiting for a model build
+[launcher] llama-server qwen35-4b-BF16.gguf on :65150 (ctx 69632)
+[runner] P1 P1 20261202T151026-qwen35-4b_gguf_BF16-s0-bfcl
+[runner] closed 20261202T151026-qwen35-4b_gguf_BF16-s0-bfcl: trace 3507b3921bbb
+[runner] P1 P1 20261202T152519-qwen35-4b_gguf_BF16-s0-tau2
+[runner] closed 20261202T152519-qwen35-4b_gguf_BF16-s0-tau2: trace 830e66ffd23a
+[runner] P1 P1 20261202T154033-qwen35-4b_gguf_BF16-s0-statecarry
+[runner] closed 20261202T154033-qwen35-4b_gguf_BF16-s0-statecarry: trace 5ae8681ed7cf
+[runner] P1 P1 20261202T154634-qwen35-4b_mlx_bf16-s0-bfcl
+[runner] closed 20261202T154634-qwen35-4b_mlx_bf16-s0-bfcl: trace 24597f42eef2
+[runner] P1 P1 20261202T155828-qwen35-4b_mlx_bf16-s0-tau2
+[runner] closed 20261202T155828-qwen35-4b_mlx_bf16-s0-tau2: trace 86d17f7cbdc1
+[runner] P1 P1 20261202T160844-qwen35-4b_mlx_bf16-s0-statecarry
+[runner] closed 20261202T160844-qwen35-4b_mlx_bf16-s0-statecarry: trace 8d1ab9da8a41
+[launcher] llama-server qwen35-4b-Q4_K_M.gguf on :65507 (ctx 69632)
+[runner] P1 P1 20261202T161227-qwen35-4b_gguf_Q4_K_M-s0-bfcl
+[runner] closed 20261202T161227-qwen35-4b_gguf_Q4_K_M-s0-bfcl: trace c4c510bbddd6
+[runner] P1 P1 20261202T162300-qwen35-4b_gguf_Q4_K_M-s0-tau2
+[runner] closed 20261202T162300-qwen35-4b_gguf_Q4_K_M-s0-tau2: trace 8814e9d9c0f3
+[runner] P1 P1 20261202T164259-qwen35-4b_gguf_Q4_K_M-s0-statecarry
+[runner] closed 20261202T164259-qwen35-4b_gguf_Q4_K_M-s0-statecarry: trace d46d5e99a8d3
+[runner] P1 P1 20261202T164839-qwen35-4b_mlx_4bit-gs32-s0-bfcl
+[runner] closed 20261202T164839-qwen35-4b_mlx_4bit-gs32-s0-bfcl: trace ba3211c59dca
+[runner] P1 P1 20261202T165618-qwen35-4b_mlx_4bit-gs32-s0-tau2
+[runner] closed 20261202T165618-qwen35-4b_mlx_4bit-gs32-s0-tau2: trace 8ea44798afff
+[runner] P1 P1 20261202T170527-qwen35-4b_mlx_4bit-gs32-s0-statecarry
+[runner] closed 20261202T170527-qwen35-4b_mlx_4bit-gs32-s0-statecarry: trace 5b7373cea841
+[runner] P1 P1 20261202T170853-qwen35-4b_mlx_4bit-gs64-s0-bfcl
+[runner] closed 20261202T170853-qwen35-4b_mlx_4bit-gs64-s0-bfcl: trace 51e5d9b5fdb2
+[runner] P1 P1 20261202T171656-qwen35-4b_mlx_4bit-gs64-s0-tau2
+[runner] closed 20261202T171656-qwen35-4b_mlx_4bit-gs64-s0-tau2: trace 5d150c8bafb8
+[runner] P1 P1 20261202T172357-qwen35-4b_mlx_4bit-gs64-s0-statecarry
+[runner] closed 20261202T172357-qwen35-4b_mlx_4bit-gs64-s0-statecarry: trace aa2edf966aff
+[launcher] llama-server qwen35-2b-BF16.gguf on :49626 (ctx 69632)
+[runner] P1 P1 20261202T172725-qwen35-2b_gguf_BF16-s0-bfcl
+[runner] closed 20261202T172725-qwen35-2b_gguf_BF16-s0-bfcl: trace 76321448cd96
+[runner] P1 P1 20261202T173331-qwen35-2b_gguf_BF16-s0-tau2
+[runner] closed 20261202T173331-qwen35-2b_gguf_BF16-s0-tau2: trace 9c077e994e6b
+[runner] P1 P1 20261202T180010-qwen35-2b_gguf_BF16-s0-statecarry
+[runner] closed 20261202T180010-qwen35-2b_gguf_BF16-s0-statecarry: trace 6233fc1b8106
+[runner] P1 P1 20261202T180236-qwen35-2b_mlx_bf16-s0-bfcl
+[runner] closed 20261202T180236-qwen35-2b_mlx_bf16-s0-bfcl: trace 6b0b0a629f9a
+[runner] P1 P1 20261202T180721-qwen35-2b_mlx_bf16-s0-tau2
+[runner] closed 20261202T180721-qwen35-2b_mlx_bf16-s0-tau2: trace 2f380d2f3ae8
+[runner] P1 P1 20261202T181144-qwen35-2b_mlx_bf16-s0-statecarry
+[runner] closed 20261202T181144-qwen35-2b_mlx_bf16-s0-statecarry: trace 5f833339339d
+[launcher] llama-server qwen35-2b-Q4_K_M.gguf on :49976 (ctx 69632)
+[runner] P1 P1 20261202T181314-qwen35-2b_gguf_Q4_K_M-s0-bfcl
+[runner] closed 20261202T181314-qwen35-2b_gguf_Q4_K_M-s0-bfcl: trace 77b8732e3806
+[runner] P1 P1 20261202T181750-qwen35-2b_gguf_Q4_K_M-s0-tau2
+[runner] closed 20261202T181750-qwen35-2b_gguf_Q4_K_M-s0-tau2: trace 25f830238992
+[runner] P1 P1 20261202T183234-qwen35-2b_gguf_Q4_K_M-s0-statecarry
+[runner] closed 20261202T183234-qwen35-2b_gguf_Q4_K_M-s0-statecarry: trace 01fe9506340b
+[runner] P1 P1 20261202T183503-qwen35-2b_mlx_4bit-gs32-s0-bfcl
+[runner] closed 20261202T183503-qwen35-2b_mlx_4bit-gs32-s0-bfcl: trace 47959c46d7dc
+[runner] P1 P1 20261202T183902-qwen35-2b_mlx_4bit-gs32-s0-tau2
+[runner] closed 20261202T183902-qwen35-2b_mlx_4bit-gs32-s0-tau2: trace 6fe5c1f7e2bf
+[runner] P1 P1 20261202T184251-qwen35-2b_mlx_4bit-gs32-s0-statecarry
+[runner] closed 20261202T184251-qwen35-2b_mlx_4bit-gs32-s0-statecarry: trace 3369db029d4f
+[runner] P1 P1 20261202T185412-qwen35-2b_mlx_4bit-gs64-s0-bfcl
+[runner] closed 20261202T185412-qwen35-2b_mlx_4bit-gs64-s0-bfcl: trace 5981235125c3
+[runner] P1 P1 20261202T185743-qwen35-2b_mlx_4bit-gs64-s0-tau2
+[runner] closed 20261202T185743-qwen35-2b_mlx_4bit-gs64-s0-tau2: trace 60fbef9ee327
+[runner] P1 P1 20261202T190316-qwen35-2b_mlx_4bit-gs64-s0-statecarry
+[runner] closed 20261202T190316-qwen35-2b_mlx_4bit-gs64-s0-statecarry: trace d187281d5f27
+[launcher] llama-server qwen35-9b-Q8_0.gguf on :50621 (ctx 65536)
+[runner] P1 P1 20261202T190439-qwen35-9b_gguf_Q8_0-s0-bfcl
+[runner] closed 20261202T190439-qwen35-9b_gguf_Q8_0-s0-bfcl: trace cbc95a11de7a
+[runner] P1 P1 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry
+[runner] infrastructure failure in 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry (attempt 1): adapter exited 75 (infrastructure failure); see ~/Research_activity/samebits/pilot/runs/20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry/adapter.log
+[launcher] llama-server qwen35-9b-Q8_0.gguf on :50707 (ctx 65536)
+[runner] archived the earlier attempt of 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry to attempts/1
+[runner] infrastructure failure in 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry (attempt 2): adapter exited 75 (infrastructure failure); see ~/Research_activity/samebits/pilot/runs/20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry/adapter.log
+[launcher] llama-server qwen35-9b-Q8_0.gguf on :50726 (ctx 65536)
+[runner] archived the earlier attempt of 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry to attempts/2
+[runner] infrastructure failure in 20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry (attempt 3): adapter exited 75 (infrastructure failure); see ~/Research_activity/samebits/pilot/runs/20261202T192335-qwen35-9b_gguf_Q8_0-s0-statecarry/adapter.log
+[launcher] llama-server qwen35-9b-Q8_0.gguf on :50743 (ctx 65536)
+exit 3

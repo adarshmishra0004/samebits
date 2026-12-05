@@ -1,0 +1,5 @@
+bench       runs episodes   calls max prompt max prompt+out server ctx (min)  headroom   longest prompt at
+bfcl          33       27    1819      13718          14080            65536     50738   qwen35-4b/mlx/4bit-gs64 bfcl:multi_turn_long_context_177:s0 turn 8
+statecarry    33       15     264      62887          62918            65536      4697   qwen35-4b/gguf/BF16 statecarry:sc-64k-08:s0 turn 0
+tau2          10        6     719      24791          26839            69632     42793   qwen35-2b/mlx/4bit-gs64 tau2:telecom/[mobile_data_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]:s0 turn 28
+headroom = the smallest, over the runs, of (that run's server ctx - (its longest prompt + max_tokens)): negative means a request would have been refused.

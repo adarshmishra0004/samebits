@@ -1,0 +1,883 @@
+{
+ "bucket_models": {
+  "64k": [
+   "qwen35-2b",
+   "qwen35-4b"
+  ]
+ },
+ "dataset": "data/statecarry/statecarry-v1.json",
+ "dataset_sha256": "7b623e385ef6d6fd5ea259cb4c74886d1cd4a96f602bf4247b3e545f6bc79c59",
+ "items": [
+  {
+   "bucket": "4k",
+   "id": "sc-4k-00",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-01",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-02",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-03",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-04",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-05",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-06",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-07",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-08",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-09",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-10",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-11",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-12",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-13",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-14",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-15",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-16",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-17",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-18",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-19",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-20",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-21",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-22",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-23",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-24",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-25",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-26",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-27",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-28",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "4k",
+   "id": "sc-4k-29",
+   "prompt_tokens_max": 4080
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-00",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-01",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-02",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-03",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-04",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-05",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-06",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-07",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-08",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-09",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-10",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-11",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-12",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-13",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-14",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-15",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-16",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-17",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-18",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-19",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-20",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-21",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-22",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-23",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-24",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-25",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-26",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-27",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-28",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "8k",
+   "id": "sc-8k-29",
+   "prompt_tokens_max": 8160
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-00",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-01",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-02",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-03",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-04",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-05",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-06",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-07",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-08",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-09",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-10",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-11",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-12",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-13",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-14",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-15",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-16",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-17",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-18",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-19",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-20",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-21",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-22",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-23",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-24",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-25",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-26",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-27",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-28",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "16k",
+   "id": "sc-16k-29",
+   "prompt_tokens_max": 16320
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-00",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-01",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-02",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-03",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-04",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-05",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-06",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-07",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-08",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-09",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-10",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-11",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-12",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-13",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-14",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-15",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-16",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-17",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-18",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-19",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-20",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-21",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-22",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-23",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-24",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-25",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-26",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-27",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-28",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "32k",
+   "id": "sc-32k-29",
+   "prompt_tokens_max": 32640
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-00",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-01",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-02",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-03",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-04",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-05",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-06",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-07",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-08",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-09",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-10",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-11",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-12",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-13",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-14",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-15",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-16",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-17",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-18",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-19",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-20",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-21",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-22",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-23",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-24",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-25",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-26",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-27",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-28",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  },
+  {
+   "bucket": "64k",
+   "id": "sc-64k-29",
+   "models": [
+    "qwen35-2b",
+    "qwen35-4b"
+   ],
+   "prompt_tokens_max": 65280
+  }
+ ],
+ "schema": "statecarry-items/1"
+}

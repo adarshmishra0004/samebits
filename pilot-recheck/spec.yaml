@@ -1,0 +1,21 @@
+# Part D re-validation (docs/briefs/p2-pilot-fixes.md "Re-validation"): a small rerun after the fairness fixes, in its own root.
+# Sampling, adapters and server settings are those of configs/pilot.yaml. Not evidence of the study.
+#   SAMEBITS_SIM=gemini SAMEBITS_API_PHASE=pilot caffeinate -i .venv/bin/samebits run pilot-recheck/spec.yaml
+name: samebits-pilot-recheck-v1
+output_root: pilot-recheck
+sampling: {mode: override, temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, max_tokens: 2048}
+enable_thinking: false
+items:
+  bfcl: src/samebits/bench/items/pilot_smoke_bfcl.json              # 3 pilot items
+  statecarry: src/samebits/bench/items/pilot_smoke_statecarry.json  # 3 pilot items (4k)
+  tau2: pilot-recheck/items/tau2.json                               # 1 retail pilot task + 1 telecom mms_issue task with 9 faults
+adapters:
+  bfcl: {cmd: [.venv-bench/bin/python, -m, samebits.bench.bfcl_adapter]}
+  tau2: {cmd: [.venv-bench/bin/python, -m, samebits.bench.tau2_adapter]}
+  statecarry: {cmd: [.venv/bin/python, -m, samebits.bench.statecarry, run]}
+server:
+  health_timeout_s: 900
+  ctx: {bfcl: 65536, tau2: 65536}
+tiers:
+  - {name: R1, priority: 1, seeds: [0], benches: [bfcl, statecarry, tau2], configs: [qwen35-4b/gguf/BF16, qwen35-4b/mlx/bf16]}
+  - {name: R2, priority: 2, seeds: [0], benches: [bfcl, statecarry], configs: [qwen35-4b/gguf/Q4_K_M, qwen35-4b/mlx/4bit-gs32]}

@@ -1,0 +1,41 @@
+# Quantization grid (draft; frozen at the end of the Week-2 pilot).
+# tier: ref = reference ceiling, core = headline matched-size comparison,
+#       ext = extended curve, stress = low-bit stress point, sens = sensitivity arm.
+# Every file is produced from the pinned BF16 checkpoint in configs/models.yaml.
+# Effective bits-per-weight is MEASURED per file (week 2) and is the x-axis of every plot.
+
+calibration:
+  # One corpus for BOTH runtimes so neither format gets better calibration data.
+  # imatrix reads the rendered text; DWQ reads the same samples as JSONL.
+  source: allenai/tulu-3-sft-mixture   # decided 2026-12-02
+  n_samples: 512
+  rendered_with: original HF chat template
+  seed: 0
+
+gguf:   # llama.cpp v1.1.0 (commit 1715275)
+  - {id: BF16,        tier: ref,    models: [qwen35-2b, qwen35-4b], cmd: "convert_hf_to_gguf.py --outtype bf16"}
+  - {id: Q8_0,        tier: ref,    cmd: "llama-quantize BF16.gguf Q8_0"}
+  - {id: Q6_K,        tier: ext,    cmd: "llama-quantize BF16.gguf Q6_K"}
+  - {id: Q5_K_M,      tier: ext,    cmd: "llama-quantize BF16.gguf Q5_K_M"}
+  - {id: Q4_K_M,      tier: core,   cmd: "llama-quantize BF16.gguf Q4_K_M"}
+  - {id: Q4_K_M-imat, tier: core,   cmd: "llama-quantize --imatrix imatrix.dat BF16.gguf Q4_K_M"}
+  - {id: IQ4_XS-imat, tier: core,   cmd: "llama-quantize --imatrix imatrix.dat BF16.gguf IQ4_XS"}
+  - {id: Q3_K_M-imat, tier: stress, cmd: "llama-quantize --imatrix imatrix.dat BF16.gguf Q3_K_M"}
+
+mlx:    # mlx 0.32.5 / mlx-lm 0.32.2
+  - {id: bf16,        tier: ref,    models: [qwen35-2b, qwen35-4b], cmd: "mlx_lm convert --dtype bfloat16"}
+  - {id: 8bit,        tier: ref,    cmd: "mlx_lm convert -q --q-bits 8 --q-group-size 64"}
+  - {id: 6bit,        tier: ext,    cmd: "mlx_lm convert -q --q-bits 6 --q-group-size 64"}
+  - {id: 5bit,        tier: ext,    cmd: "mlx_lm convert -q --q-bits 5 --q-group-size 64"}
+  - {id: 4bit-gs64,   tier: core,   cmd: "mlx_lm convert -q --q-bits 4 --q-group-size 64"}
+  - {id: 4bit-gs32,   tier: core,   cmd: "mlx_lm convert -q --q-bits 4 --q-group-size 32"}
+  - {id: mixed_4_6,   tier: core,   cmd: "mlx_lm convert -q --quant-predicate mixed_4_6"}
+  - {id: dwq-4bit-gs32, tier: core, models: [qwen35-2b, qwen35-4b], cmd: "two-stage DWQ (decision 8): teacher top-1024 logits, batch 1, --grad-checkpoint, --bits 4 --group-size 32, --num-samples 480"}
+  # dwq-4bit (gs64): dropped 2026-12-02. It does not fit in memory, and gs32 is the size-matched partner of Q4_K_M.
+  - {id: mxfp4,       tier: ext,    cmd: "mlx_lm convert -q --q-mode mxfp4"}
+  - {id: 3bit-gs64,   tier: stress, cmd: "mlx_lm convert -q --q-bits 3 --q-group-size 64"}
+  # sensitivity arm (4B only, lowest priority): the 4bit-gs64 weights with the final norm and LM head run in float32
+  - {id: 4bit-gs64-fp32head, tier: sens, models: [qwen35-4b], cmd: "4bit-gs64 + samebits fp32-head patch at load time"}
+
+# Memory note (M5 Pro, 24 GB unified, ~16 GB usable by the GPU by default):
+#   qwen35-9b BF16 (19.3 GB) does not fit -> its reference is Q8_0 / 8bit.

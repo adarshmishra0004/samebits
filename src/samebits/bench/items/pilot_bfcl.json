@@ -1,0 +1,136 @@
+{
+ "bench": "bfcl",
+ "items": [
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_76"
+  },
+  {
+   "category": "multi_turn_base",
+   "id": "multi_turn_base_186"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_58"
+  },
+  {
+   "category": "multi_turn_miss_func",
+   "id": "multi_turn_miss_func_114"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_105"
+  },
+  {
+   "category": "multi_turn_miss_param",
+   "id": "multi_turn_miss_param_135"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_55"
+  },
+  {
+   "category": "multi_turn_long_context",
+   "id": "multi_turn_long_context_177"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_8"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_50"
+  },
+  {
+   "category": "irrelevance",
+   "id": "irrelevance_106"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_50-2-38"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_221-34-10"
+  },
+  {
+   "category": "live_irrelevance",
+   "id": "live_irrelevance_257-56-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_1-1-0"
+  },
+  {
+   "category": "live_relevance",
+   "id": "live_relevance_12-12-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_78-39-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_126-82-0"
+  },
+  {
+   "category": "live_simple",
+   "id": "live_simple_135-88-0"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_448-144-8"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_530-151-6"
+  },
+  {
+   "category": "live_multiple",
+   "id": "live_multiple_904-186-1"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_0-0-0"
+  },
+  {
+   "category": "live_parallel",
+   "id": "live_parallel_9-5-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_7-6-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_14-12-0"
+  },
+  {
+   "category": "live_parallel_multiple",
+   "id": "live_parallel_multiple_20-17-0"
+  }
+ ],
+ "n": 27,
+ "parent": {
+  "n": 216,
+  "path": "src/samebits/bench/items/bfcl_subset.json",
+  "sha256": "3b8a4ce39c8bdb906e164ac7aa6451de931578bfe28ad9a4510a94c53f148f9e"
+ },
+ "per_stratum": {
+  "irrelevance": 3,
+  "live_irrelevance": 3,
+  "live_multiple": 3,
+  "live_parallel": 2,
+  "live_parallel_multiple": 3,
+  "live_relevance": 2,
+  "live_simple": 3,
+  "multi_turn_base": 2,
+  "multi_turn_long_context": 2,
+  "multi_turn_miss_func": 2,
+  "multi_turn_miss_param": 2
+ },
+ "rule": "ceil(10% of n) of every stratum, at least 1",
+ "schema": "pilot-items/1",
+ "seed": 2,
+ "stratified_by": "category"
+}

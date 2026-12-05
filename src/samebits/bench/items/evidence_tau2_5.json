@@ -1,0 +1,25 @@
+{
+ "items": [
+  {
+   "domain": "retail",
+   "task_id": "0"
+  },
+  {
+   "domain": "retail",
+   "task_id": "1"
+  },
+  {
+   "domain": "airline",
+   "task_id": "0"
+  },
+  {
+   "domain": "airline",
+   "task_id": "1"
+  },
+  {
+   "domain": "telecom",
+   "task_id": "[mobile_data_issue]airplane_mode_on|data_mode_off[PERSONA:None]",
+   "split": "base"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# Pinned base checkpoints. Every quant in the study is produced from these exact
+# revisions; never from community re-uploads.
+models:
+  qwen35-2b:
+    hf_repo: Qwen/Qwen3.5-2B
+    revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+    bf16_size_gb: 4.57
+    role: size-ladder (small)
+  qwen35-4b:
+    hf_repo: Qwen/Qwen3.5-4B
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    bf16_size_gb: 9.34
+    role: core + BF16 runtime-parity reference
+  qwen35-9b:
+    hf_repo: Qwen/Qwen3.5-9B
+    revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    bf16_size_gb: 19.33
+    role: core (8-bit is the reference; BF16 does not fit in 24 GB unified memory)
+
+# Architecture notes (Qwen3.5 small, from config.json):
+#   hybrid: 3 of every 4 layers are Gated-DeltaNet linear attention, 1 of 4 is full attention
+#   -> KV cache only grows on 1/4 of layers, so 32k-64k contexts are affordable on 24 GB.
+#   tool-call format: <tool_call><function=NAME><parameter=P>VALUE</parameter></function></tool_call>
+#   stop tokens: <|im_end|> (248046) and <|endoftext|> (248044)
+#   thinking: template opens <think> by default; enable_thinking=false emits an empty think block.

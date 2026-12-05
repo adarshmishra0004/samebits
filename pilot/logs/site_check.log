@@ -1,0 +1,5 @@
+
+> samebits-dashboard@0.0.1 check:data:pilot
+> node scripts/run-py.mjs scripts/check_data.py --root .. --output-root pilot
+
+OK: 76 runs, 783 item rows, 58 manifests follow CONTRACTS §3-§7

@@ -1,0 +1,13 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+PASS  ledger matches the runs on disk  (7 ledger lines, 7 closed runs)
+PASS  runs: traces, chains, canaries, manifests  (7 runs; 161 events: config, pinned sampler and backend_prompt_tokens == prompt_tokens checked; trace/2: 161/161 prompts rebuilt, cache_n == 0 on 161 GGUF events, canary_expected.json unchanged for 7/7 runs, peak memory in 7/7 runs; one tau2 simulator in 1 run(s): {"max_output_tokens":512,"model":"gemini-3.5-flash-lite","provider":"gemini","temperature":0.0,"thinking_level":"minimal"})
+PASS  artifact manifests and model files (deep)  (58 configs)
+        warning: qwen35-2b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+        warning: qwen35-2b/mlx/dwq-4bit-gs32-v1: manifest status is 'superseded', not checked
+        warning: qwen35-4b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+        warning: qwen35-4b/mlx/dwq-4bit-gs32-v1: manifest status is 'superseded', not checked
+        warning: qwen35-9b/mlx/dwq-4bit: manifest status is 'dropped', not checked
+PASS  rescoring reproduces data/items.parquet byte for byte  (20 rows)
+PASS  claims.json rebuild (Phase 5: not implemented yet)  (no claims.json yet)
+
+VERIFIED: every check passed

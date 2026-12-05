@@ -1,0 +1,5 @@
+
+> samebits-dashboard@0.0.1 export:pilot
+> node scripts/run-py.mjs scripts/export.py --root .. --output-root pilot --spec configs/pilot.yaml --out public/data
+
+export: source=real runs=76 episodes=783 configs=58 -> public/data

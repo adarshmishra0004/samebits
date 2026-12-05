@@ -1,0 +1,35 @@
+.venv/
+.venv-convert/
+.venv-bench/
+third_party/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# model files never go in the repo
+*.gguf
+*.safetensors
+imatrix*.dat
+# raw traces are published separately (HF dataset), summaries are committed
+results/**/*.jsonl
+
+# secrets and API cache
+.env.local
+.env
+cache/
+
+# study data: runs/ is published as a dataset, data/ is rebuilt from runs/ (CONTRACTS §8)
+runs/
+data/*
+!data/statecarry/
+
+# the pilot keeps its own raw data apart from the main study; pilot/LEDGER.md and pilot/REPORT.md are committed
+pilot/runs/
+pilot/data/
+# the part D re-validation: a scratch root; its REPORT.md and LEDGER.md are committed, the raw data is not
+pilot-recheck/runs/
+pilot-recheck/data/
+pilot-recheck2/runs/
+pilot-recheck2/data/
+# StateCarry version 2's development run (Decision 19): its items and batch.sh are committed, the raw data is not
+dev-statecarry2/runs/
+dev-statecarry2/data/

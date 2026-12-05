@@ -1,0 +1,18 @@
+{
+ "schema": "pilot-items/1",
+ "bench": "tau2",
+ "rule": "step-limit check: the first sorted base-split telecom mms_issue task with 6 and with 9 faults that is not in tau2_subset_60.json",
+ "n": 2,
+ "items": [
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Easy]"
+  },
+  {
+   "domain": "telecom",
+   "split": "base",
+   "task_id": "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|unseat_sim_card|user_abroad_roaming_disabled_on[PERSONA:Hard]"
+  }
+ ]
+}
